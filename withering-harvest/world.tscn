@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bbigytiabm8ro"]
+
+[ext_resource type="PackedScene" uid="uid://cif2csjairja7" path="res://icon.tscn" id="1_fj7yv"]
+[ext_resource type="PackedScene" uid="uid://ci8dtt6l810q3" path="res://build.tscn" id="2_fj7yv"]
+[ext_resource type="PackedScene" uid="uid://b3vy614cvlscq" path="res://person.tscn" id="3_tlwt5"]
+
+[node name="Node2D" type="Node2D" unique_id=381991578]
+
+[node name="Icon" parent="." unique_id=83059624 instance=ExtResource("1_fj7yv")]
+
+[node name="Build" parent="." unique_id=860968946 instance=ExtResource("2_fj7yv")]
+position = Vector2(617, 801)
+rotation = -1.5707964
+
+[node name="person" parent="." unique_id=485751000 instance=ExtResource("3_tlwt5")]
+position = Vector2(606, 606)
+disable_mode = 1
