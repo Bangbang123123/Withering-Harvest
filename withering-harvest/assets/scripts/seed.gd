@@ -2,6 +2,6 @@ class_name Seed extends Item
 
 
 
-func usar() -> void:
+func use() -> void:
 	
 	pass
