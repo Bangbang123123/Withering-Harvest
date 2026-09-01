@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://ci8dtt6l810q3" path="res://build.tscn" id="2_fj7yv"]
 [ext_resource type="PackedScene" uid="uid://elq3g71t5i2n" path="res://farm_block.tscn" id="3_aqk2v"]
 [ext_resource type="PackedScene" uid="uid://b3vy614cvlscq" path="res://person.tscn" id="3_tlwt5"]
+[ext_resource type="Script" uid="uid://dfjapfhdvmil4" path="res://button.gd" id="4_aqk2v"]
 
 [node name="Node2D" type="Node2D" unique_id=381991578]
 
@@ -16,3 +17,14 @@ disable_mode = 1
 
 [node name="Farm Block" parent="." unique_id=46496588 instance=ExtResource("3_aqk2v")]
 position = Vector2(1323, 678)
+
+[node name="Farm Block2" parent="." unique_id=799917096 instance=ExtResource("3_aqk2v")]
+position = Vector2(1320, 443)
+
+[node name="Button" type="Button" parent="." unique_id=533608659]
+offset_left = 55.0
+offset_top = 49.0
+offset_right = 135.0
+offset_bottom = 82.0
+text = "Exit"
+script = ExtResource("4_aqk2v")

@@ -1,17 +1,30 @@
-extends Area2D
+extends Interactible
+class_name FarmBlock
+
+enum State {EMPTY, WATERED, PLANTED, READY}
+
 
 @export var texture: Sprite2D
+var time_planted: float
+var state: State = State.EMPTY
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if (Input.is_action_just_pressed("interact")):
-		plant()
+	if (state == State.PLANTED):
+		time_planted += delta
 	
-func plant() -> void:
-	texture.texture = load("res://assets/farm_block_seeds.png")
-	pass
+	if (time_planted > 2):
+		texture.frame = 2
+		state = State.READY
+
+func is_interactible() -> bool:
+	return (state == State.EMPTY || state == State.READY)
+
+func interact() -> void:
+	if (state == State.EMPTY):
+		texture.frame = 1
+		state = State.PLANTED
+		time_planted = 0
+	elif (state == State.READY):
+		time_planted = 0
+		texture.frame = 0
+		state = State.EMPTY

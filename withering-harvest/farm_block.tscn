@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://elq3g71t5i2n"]
 
 [ext_resource type="Script" uid="uid://dg2j0i2c4agge" path="res://farm_block.gd" id="1_0ue4d"]
-[ext_resource type="Texture2D" uid="uid://bcbp1blm6cor3" path="res://assets/farm_block.png" id="1_pno2o"]
+[ext_resource type="Texture2D" uid="uid://cnf5i70mlwsye" path="res://assets/farm_block.png" id="1_pno2o"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pvnrs"]
 size = Vector2(152, 151)
@@ -13,6 +13,8 @@ texture = NodePath("Sprite2D")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=959840323]
 scale = Vector2(9.53125, 9.374999)
 texture = ExtResource("1_pno2o")
+hframes = 2
+vframes = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1329030560]
 position = Vector2(-1, 0.5)
