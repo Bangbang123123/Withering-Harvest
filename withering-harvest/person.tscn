@@ -4,20 +4,20 @@
 [ext_resource type="Texture2D" uid="uid://bso5babkkbhpf" path="res://assets/person.png" id="2_hncb1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
-size = Vector2(230, 227)
+size = Vector2(60, 107)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_pvnrs"]
-radius = 313.25388
+radius = 110.29053
 
 [node name="Person" type="CharacterBody2D" unique_id=485751000 node_paths=PackedStringArray("interact_box")]
 script = ExtResource("1_0pife")
 interact_box = NodePath("InteractBox")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=98441109]
-position = Vector2(1, -0.5)
 shape = SubResource("RectangleShape2D_g4v7s")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=984508428]
+scale = Vector2(0.26731604, 0.46645024)
 texture = ExtResource("2_hncb1")
 
 [node name="InteractBox" type="Area2D" parent="." unique_id=1668931852]

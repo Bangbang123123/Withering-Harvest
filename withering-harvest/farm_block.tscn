@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://cnf5i70mlwsye" path="res://assets/farm_block.png" id="1_pno2o"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pvnrs"]
-size = Vector2(152, 151)
+size = Vector2(152, 150)
 
 [node name="Farm Block" type="Area2D" unique_id=46496588 node_paths=PackedStringArray("texture")]
 script = ExtResource("1_0ue4d")
@@ -17,5 +17,4 @@ hframes = 2
 vframes = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1329030560]
-position = Vector2(-1, 0.5)
 shape = SubResource("RectangleShape2D_pvnrs")
