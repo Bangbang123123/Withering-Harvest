@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b3vy614cvlscq"]
 
-[ext_resource type="Script" uid="uid://b6kldtw157g1g" path="res://person.gd" id="1_0pife"]
+[ext_resource type="Script" uid="uid://b6kldtw157g1g" path="res://assets/scripts/person.gd" id="1_0pife"]
 [ext_resource type="Texture2D" uid="uid://bso5babkkbhpf" path="res://assets/person.png" id="2_hncb1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
@@ -9,9 +9,11 @@ size = Vector2(60, 107)
 [sub_resource type="CircleShape2D" id="CircleShape2D_pvnrs"]
 radius = 110.29053
 
-[node name="Person" type="CharacterBody2D" unique_id=485751000 node_paths=PackedStringArray("interact_box")]
+[node name="Person" type="CharacterBody2D" unique_id=485751000 node_paths=PackedStringArray("interact_box", "dash_timer", "dash_duration")]
 script = ExtResource("1_0pife")
 interact_box = NodePath("InteractBox")
+dash_timer = NodePath("Cooldowns/DashTimer")
+dash_duration = NodePath("Cooldowns/DashDuration")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=98441109]
 shape = SubResource("RectangleShape2D_g4v7s")
@@ -24,3 +26,13 @@ texture = ExtResource("2_hncb1")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractBox" unique_id=1736368753]
 shape = SubResource("CircleShape2D_pvnrs")
+
+[node name="Cooldowns" type="Node" parent="." unique_id=839120571]
+
+[node name="DashTimer" type="Timer" parent="Cooldowns" unique_id=1448068195]
+wait_time = 0.5
+one_shot = true
+
+[node name="DashDuration" type="Timer" parent="Cooldowns" unique_id=2084597235]
+wait_time = 0.1
+one_shot = true
