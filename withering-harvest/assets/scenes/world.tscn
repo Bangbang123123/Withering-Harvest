@@ -1,11 +1,21 @@
-[gd_scene format=3 uid="uid://bbigytiabm8ro"]
+[gd_scene format=3 uid="uid://dmm73iob8nj2k"]
 
 [ext_resource type="PackedScene" uid="uid://ci8dtt6l810q3" path="res://assets/scenes/build.tscn" id="2_fj7yv"]
 [ext_resource type="PackedScene" uid="uid://elq3g71t5i2n" path="res://assets/scenes/farm_block.tscn" id="3_aqk2v"]
 [ext_resource type="PackedScene" uid="uid://b3vy614cvlscq" path="res://assets/scenes/person.tscn" id="3_tlwt5"]
 [ext_resource type="Script" uid="uid://dfjapfhdvmil4" path="res://assets/scripts/button.gd" id="4_aqk2v"]
 
+[sub_resource type="GDScript" id="GDScript_0moxn"]
+script/source = "extends Node2D
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
+
 [node name="Node2D" type="Node2D" unique_id=381991578]
+script = SubResource("GDScript_0moxn")
 
 [node name="Build" parent="." unique_id=860968946 instance=ExtResource("2_fj7yv")]
 position = Vector2(617, 801)
