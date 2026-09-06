@@ -13,7 +13,11 @@ config_version=5
 config/name="Withering Harvest"
 run/main_scene="uid://dmm73iob8nj2k"
 config/features=PackedStringArray("4.7", "GL Compatibility")
-config/icon="res://icon.svg"
+
+[debug]
+
+gdscript/warnings/integer_division=0
+gdscript/warnings/narrowing_conversion=0
 
 [display]
 

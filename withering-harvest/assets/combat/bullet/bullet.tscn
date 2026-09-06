@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://cf0vq257vm2h6"]
+
+[ext_resource type="Texture2D" uid="uid://vu8nd1h0yvxx" path="res://assets/combat/bullet/bullet.png" id="1_0d0rx"]
+[ext_resource type="Script" uid="uid://unmqyngk1y7b" path="res://assets/combat/bullet/bullet.gd" id="1_4xk4m"]
+[ext_resource type="PackedScene" uid="uid://cyq3dwje0pld3" path="res://assets/combat/hitbox/hitbox_component.tscn" id="3_4l10k"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_h6n7b"]
+radius = 19.0
+
+[node name="Bullet" type="Node2D" unique_id=563717371]
+script = ExtResource("1_4xk4m")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1941911572]
+texture = ExtResource("1_0d0rx")
+
+[node name="HitboxComponent" parent="." unique_id=2065939896 node_paths=PackedStringArray("parent") instance=ExtResource("3_4l10k")]
+parent = NodePath("..")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitboxComponent" unique_id=1760329319]
+shape = SubResource("CircleShape2D_h6n7b")

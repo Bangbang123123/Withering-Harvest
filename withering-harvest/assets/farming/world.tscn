@@ -4,14 +4,10 @@
 [ext_resource type="PackedScene" uid="uid://b3vy614cvlscq" path="res://assets/combat/player/person.tscn" id="2_tk3rn"]
 [ext_resource type="PackedScene" uid="uid://elq3g71t5i2n" path="res://assets/farming/blocks/farm_block/farm_block.tscn" id="3_u0vl2"]
 [ext_resource type="Script" uid="uid://dfjapfhdvmil4" path="res://assets/misc/button.gd" id="4_pkjy4"]
+[ext_resource type="PackedScene" uid="uid://b07pulw70a0jr" path="res://assets/combat/enemies/enemy.tscn" id="5_tk3rn"]
 
 [sub_resource type="GDScript" id="GDScript_0moxn"]
 script/source = "extends Node2D
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
 "
 
 [node name="Node2D" type="Node2D" unique_id=381991578]
@@ -38,3 +34,6 @@ offset_right = 135.0
 offset_bottom = 82.0
 text = "Exit"
 script = ExtResource("4_pkjy4")
+
+[node name="Enemy" parent="." unique_id=1317528173 instance=ExtResource("5_tk3rn")]
+position = Vector2(333, 337)
