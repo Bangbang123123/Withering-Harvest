@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ci8dtt6l810q3"]
 
-[ext_resource type="Texture2D" uid="uid://dxnydwxxbap35" path="res://assets/build.png" id="1_c7twu"]
-[ext_resource type="Script" uid="uid://bjx40ck1vkwgd" path="res://build.gd" id="2_3dg68"]
+[ext_resource type="Texture2D" uid="uid://dxnydwxxbap35" path="res://assets/farming/blocks/build/build.png" id="1_c7twu"]
+[ext_resource type="Script" uid="uid://bjx40ck1vkwgd" path="res://assets/farming/blocks/build/build.gd" id="2_3dg68"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_c7twu"]
 size = Vector2(98, 399)

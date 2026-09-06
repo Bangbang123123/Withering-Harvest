@@ -8,6 +8,7 @@ enum INPUT_STATES {IDLE, MOVING, DASH, CHARGING, ATTACK, PARRY, DEFENSE}
 @export var interact_box: Area2D
 @export var dash_timer:Timer
 @export var dash_duration:Timer
+var battle_stats:BattleStats = BattleStats.new()
 
 # Globals
 var direction: Vector2 = Vector2(0,0)
@@ -16,9 +17,6 @@ var current_state:int = INPUT_STATES.IDLE
 func _process(_delta: float) -> void:
 	# Movement
 	test_state()
-	velocity = direction * SPEED
-	
-	move_and_slide()
 	
 	# Interact
 	if (Input.is_action_just_pressed("interact")):
@@ -31,26 +29,37 @@ func test_state():
 	match current_state:
 		INPUT_STATES.IDLE:
 			if moving_vector != Vector2(0,0):
-				current_state = INPUT_STATES.MOVING
+				# Capturing last direction
 				direction = moving_vector
-			else:
-				direction = Vector2(0,0)
+				
+				# Change state
+				current_state = INPUT_STATES.MOVING
 		INPUT_STATES.MOVING:
 			if moving_vector != Vector2(0,0):
+				# Applying movement
+				direction = moving_vector
+				velocity = direction * SPEED
+				
+				# If dashing, change state
 				if Input.is_action_just_pressed("dash") && dash_timer.is_stopped():
 					current_state = INPUT_STATES.DASH
-					direction = moving_vector * 7
 					dash_duration.start()
 					dash_timer.start()
-				else:
-					current_state = INPUT_STATES.MOVING
-					direction = moving_vector
 			else:
+				# If movement stopped, change state
 				current_state = INPUT_STATES.IDLE
-				direction = Vector2(0,0)
+				velocity = Vector2(0,0)
 		INPUT_STATES.DASH:
+			# Applying dashing speed without direction change
+			velocity = direction * SPEED * 7
+			
+			# Changing state when dash stops
 			if dash_duration.is_stopped():
+				velocity = Vector2(0,0)
 				current_state = INPUT_STATES.IDLE
+	
+	move_and_slide()
+	
 
 
 func get_interactible() -> Interactible:

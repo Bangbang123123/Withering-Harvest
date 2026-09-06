@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dxnydwxxbap35"
-path="res://.godot/imported/build.png-9abf428131c86b9fb60619c6c7d97756.ctex"
+uid="uid://cnf5i70mlwsye"
+path="res://.godot/imported/farm_block.png-f7a2fbe1a20db9b5916eea684421a888.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/build.png"
-dest_files=["res://.godot/imported/build.png-9abf428131c86b9fb60619c6c7d97756.ctex"]
+source_file="res://assets/farming/blocks/farm_block/farm_block.png"
+dest_files=["res://.godot/imported/farm_block.png-f7a2fbe1a20db9b5916eea684421a888.ctex"]
 
 [params]
 

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b3vy614cvlscq"]
 
-[ext_resource type="Script" uid="uid://b6kldtw157g1g" path="res://assets/scripts/person.gd" id="1_0pife"]
-[ext_resource type="Texture2D" uid="uid://bso5babkkbhpf" path="res://assets/person.png" id="2_hncb1"]
+[ext_resource type="Script" uid="uid://b6kldtw157g1g" path="res://assets/combat/player/person.gd" id="1_fxbw8"]
+[ext_resource type="Texture2D" uid="uid://bso5babkkbhpf" path="res://assets/combat/player/person.png" id="2_pk3nl"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 size = Vector2(60, 107)
@@ -10,7 +10,7 @@ size = Vector2(60, 107)
 radius = 110.29053
 
 [node name="Person" type="CharacterBody2D" unique_id=485751000 node_paths=PackedStringArray("interact_box", "dash_timer", "dash_duration")]
-script = ExtResource("1_0pife")
+script = ExtResource("1_fxbw8")
 interact_box = NodePath("InteractBox")
 dash_timer = NodePath("Cooldowns/DashTimer")
 dash_duration = NodePath("Cooldowns/DashDuration")
@@ -20,7 +20,7 @@ shape = SubResource("RectangleShape2D_g4v7s")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=984508428]
 scale = Vector2(0.26731604, 0.46645024)
-texture = ExtResource("2_hncb1")
+texture = ExtResource("2_pk3nl")
 
 [node name="InteractBox" type="Area2D" parent="." unique_id=1668931852]
 
