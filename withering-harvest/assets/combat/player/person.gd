@@ -1,4 +1,4 @@
-extends CharacterBody2D
+class_name Player extends CharacterBody2D
 
 # Constants
 const SPEED = 300.0
@@ -14,14 +14,24 @@ var battle_stats:BattleStats = BattleStats.new()
 var direction: Vector2 = Vector2(0,0)
 var current_state:int = INPUT_STATES.IDLE
 
+func hit(source:Projectile) -> void:
+	if source.source is Enemy:
+		battle_stats.damage_action(source.damage)
+		source.delete()
+
+func _ready() -> void:
+	$ProgressBar.max_value = battle_stats.max_health
+
 func _process(_delta: float) -> void:
 	# Movement
 	test_state()
 	
 	# Interact
 	if (Input.is_action_just_pressed("interact")):
-		get_interactible().interact()
-
+		var target:Interactible = get_interactible()
+		if target != null: target.interact()
+	
+	$ProgressBar.value = battle_stats.health
 
 func test_state():
 	var moving_vector:Vector2 = Input.get_vector("left","right","up","down")
@@ -59,8 +69,6 @@ func test_state():
 				current_state = INPUT_STATES.IDLE
 	
 	move_and_slide()
-	
-
 
 func get_interactible() -> Interactible:
 	var bodies:Array[Area2D] = interact_box.get_overlapping_areas()
