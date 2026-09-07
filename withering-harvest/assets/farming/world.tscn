@@ -35,5 +35,6 @@ offset_bottom = 82.0
 text = "Exit"
 script = ExtResource("4_pkjy4")
 
-[node name="Enemy" parent="." unique_id=1317528173 instance=ExtResource("5_tk3rn")]
+[node name="Enemy" parent="." unique_id=1317528173 node_paths=PackedStringArray("target") instance=ExtResource("5_tk3rn")]
 position = Vector2(333, 337)
+target = NodePath("../person")

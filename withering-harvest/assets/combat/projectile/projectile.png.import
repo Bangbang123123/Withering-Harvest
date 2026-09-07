@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://vu8nd1h0yvxx"
-path="res://.godot/imported/bullet.png-3800b5c377be80c6d87f5d7b28caaf17.ctex"
+path="res://.godot/imported/projectile.png-7b445f259c61be32ff3e1c2511ce65ea.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/combat/bullet/bullet.png"
-dest_files=["res://.godot/imported/bullet.png-3800b5c377be80c6d87f5d7b28caaf17.ctex"]
+source_file="res://assets/combat/projectile/projectile.png"
+dest_files=["res://.godot/imported/projectile.png-7b445f259c61be32ff3e1c2511ce65ea.ctex"]
 
 [params]
 

@@ -4,14 +4,14 @@
 [ext_resource type="Texture2D" uid="uid://bso5babkkbhpf" path="res://assets/combat/player/person.png" id="2_pk3nl"]
 [ext_resource type="PackedScene" uid="uid://cyq3dwje0pld3" path="res://assets/combat/hitbox/hitbox_component.tscn" id="3_pk3nl"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
-size = Vector2(60, 107)
+[sub_resource type="CircleShape2D" id="CircleShape2D_tk3rn"]
+radius = 34.132095
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_pvnrs"]
 radius = 110.29053
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_h6n7b"]
-size = Vector2(62, 108)
+[sub_resource type="CircleShape2D" id="CircleShape2D_u0vl2"]
+radius = 25.0
 
 [node name="Person" type="CharacterBody2D" unique_id=485751000 node_paths=PackedStringArray("interact_box", "dash_timer", "dash_duration")]
 script = ExtResource("1_fxbw8")
@@ -20,13 +20,13 @@ dash_timer = NodePath("Cooldowns/DashTimer")
 dash_duration = NodePath("Cooldowns/DashDuration")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=98441109]
-shape = SubResource("RectangleShape2D_g4v7s")
+shape = SubResource("CircleShape2D_tk3rn")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=984508428]
-scale = Vector2(0.26731604, 0.46645024)
 texture = ExtResource("2_pk3nl")
 
 [node name="InteractBox" type="Area2D" parent="." unique_id=1668931852]
+monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractBox" unique_id=1736368753]
 shape = SubResource("CircleShape2D_pvnrs")
@@ -35,7 +35,7 @@ shape = SubResource("CircleShape2D_pvnrs")
 parent = NodePath("..")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitboxComponent" unique_id=162077585]
-shape = SubResource("RectangleShape2D_h6n7b")
+shape = SubResource("CircleShape2D_u0vl2")
 
 [node name="Cooldowns" type="Node" parent="." unique_id=839120571]
 

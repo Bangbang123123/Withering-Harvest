@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b07pulw70a0jr"]
 
 [ext_resource type="Script" uid="uid://dht1inp5ckncu" path="res://assets/combat/enemies/enemy.gd" id="1_wbe5i"]
-[ext_resource type="PackedScene" uid="uid://cf0vq257vm2h6" path="res://assets/combat/bullet/bullet.tscn" id="2_8hqyc"]
+[ext_resource type="PackedScene" uid="uid://cf0vq257vm2h6" path="res://assets/combat/projectile/projectile.tscn" id="2_8hqyc"]
 [ext_resource type="Texture2D" uid="uid://bulq45otrcmi2" path="res://assets/combat/enemies/enemy.png" id="2_x5quf"]
 [ext_resource type="PackedScene" uid="uid://cyq3dwje0pld3" path="res://assets/combat/hitbox/hitbox_component.tscn" id="3_x5quf"]
 
@@ -10,7 +10,7 @@ radius = 23.021729
 
 [node name="Enemy" type="Node2D" unique_id=1317528173]
 script = ExtResource("1_wbe5i")
-bullet = ExtResource("2_8hqyc")
+projectile = ExtResource("2_8hqyc")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=330590921]
 texture = ExtResource("2_x5quf")

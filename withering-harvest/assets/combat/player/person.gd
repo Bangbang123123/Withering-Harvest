@@ -14,9 +14,13 @@ var battle_stats:BattleStats = BattleStats.new()
 var direction: Vector2 = Vector2(0,0)
 var current_state:int = INPUT_STATES.IDLE
 
-func hit(source:Node2D) -> void:
-	if source is Bullet:
+func hit(source:Projectile) -> void:
+	if source.source is Enemy:
 		battle_stats.damage_action(source.damage)
+		source.delete()
+
+func _ready() -> void:
+	$ProgressBar.max_value = battle_stats.max_health
 
 func _process(_delta: float) -> void:
 	# Movement
@@ -24,7 +28,10 @@ func _process(_delta: float) -> void:
 	
 	# Interact
 	if (Input.is_action_just_pressed("interact")):
-		get_interactible().interact()
+		var target:Interactible = get_interactible()
+		if target != null: target.interact()
+	
+	$ProgressBar.value = battle_stats.health
 
 func test_state():
 	var moving_vector:Vector2 = Input.get_vector("left","right","up","down")
