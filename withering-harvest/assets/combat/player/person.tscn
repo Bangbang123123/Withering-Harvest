@@ -52,3 +52,5 @@ offset_left = -75.0
 offset_top = -94.0
 offset_right = 76.0
 offset_bottom = -67.0
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1728752797]
