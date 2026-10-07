@@ -39,13 +39,6 @@ func _process(delta: float) -> void:
 func test_attack() -> bool:
 	if Input.is_action_pressed("attack") and attack_cooldown.is_stopped():
 		current_state = INPUT_STATES.ATTACK
-		
-		var new_attack:PlayerAttack = attack_projectile.instantiate()
-		new_attack.source = self
-		new_attack.time = 0.25
-		new_attack.rotation = direction.angle()
-		add_child(new_attack)
-		attack_cooldown.start()
 		animation.run_animation(&"attack")
 		return true
 	return false
@@ -111,6 +104,14 @@ func apply_state(_delta:float):
 				animation.run_animation(&"idle")
 				current_state = INPUT_STATES.IDLE
 	move_and_slide()
+
+func attack() -> void:
+	var new_attack:PlayerAttack = attack_projectile.instantiate()
+	new_attack.source = self
+	new_attack.time = 0.25
+	new_attack.rotation = direction.angle()
+	add_child(new_attack)
+	attack_cooldown.start()
 
 
 func hit(source:Projectile) -> void:

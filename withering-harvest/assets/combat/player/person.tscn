@@ -77,7 +77,7 @@ offset_top = -94.0
 offset_right = 76.0
 offset_bottom = -67.0
 
-[node name="AnimationManager" type="Node" parent="." unique_id=1191667456 node_paths=PackedStringArray("sprite")]
+[node name="AnimationManager" type="Node" parent="." unique_id=1191667456 node_paths=PackedStringArray("sprite", "parent_node")]
 script = ExtResource("5_c0hod")
 sprite = NodePath("../Sprite2D")
 animations = Dictionary[String, ExtResource("6_trvqc")]({
@@ -88,5 +88,5 @@ animations = Dictionary[String, ExtResource("6_trvqc")]({
 "move": ExtResource("10_fop1u"),
 "parry": ExtResource("11_j8ptq")
 })
+parent_node = NodePath("..")
 metadata/_custom_type_script = "uid://cl4irl2rgcbul"
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1728752797]
