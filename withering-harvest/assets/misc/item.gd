@@ -1,8 +1,10 @@
-@abstract class_name Item extends Resource
+@abstract
+class_name Item extends Resource
 
 @export var name: String
 @export var icon: Texture2D
 @export_multiline var description: String
-@export var stackable: bool
+@export var empilhavel: bool
 
-@abstract func use() -> void
+@abstract
+func use() -> void

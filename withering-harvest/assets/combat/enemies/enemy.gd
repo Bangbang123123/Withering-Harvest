@@ -7,12 +7,12 @@ var timing:float = 0
 func _process(delta:float) -> void:
 	position = (position - Vector2(200,200)).rotated(delta * 5) + Vector2(200,200)
 	timing += delta
-	if timing >= 1:
+	if timing >= 0.2:
 		var direction:Vector2 = (target.global_position - global_position).normalized()
 		for i in range(-2,3):
-			create_projectile(direction.rotated(i * 0.5),800 - 100 * abs(i))
+			create_projectile(direction.rotated(i * 0.5),400 - 100 * abs(i))
 		
-		timing -= 1
+		timing -= 0.2
 
 func create_projectile(direction:Vector2,speed:float) -> void:
 	var new_projectile:Projectile = projectile.instantiate()
