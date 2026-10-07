@@ -89,3 +89,4 @@ animations = Dictionary[String, ExtResource("6_trvqc")]({
 "parry": ExtResource("11_j8ptq")
 })
 metadata/_custom_type_script = "uid://cl4irl2rgcbul"
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1728752797]
