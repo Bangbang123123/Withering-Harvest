@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://dhq3bc73bgtgr"]
+
+[ext_resource type="Texture2D" uid="uid://o2edvjxvld2p" path="res://assets/combat/enemies/first_boss/animation/first_boss.png" id="1_a3hts"]
+
+[node name="Boss" type="CharacterBody2D" unique_id=686078991]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=277309241]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1631780539]
+texture = ExtResource("1_a3hts")
+hframes = 3
+vframes = 4

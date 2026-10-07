@@ -4,7 +4,6 @@
 [ext_resource type="PackedScene" uid="uid://b3vy614cvlscq" path="res://assets/combat/player/person.tscn" id="2_tk3rn"]
 [ext_resource type="PackedScene" uid="uid://elq3g71t5i2n" path="res://assets/farming/blocks/farm_block/farm_block.tscn" id="3_u0vl2"]
 [ext_resource type="Script" uid="uid://dfjapfhdvmil4" path="res://assets/misc/button.gd" id="4_pkjy4"]
-[ext_resource type="PackedScene" uid="uid://b07pulw70a0jr" path="res://assets/combat/enemies/enemy.tscn" id="5_tk3rn"]
 
 [sub_resource type="GDScript" id="GDScript_0moxn"]
 script/source = "extends Node2D
@@ -14,6 +13,7 @@ script/source = "extends Node2D
 script = SubResource("GDScript_0moxn")
 
 [node name="Build" parent="." unique_id=860968946 instance=ExtResource("1_mh2tk")]
+visible = false
 position = Vector2(617, 801)
 rotation = -1.5707964
 
@@ -22,19 +22,18 @@ position = Vector2(606, 606)
 disable_mode = 1
 
 [node name="Farm Block" parent="." unique_id=46496588 instance=ExtResource("3_u0vl2")]
+visible = false
 position = Vector2(1323, 678)
 
 [node name="Farm Block2" parent="." unique_id=799917096 instance=ExtResource("3_u0vl2")]
+visible = false
 position = Vector2(1320, 443)
 
 [node name="Button" type="Button" parent="." unique_id=533608659]
+visible = false
 offset_left = 55.0
 offset_top = 49.0
 offset_right = 135.0
 offset_bottom = 82.0
 text = "Exit"
 script = ExtResource("4_pkjy4")
-
-[node name="Enemy" parent="." unique_id=1317528173 node_paths=PackedStringArray("target") instance=ExtResource("5_tk3rn")]
-position = Vector2(333, 337)
-target = NodePath("../person")

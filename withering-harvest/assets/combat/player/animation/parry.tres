@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="AnimationData" format=3 uid="uid://gtejqq2e3bgy"]
+
+[ext_resource type="Script" uid="uid://bmtd1h444sgko" path="res://assets/components/animation/animation_data.gd" id="1_3rsmf"]
+
+[resource]
+script = ExtResource("1_3rsmf")
+first_frame = 12
+last_frame = 17
+fps = 16
+metadata/_custom_type_script = "uid://bmtd1h444sgko"
