@@ -7,7 +7,7 @@ var source:Node2D
 
 func _process(delta: float) -> void:
 	position += direction * delta * speed
-	if source.global_position.distance_squared_to(global_position) >= 100000000:
+	if source.global_position.distance_squared_to(global_position) >= 10000000:
 		delete()
 
 func delete() -> void:
