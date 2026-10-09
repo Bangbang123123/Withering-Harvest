@@ -45,6 +45,7 @@ vframes = 5
 monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractBox" unique_id=1736368753]
+position = Vector2(0, 13)
 shape = SubResource("CircleShape2D_pvnrs")
 
 [node name="HitboxComponent" parent="." unique_id=2065939896 node_paths=PackedStringArray("parent") instance=ExtResource("3_pk3nl")]
