@@ -7,8 +7,7 @@ func _ready() -> void:
 		assert(false,"Parent not found on HitboxComponent")
 
 func _on_area_entered(area: Area2D) -> void:
-	if area is Projectile:
-		if parent.has_method('hit'):
-			parent.hit(area)
-		else:
-			assert(false,"Hit not found in "+ str(parent))
+	if parent.has_method('hit'):
+		parent.hit(area)
+	else:
+		assert(false,"Hit not found in "+ str(parent))

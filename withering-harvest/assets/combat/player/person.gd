@@ -12,7 +12,7 @@ enum INPUT_STATES {IDLE, MOVING, DASH, CHARGING, ATTACK, PARRY, DEFENSE}
 @export var defense_cooldown:Timer
 @export var attack_projectile:PackedScene
 
-@export var animation:AnimationManager
+@export var animation_player:AnimationPlayer
 var battle_stats:BattleStats = BattleStats.new()
 
 # Globals
@@ -34,26 +34,35 @@ func _process(delta: float) -> void:
 	
 	# TEMPORARY
 	$ProgressBar.value = battle_stats.health
+	$Sprite2D.flip_h = direction.x < 0
 
 
 func test_attack() -> bool:
 	if Input.is_action_pressed("attack") and attack_cooldown.is_stopped():
 		current_state = INPUT_STATES.ATTACK
-		animation.run_animation(&"attack")
+		animation_player.play(&"attack")
 		return true
 	return false
 func test_defense() -> bool:
-	if Input.is_action_pressed("defense") and defense_cooldown.is_stopped():
+	if Input.is_action_just_pressed("defense") and defense_cooldown.is_stopped():
 		current_state = INPUT_STATES.DEFENSE
 		defense_cooldown.start()
-		animation.run_animation(&"defense")
+		animation_player.play(&"defense")
 		return true
 	return false
 func test_moving(moving_vector:Vector2) -> bool:
 	if moving_vector.length_squared() > 0:
 		direction = moving_vector
 		current_state = INPUT_STATES.MOVING
-		animation.run_animation(&"move")
+		animation_player.play(&"moving")
+		return true
+	return false
+func test_dash() -> bool:
+	if Input.is_action_just_pressed("dash") && dash_timer.is_stopped():
+		current_state = INPUT_STATES.DASH
+		dash_duration.start()
+		dash_timer.start()
+		animation_player.play(&"dash")
 		return true
 	return false
 
@@ -72,14 +81,9 @@ func apply_state(_delta:float):
 					if moving_vector.length_squared() > 0:
 						direction = moving_vector
 						velocity = direction * SPEED
-						
-						if Input.is_action_just_pressed("dash") && dash_timer.is_stopped():
-							current_state = INPUT_STATES.DASH
-							dash_duration.start()
-							dash_timer.start()
-							animation.run_animation(&"dash")
+						test_dash()
 					else:
-						animation.run_animation(&"idle")
+						animation_player.play(&"idle")
 						current_state = INPUT_STATES.IDLE
 						velocity = Vector2.ZERO
 		INPUT_STATES.DASH:
@@ -87,22 +91,13 @@ func apply_state(_delta:float):
 			
 			if dash_duration.is_stopped():
 				velocity = Vector2.ZERO
-				animation.run_animation(&"idle")
+				animation_player.play(&"idle")
 				current_state = INPUT_STATES.IDLE
-		INPUT_STATES.ATTACK:
-			velocity = Vector2.ZERO
-			if !animation.running:
-				animation.run_animation(&"idle")
-				current_state = INPUT_STATES.IDLE
-		INPUT_STATES.DEFENSE:
-			velocity = Vector2.ZERO
-			if !animation.running:
-				animation.run_animation(&"idle")
-				current_state = INPUT_STATES.IDLE
+		INPUT_STATES.ATTACK,INPUT_STATES.DEFENSE:
+			if !test_dash():
+				velocity = Vector2.ZERO
 		INPUT_STATES.PARRY:
-			if !animation.running:
-				animation.run_animation(&"idle")
-				current_state = INPUT_STATES.IDLE
+			pass
 	move_and_slide()
 
 func attack() -> void:
@@ -110,21 +105,21 @@ func attack() -> void:
 	new_attack.source = self
 	new_attack.time = 0.25
 	new_attack.rotation = direction.angle()
+	new_attack.position = direction * 20
 	add_child(new_attack)
 	attack_cooldown.start()
 
 
 func hit(source:Projectile) -> void:
-	if source.source is Enemy:
-		if current_state == INPUT_STATES.DEFENSE:
-			current_state = INPUT_STATES.PARRY
-			velocity = (global_position - source.position).normalized() * 100
-			defense_cooldown.stop()
-			animation.run_animation(&"parry")
-			source.delete()
-		elif current_state != INPUT_STATES.DASH:
-			battle_stats.damage_action(source.damage)
-			source.delete()
+	if current_state == INPUT_STATES.DEFENSE:
+		current_state = INPUT_STATES.PARRY
+		velocity = (global_position - source.position).normalized() * 100
+		defense_cooldown.stop()
+		animation_player.play(&"parry")
+		source.delete()
+	elif current_state != INPUT_STATES.DASH:
+		battle_stats.damage_action(source.damage)
+		source.delete()
 
 func get_interactible() -> Interactible:
 	var bodies:Array[Area2D] = interact_box.get_overlapping_areas()
@@ -145,3 +140,9 @@ func get_interactible() -> Interactible:
 					lowest_distance = distance
 	
 	return closest_body;
+
+
+func _animation_finished(_anim_name: StringName) -> void:
+	if !animation_player.is_playing():
+		animation_player.play(&"idle")
+		current_state = INPUT_STATES.IDLE

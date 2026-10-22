@@ -1,13 +1,16 @@
 class_name Projectile extends Area2D
 
-var direction:Vector2 = Vector2(0,1)
-var speed:float = 200
-var damage:float = 2
+@export var direction:Vector2 = Vector2(0,1)
+@export var speed:float = 200
+@export var damage:float = 2
+@export var life_time:float = 1
 var source:Node2D
+var time:float
 
 func _process(delta: float) -> void:
+	time += delta
 	position += direction * delta * speed
-	if source.global_position.distance_squared_to(global_position) >= 10000000:
+	if source.global_position.distance_squared_to(global_position) >= 10000000 or time >= life_time:
 		delete()
 
 func delete() -> void:

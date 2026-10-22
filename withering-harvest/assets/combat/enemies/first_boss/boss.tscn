@@ -1,12 +1,131 @@
 [gd_scene format=3 uid="uid://dhq3bc73bgtgr"]
 
-[ext_resource type="Texture2D" uid="uid://o2edvjxvld2p" path="res://assets/combat/enemies/first_boss/animation/first_boss.png" id="1_a3hts"]
+[ext_resource type="Texture2D" uid="uid://o2edvjxvld2p" path="res://assets/combat/enemies/first_boss/first_boss.png" id="1_a3hts"]
+[ext_resource type="Script" uid="uid://drck8d0e32s5w" path="res://assets/combat/enemies/first_boss/first_boss.gd" id="1_p2n2d"]
+[ext_resource type="PackedScene" uid="uid://b2ueedc6xme37" path="res://assets/combat/enemies/first_boss/attack_1/attack_1.tscn" id="2_jsqoc"]
 
-[node name="Boss" type="CharacterBody2D" unique_id=686078991]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(196, 113)
+
+[sub_resource type="Animation" id="Animation_a3hts"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_p2n2d"]
+resource_name = "attack_1_charge"
+step = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [4, 5, 6, 7]
+}
+
+[sub_resource type="Animation" id="Animation_jsqoc"]
+resource_name = "attack_1_hold"
+loop_mode = 1
+step = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [8, 9, 10, 11]
+}
+
+[sub_resource type="Animation" id="Animation_1uaky"]
+resource_name = "attack_1_release"
+length = 0.5
+step = 0.125
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.25, 0.375),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [12, 13, 14, 15]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.25),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"attack_1_action"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_ryx4b"]
+resource_name = "idle"
+loop_mode = 1
+step = 0.125
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.001, 0.25, 0.5, 0.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_6kkfm"]
+_data = {
+&"RESET": SubResource("Animation_a3hts"),
+&"attack_1_charge": SubResource("Animation_p2n2d"),
+&"attack_1_hold": SubResource("Animation_jsqoc"),
+&"attack_1_release": SubResource("Animation_1uaky"),
+&"idle": SubResource("Animation_ryx4b")
+}
+
+[node name="Boss" type="CharacterBody2D" unique_id=686078991 node_paths=PackedStringArray("animation_player")]
+collision_layer = 4
+script = ExtResource("1_p2n2d")
+animation_player = NodePath("AnimationPlayer")
+attack_1_projectile = ExtResource("2_jsqoc")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=277309241]
+position = Vector2(5, 71.5)
+shape = SubResource("RectangleShape2D_g4v7s")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1631780539]
 texture = ExtResource("1_a3hts")
-hframes = 3
-vframes = 4
+hframes = 4
+vframes = 5
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=977738507]
+libraries/ = SubResource("AnimationLibrary_6kkfm")

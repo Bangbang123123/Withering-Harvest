@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://b3vy614cvlscq" path="res://assets/combat/player/person.tscn" id="2_tk3rn"]
 [ext_resource type="PackedScene" uid="uid://elq3g71t5i2n" path="res://assets/farming/blocks/farm_block/farm_block.tscn" id="3_u0vl2"]
 [ext_resource type="Script" uid="uid://dfjapfhdvmil4" path="res://assets/misc/button.gd" id="4_pkjy4"]
-[ext_resource type="PackedScene" uid="uid://b07pulw70a0jr" path="res://assets/combat/enemies/test_enemy/enemy.tscn" id="5_tk3rn"]
+[ext_resource type="PackedScene" uid="uid://dhq3bc73bgtgr" path="res://assets/combat/enemies/first_boss/boss.tscn" id="5_tk3rn"]
 
 [sub_resource type="GDScript" id="GDScript_0moxn"]
 script/source = "extends Node2D
@@ -17,6 +17,8 @@ script = SubResource("GDScript_0moxn")
 visible = false
 position = Vector2(617, 801)
 rotation = -1.5707964
+collision_layer = 0
+collision_mask = 0
 
 [node name="person" parent="." unique_id=485751000 instance=ExtResource("2_tk3rn")]
 position = Vector2(606, 606)
@@ -39,5 +41,5 @@ offset_bottom = 82.0
 text = "Exit"
 script = ExtResource("4_pkjy4")
 
-[node name="Enemy" parent="." unique_id=1317528173 node_paths=PackedStringArray("target") instance=ExtResource("5_tk3rn")]
+[node name="Boss" parent="." unique_id=686078991 node_paths=PackedStringArray("target") instance=ExtResource("5_tk3rn")]
 target = NodePath("../person")
