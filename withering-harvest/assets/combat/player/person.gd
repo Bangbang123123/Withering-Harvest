@@ -1,8 +1,5 @@
 class_name Player extends CharacterBody2D
 
-# Constants
-const SPEED = 300.0
-
 # Connections
 enum INPUT_STATES {IDLE, MOVING, DASH, CHARGING, ATTACK, PARRY, DEFENSE}
 @export var interact_box: Area2D
@@ -11,13 +8,19 @@ enum INPUT_STATES {IDLE, MOVING, DASH, CHARGING, ATTACK, PARRY, DEFENSE}
 @export var attack_cooldown:Timer
 @export var defense_cooldown:Timer
 @export var attack_projectile:PackedScene
-
 @export var animation_player:AnimationPlayer
-var battle_stats:BattleStats = BattleStats.new()
 
-# Globals
-var direction: Vector2 = Vector2(0,0)
+# Movement
+var current_speed:float = 0
+var speed:float = 500
+var direction:Vector2 = Vector2(0,0)
+var motion:Vector2 = Vector2.ZERO
+var acceleration:float = 2000
+var friction:float = 2000
+
+# Stats
 var current_state:int = INPUT_STATES.IDLE
+var battle_stats:BattleStats = BattleStats.new()
 
 # TEMPORARY
 func _ready() -> void:
@@ -35,7 +38,6 @@ func _process(delta: float) -> void:
 	# TEMPORARY
 	$ProgressBar.value = battle_stats.health
 	$Sprite2D.flip_h = direction.x < 0
-
 
 func test_attack() -> bool:
 	if Input.is_action_pressed("attack") and attack_cooldown.is_stopped():
@@ -66,12 +68,11 @@ func test_dash() -> bool:
 		return true
 	return false
 
-func apply_state(_delta:float):
+func apply_state(delta:float):
 	var moving_vector:Vector2 = Input.get_vector("left","right","up","down")
 	
 	match current_state:
 		INPUT_STATES.IDLE:
-			velocity = Vector2.ZERO
 			if !test_attack():
 				if !test_defense():
 					test_moving(moving_vector)
@@ -80,24 +81,26 @@ func apply_state(_delta:float):
 				if !test_defense():
 					if moving_vector.length_squared() > 0:
 						direction = moving_vector
-						velocity = direction * SPEED
+						current_speed = move_toward(velocity.length(), speed, acceleration * delta)
+						velocity = direction * current_speed
 						test_dash()
 					else:
 						animation_player.play(&"idle")
 						current_state = INPUT_STATES.IDLE
-						velocity = Vector2.ZERO
 		INPUT_STATES.DASH:
-			velocity = direction * SPEED * 7
+			velocity = direction * speed * 7
 			
 			if dash_duration.is_stopped():
-				velocity = Vector2.ZERO
 				animation_player.play(&"idle")
 				current_state = INPUT_STATES.IDLE
-		INPUT_STATES.ATTACK,INPUT_STATES.DEFENSE:
-			if !test_dash():
-				velocity = Vector2.ZERO
-		INPUT_STATES.PARRY:
-			pass
+				velocity = direction * speed
+		INPUT_STATES.ATTACK,INPUT_STATES.DEFENSE,INPUT_STATES.PARRY:
+			test_dash()
+	
+	# Movement
+	if current_state != INPUT_STATES.MOVING and current_state != INPUT_STATES.DASH:
+		velocity = velocity.move_toward(Vector2.ZERO, friction * delta)
+	motion = velocity
 	move_and_slide()
 
 func attack() -> void:
