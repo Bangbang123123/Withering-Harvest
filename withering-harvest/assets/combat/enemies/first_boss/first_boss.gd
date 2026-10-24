@@ -9,6 +9,9 @@ var direction:Vector2
 var in_attack:bool = false
 
 func _process(_delta: float) -> void:
+	if !animation_player.is_playing():
+		animation_player.play(&"idle")
+	
 	direction = (target.global_position - global_position).normalized()
 	if !in_attack:
 		velocity = direction * SPEED
@@ -16,10 +19,9 @@ func _process(_delta: float) -> void:
 		
 		move_and_slide()
 	
-	if target.global_position.distance_squared_to(global_position) < 100000 and !in_attack:
+	if target.global_position.distance_squared_to(global_position) < 16000 and !in_attack:
 		attack_1()
 		in_attack = true
-	
 	
 
 

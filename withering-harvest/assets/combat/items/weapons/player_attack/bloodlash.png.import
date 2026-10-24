@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://og7phuryf52k"
-path="res://.godot/imported/player_attack.png-2b56779f5c7fa62dbcee8515534c6ef3.ctex"
+path="res://.godot/imported/bloodlash.png-4d928e30d15dd17252f1ab4c29239c51.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/combat/player/player_attack/player_attack.png"
-dest_files=["res://.godot/imported/player_attack.png-2b56779f5c7fa62dbcee8515534c6ef3.ctex"]
+source_file="res://assets/combat/items/weapons/player_attack/bloodlash.png"
+dest_files=["res://.godot/imported/bloodlash.png-4d928e30d15dd17252f1ab4c29239c51.ctex"]
 
 [params]
 

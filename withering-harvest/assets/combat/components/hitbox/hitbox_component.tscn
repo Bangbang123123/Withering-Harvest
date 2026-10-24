@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cyq3dwje0pld3"]
 
-[ext_resource type="Script" uid="uid://cn37i5qkjgw02" path="res://assets/components/hitbox/hitbox_component.gd" id="1_j5h0w"]
+[ext_resource type="Script" uid="uid://cn37i5qkjgw02" path="res://assets/combat/components/hitbox/hitbox_component.gd" id="1_j5h0w"]
 
 [node name="HitboxComponent" type="Area2D" unique_id=2065939896]
 monitorable = false

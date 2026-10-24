@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ComboStep" format=3 uid="uid://dif7mq145uu1o"]
+
+[ext_resource type="Script" uid="uid://brtoqmwvrg8ct" path="res://assets/combat/components/combo/combo_step.gd" id="1_stnac"]
+
+[resource]
+script = ExtResource("1_stnac")
+animation_name = &"slash_2"
+hitbox_radius = 65.0
+metadata/_custom_type_script = "uid://brtoqmwvrg8ct"

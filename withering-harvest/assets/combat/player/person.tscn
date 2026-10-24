@@ -1,9 +1,13 @@
 [gd_scene format=3 uid="uid://b3vy614cvlscq"]
 
 [ext_resource type="Script" uid="uid://b6kldtw157g1g" path="res://assets/combat/player/person.gd" id="1_fxbw8"]
-[ext_resource type="PackedScene" uid="uid://dvvvur5kmsed" path="res://assets/combat/player/player_attack/player_attack.tscn" id="2_6vnt6"]
+[ext_resource type="PackedScene" uid="uid://dvvvur5kmsed" path="res://assets/combat/items/weapons/player_attack/player_attack.tscn" id="2_6vnt6"]
 [ext_resource type="Texture2D" uid="uid://dpygj0rlqcsh7" path="res://assets/combat/player/player.png" id="3_kehum"]
-[ext_resource type="PackedScene" uid="uid://cyq3dwje0pld3" path="res://assets/components/hitbox/hitbox_component.tscn" id="3_pk3nl"]
+[ext_resource type="PackedScene" uid="uid://cyq3dwje0pld3" path="res://assets/combat/components/hitbox/hitbox_component.tscn" id="3_pk3nl"]
+[ext_resource type="Script" uid="uid://x1k5vv7omye0" path="res://assets/combat/components/combo/combo.gd" id="5_c0hod"]
+[ext_resource type="Script" uid="uid://brtoqmwvrg8ct" path="res://assets/combat/components/combo/combo_step.gd" id="6_flieh"]
+[ext_resource type="Resource" uid="uid://dv1y28h43fl1b" path="res://assets/combat/items/weapons/player_attack/combo/slash_1.tres" id="7_n785l"]
+[ext_resource type="Resource" uid="uid://dif7mq145uu1o" path="res://assets/combat/items/weapons/player_attack/combo/slash_2.tres" id="8_liuar"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_7hup6"]
 radius = 25.0
@@ -156,23 +160,23 @@ _data = {
 &"parry": SubResource("Animation_7hf3j")
 }
 
-[node name="Person" type="CharacterBody2D" unique_id=485751000 node_paths=PackedStringArray("interact_box", "dash_timer", "dash_duration", "attack_cooldown", "defense_cooldown", "animation_player")]
+[node name="Person" type="CharacterBody2D" unique_id=485751000 node_paths=PackedStringArray("interact_box", "dash_timer", "dash_duration", "defense_cooldown", "animation_player", "combo_component", "player_attack")]
 collision_layer = 2
 script = ExtResource("1_fxbw8")
 interact_box = NodePath("InteractBox")
 dash_timer = NodePath("Cooldowns/DashTimer")
 dash_duration = NodePath("Cooldowns/DashDuration")
-attack_cooldown = NodePath("Cooldowns/AttackCooldown")
 defense_cooldown = NodePath("Cooldowns/DefenseCooldown")
-attack_projectile = ExtResource("2_6vnt6")
 animation_player = NodePath("AnimationPlayer")
+combo_component = NodePath("ComboComponent")
+player_attack = NodePath("PlayerAttack")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=984508428]
 texture = ExtResource("3_kehum")
 hframes = 5
 vframes = 5
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=98441109]
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=98441109]
 position = Vector2(0, 20)
 shape = SubResource("CircleShape2D_7hup6")
 
@@ -202,10 +206,6 @@ one_shot = true
 wait_time = 0.1
 one_shot = true
 
-[node name="AttackCooldown" type="Timer" parent="Cooldowns" unique_id=145885379]
-wait_time = 0.25
-one_shot = true
-
 [node name="DefenseCooldown" type="Timer" parent="Cooldowns" unique_id=754928694]
 one_shot = true
 
@@ -217,5 +217,13 @@ offset_bottom = -67.0
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=208563042]
 libraries/ = SubResource("AnimationLibrary_7j67e")
+
+[node name="PlayerAttack" parent="." unique_id=2079734728 node_paths=PackedStringArray("player") instance=ExtResource("2_6vnt6")]
+player = NodePath("..")
+
+[node name="ComboComponent" type="Node" parent="." unique_id=886147519 node_paths=PackedStringArray("player")]
+script = ExtResource("5_c0hod")
+player = NodePath("..")
+combo_steps = Array[ExtResource("6_flieh")]([ExtResource("7_n785l"), ExtResource("8_liuar")])
 
 [connection signal="animation_finished" from="AnimationPlayer" to="." method="_animation_finished"]

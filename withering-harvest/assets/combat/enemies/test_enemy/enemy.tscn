@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://dht1inp5ckncu" path="res://assets/combat/enemies/test_enemy/enemy.gd" id="1_gfny6"]
 [ext_resource type="PackedScene" uid="uid://cf0vq257vm2h6" path="res://assets/combat/projectile/projectile.tscn" id="2_ym3hf"]
 [ext_resource type="Texture2D" uid="uid://bulq45otrcmi2" path="res://assets/combat/enemies/test_enemy/enemy.png" id="3_vnkjw"]
-[ext_resource type="PackedScene" uid="uid://cyq3dwje0pld3" path="res://assets/components/hitbox/hitbox_component.tscn" id="4_w6qc0"]
+[ext_resource type="PackedScene" uid="uid://cyq3dwje0pld3" path="res://assets/combat/components/hitbox/hitbox_component.tscn" id="4_w6qc0"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_7v3t3"]
 radius = 23.021729
