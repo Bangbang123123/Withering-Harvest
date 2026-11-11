@@ -14,32 +14,36 @@ enum INPUT_STATES {IDLE, MOVING, DASH, CHARGING, ATTACK, PARRY, DEFENSE}
 var current_speed:float = 0
 var direction:Vector2 = Vector2(0,0)
 var motion:Vector2 = Vector2.ZERO
-const speed:float = 300
 const acceleration:float = 2000
 const friction:float = 2000
 const dash_multiplier:float = 7
 
 # Stats
 var current_state:int = INPUT_STATES.IDLE
-var battle_stats:BattleStats = BattleStats.new()
+@export var battle_stats:BattleStats
 
 # TEMPORARY
+var is_dead:bool = false
 func _ready() -> void:
 	$ProgressBar.max_value = battle_stats.max_health
 
 func _physics_process(delta: float) -> void:
-	# Movement
-	apply_state(delta)
-	
-	# Interact
-	if (Input.is_action_just_pressed("interact")):
-		var target:Interactible = get_interactible()
-		if target != null: target.interact()
-	
-	# TEMPORARY
-	player_attack.rotation = direction.angle()
-	$ProgressBar.value = battle_stats.health
-	$Sprite2D.flip_h = direction.x < 0
+	if !is_dead:
+		# Movement
+		apply_state(delta)
+		
+		# Interact
+		if (Input.is_action_just_pressed("interact")):
+			var target:Interactible = get_interactible()
+			if target != null: target.interact()
+		
+		# TEMPORARY
+		player_attack.rotation = direction.angle()
+		$ProgressBar.value = battle_stats.health
+		$Sprite2D.flip_h = direction.x < 0
+		
+		if battle_stats.health <= 0:
+			death()
 
 # State machine
 func test_attack() -> bool:
@@ -84,19 +88,19 @@ func apply_state(delta:float):
 				if !test_defense():
 					if moving_vector.length_squared() > 0:
 						direction = moving_vector
-						current_speed = move_toward(velocity.length(), speed, acceleration * delta)
+						current_speed = move_toward(velocity.length(), battle_stats.move_speed, acceleration * delta)
 						velocity = direction * current_speed
 						test_dash()
 					else:
 						animation_player.play(&"idle")
 						current_state = INPUT_STATES.IDLE
 		INPUT_STATES.DASH:
-			velocity = direction * speed * dash_multiplier
+			velocity = direction * battle_stats.move_speed * dash_multiplier
 			
 			if dash_duration.is_stopped():
 				animation_player.play(&"idle")
 				current_state = INPUT_STATES.IDLE
-				velocity = direction * speed
+				velocity = direction * battle_stats.move_speed
 		INPUT_STATES.ATTACK:
 			if !test_dash() and Input.is_action_just_pressed("attack"):
 				combo_component.attack_pressed()
@@ -111,15 +115,21 @@ func apply_state(delta:float):
 
 # Attack and defense
 func hit(source:Projectile) -> void:
-	if current_state == INPUT_STATES.DEFENSE:
-		current_state = INPUT_STATES.PARRY
-		velocity = (global_position - source.position).normalized() * 100
-		defense_cooldown.stop()
-		animation_player.play(&"parry")
-		source.delete()
-	elif current_state != INPUT_STATES.DASH:
-		battle_stats.damage_action(source.damage)
-		source.delete()
+	if !is_dead:
+		if current_state == INPUT_STATES.DEFENSE:
+			current_state = INPUT_STATES.PARRY
+			velocity = (global_position - source.position).normalized() * 100
+			defense_cooldown.stop()
+			animation_player.play(&"parry")
+			source.hit()
+		elif current_state != INPUT_STATES.DASH:
+			battle_stats.health -= source.damage
+			source.hit()
+func death() -> void:
+	if !is_dead:
+		is_dead = true
+		$ProgressBar.visible = false
+		animation_player.play(&"death")
 
 func update_attack(combo:ComboStep) -> void:
 	player_attack.reset(combo)
@@ -127,6 +137,8 @@ func attack_ended() -> void:
 	combo_component.attack_ended()
 func get_attack_speed() -> float:
 	return battle_stats.attack_speed
+func get_attack_damage() -> float:
+	return battle_stats.attack_base
 
 func get_interactible() -> Interactible:
 	var bodies:Array[Area2D] = interact_box.get_overlapping_areas()
@@ -148,9 +160,9 @@ func get_interactible() -> Interactible:
 	
 	return closest_body;
 
-func attack() -> void: pass
+#func attack() -> void: pass
 
 func _animation_finished(_anim_name: StringName) -> void:
-	if !animation_player.is_playing():
+	if !animation_player.is_playing() and !is_dead:
 		animation_player.play(&"idle")
 		current_state = INPUT_STATES.IDLE

@@ -1,13 +1,14 @@
 [gd_scene format=3 uid="uid://b3vy614cvlscq"]
 
-[ext_resource type="Script" uid="uid://b6kldtw157g1g" path="res://assets/combat/player/person.gd" id="1_fxbw8"]
-[ext_resource type="PackedScene" uid="uid://dvvvur5kmsed" path="res://assets/combat/items/weapons/player_attack/player_attack.tscn" id="2_6vnt6"]
-[ext_resource type="Texture2D" uid="uid://dpygj0rlqcsh7" path="res://assets/combat/player/player.png" id="3_kehum"]
-[ext_resource type="PackedScene" uid="uid://cyq3dwje0pld3" path="res://assets/combat/components/hitbox/hitbox_component.tscn" id="3_pk3nl"]
-[ext_resource type="Script" uid="uid://x1k5vv7omye0" path="res://assets/combat/components/combo/combo.gd" id="5_c0hod"]
-[ext_resource type="Script" uid="uid://brtoqmwvrg8ct" path="res://assets/combat/components/combo/combo_step.gd" id="6_flieh"]
-[ext_resource type="Resource" uid="uid://dv1y28h43fl1b" path="res://assets/combat/items/weapons/player_attack/combo/slash_1.tres" id="7_n785l"]
-[ext_resource type="Resource" uid="uid://dif7mq145uu1o" path="res://assets/combat/items/weapons/player_attack/combo/slash_2.tres" id="8_liuar"]
+[ext_resource type="Script" uid="uid://b6kldtw157g1g" path="res://assets/combat/player/player.gd" id="1_o82ep"]
+[ext_resource type="Texture2D" uid="uid://dpygj0rlqcsh7" path="res://assets/combat/player/player.png" id="2_i5t25"]
+[ext_resource type="PackedScene" uid="uid://cyq3dwje0pld3" path="res://assets/combat/components/hitbox/hitbox_component.tscn" id="3_v1oti"]
+[ext_resource type="PackedScene" uid="uid://dvvvur5kmsed" path="res://assets/combat/items/weapons/player_attack/player_attack.tscn" id="4_sxrry"]
+[ext_resource type="Script" uid="uid://x1k5vv7omye0" path="res://assets/combat/components/combo/combo.gd" id="5_cci1a"]
+[ext_resource type="Script" uid="uid://brtoqmwvrg8ct" path="res://assets/combat/components/combo/combo_step.gd" id="6_iaai1"]
+[ext_resource type="Resource" uid="uid://dv1y28h43fl1b" path="res://assets/combat/items/weapons/player_attack/combo/slash_1.tres" id="7_x2i0v"]
+[ext_resource type="Resource" uid="uid://dif7mq145uu1o" path="res://assets/combat/items/weapons/player_attack/combo/slash_2.tres" id="8_pty2c"]
+[ext_resource type="Script" uid="uid://b7dim26fsiywx" path="res://assets/combat/components/battle_stats.gd" id="9_x24e2"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_7hup6"]
 radius = 25.0
@@ -77,6 +78,23 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 1,
 "values": [20, 21, 22, 23]
+}
+
+[sub_resource type="Animation" id="Animation_o82ep"]
+resource_name = "death"
+length = 1.25
+step = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.75, 1, 1.25),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [24, 25, 26, 27, 28, 29]
 }
 
 [sub_resource type="Animation" id="Animation_g7f4q"]
@@ -154,15 +172,16 @@ _data = {
 &"RESET": SubResource("Animation_trvqc"),
 &"attack": SubResource("Animation_pmqa1"),
 &"dash": SubResource("Animation_hkysf"),
+&"death": SubResource("Animation_o82ep"),
 &"defense": SubResource("Animation_g7f4q"),
 &"idle": SubResource("Animation_fop1u"),
 &"moving": SubResource("Animation_j8ptq"),
 &"parry": SubResource("Animation_7hf3j")
 }
 
-[node name="Player" type="CharacterBody2D" unique_id=485751000 node_paths=PackedStringArray("interact_box", "dash_timer", "dash_duration", "defense_cooldown", "animation_player", "combo_component", "player_attack")]
+[node name="Player" type="CharacterBody2D" unique_id=485751000 node_paths=PackedStringArray("interact_box", "dash_timer", "dash_duration", "defense_cooldown", "animation_player", "combo_component", "player_attack", "battle_stats")]
 collision_layer = 2
-script = ExtResource("1_fxbw8")
+script = ExtResource("1_o82ep")
 interact_box = NodePath("InteractBox")
 dash_timer = NodePath("Cooldowns/DashTimer")
 dash_duration = NodePath("Cooldowns/DashDuration")
@@ -170,11 +189,12 @@ defense_cooldown = NodePath("Cooldowns/DefenseCooldown")
 animation_player = NodePath("AnimationPlayer")
 combo_component = NodePath("ComboComponent")
 player_attack = NodePath("PlayerAttack")
+battle_stats = NodePath("BattleStats")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=984508428]
-texture = ExtResource("3_kehum")
+texture = ExtResource("2_i5t25")
 hframes = 5
-vframes = 5
+vframes = 6
 
 [node name="Collision" type="CollisionShape2D" parent="." unique_id=98441109]
 position = Vector2(0, 20)
@@ -187,7 +207,7 @@ monitorable = false
 position = Vector2(0, 13)
 shape = SubResource("CircleShape2D_pvnrs")
 
-[node name="HitboxComponent" parent="." unique_id=2065939896 node_paths=PackedStringArray("parent") instance=ExtResource("3_pk3nl")]
+[node name="HitboxComponent" parent="." unique_id=2065939896 node_paths=PackedStringArray("parent") instance=ExtResource("3_v1oti")]
 collision_layer = 2
 collision_mask = 16
 parent = NodePath("..")
@@ -218,12 +238,16 @@ offset_bottom = -67.0
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=208563042]
 libraries/ = SubResource("AnimationLibrary_7j67e")
 
-[node name="PlayerAttack" parent="." unique_id=2079734728 node_paths=PackedStringArray("player") instance=ExtResource("2_6vnt6")]
+[node name="PlayerAttack" parent="." unique_id=2079734728 node_paths=PackedStringArray("player") instance=ExtResource("4_sxrry")]
 player = NodePath("..")
 
 [node name="ComboComponent" type="Node" parent="." unique_id=886147519 node_paths=PackedStringArray("player")]
-script = ExtResource("5_c0hod")
+script = ExtResource("5_cci1a")
 player = NodePath("..")
-combo_steps = Array[ExtResource("6_flieh")]([ExtResource("7_n785l"), ExtResource("8_liuar")])
+combo_steps = Array[ExtResource("6_iaai1")]([ExtResource("7_x2i0v"), ExtResource("8_pty2c")])
+
+[node name="BattleStats" type="Node" parent="." unique_id=2081224177]
+script = ExtResource("9_x24e2")
+move_speed = 300.0
 
 [connection signal="animation_finished" from="AnimationPlayer" to="." method="_animation_finished"]

@@ -1,24 +1,93 @@
 [gd_scene format=3 uid="uid://b2ueedc6xme37"]
 
-[ext_resource type="Script" uid="uid://unmqyngk1y7b" path="res://assets/combat/projectile/projectile.gd" id="1_gkg7n"]
+[ext_resource type="Script" uid="uid://bnm0xhkv58gsa" path="res://assets/combat/enemies/first_boss/attack_1/animated_attack.gd" id="1_festx"]
 [ext_resource type="Texture2D" uid="uid://d27yvxpme084b" path="res://assets/combat/enemies/first_boss/attack_1/attack_1.png" id="2_festx"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_h6n7b"]
-radius = 125.19585
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mjtu0"]
+size = Vector2(823, 275)
 
-[node name="Bullet" type="Area2D" unique_id=1906886183]
+[sub_resource type="Animation" id="Animation_mjtu0"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:monitorable")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_tg5s5"]
+resource_name = "default"
+length = 0.21875
+step = 0.03125
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.03125, 0.0625, 0.09375, 0.125, 0.15625, 0.1875, 0.21875),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:monitorable")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0625),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_454du"]
+_data = {
+&"RESET": SubResource("Animation_mjtu0"),
+&"default": SubResource("Animation_tg5s5")
+}
+
+[node name="Bullet" type="Area2D" unique_id=1906886183 node_paths=PackedStringArray("animation")]
+z_index = -1
 collision_layer = 16
 collision_mask = 2
 monitoring = false
-script = ExtResource("1_gkg7n")
-direction = Vector2(0, 0)
-speed = 0.0
-damage = 3.0
-life_time = 0.1
+monitorable = false
+script = ExtResource("1_festx")
+animation = NodePath("AnimationPlayer")
+damage = 8.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1941911572]
 texture = ExtResource("2_festx")
+hframes = 3
+vframes = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1760329319]
-position = Vector2(1, 37)
-shape = SubResource("CircleShape2D_h6n7b")
+position = Vector2(-4.5, 111.5)
+shape = SubResource("RectangleShape2D_mjtu0")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=885308840]
+libraries/ = SubResource("AnimationLibrary_454du")
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

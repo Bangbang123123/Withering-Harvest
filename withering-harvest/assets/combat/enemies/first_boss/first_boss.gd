@@ -1,53 +1,84 @@
 extends CharacterBody2D
 
-const SPEED = 300.0
 @export var target:Node2D
 @export var animation_player:AnimationPlayer
 @export var attack_1_projectile:PackedScene
 @export var attack_2_projectile:PackedScene
+@export var attack_3_projectile:PackedScene
+@export var attack_cooldown:Timer
+@export var battle_stats:BattleStats
 
+var target_direction:Vector2
+var target_distance:float
 var direction:Vector2
 var in_attack:bool = false
+var is_dead:bool = false
+
+func _ready() -> void:
+	# TEMPORARY
+	$ProgressBar.max_value = battle_stats.max_health
 
 func _process(_delta: float) -> void:
-	if !animation_player.is_playing():
-		animation_player.play(&"idle")
-	
-	direction = (target.global_position - global_position).normalized()
-	if !in_attack:
-		velocity = direction * SPEED
-		$Sprite2D.flip_h = sign(direction.x) < 0
-		
-		move_and_slide()
-		
-		if target.global_position.distance_squared_to(global_position) < 16000:
-			in_attack = true
-			attack_1()
-		elif target.global_position.distance_squared_to(global_position) > 600000:
-			in_attack = true
-			attack_2()
+	# TEMPORARY
+	$ProgressBar.value = battle_stats.health
+	if battle_stats.health <= 0:
+		death()
+	else:
+		direction = (target.global_position - global_position).normalized()
+		if !in_attack:
+			target_distance = (target.global_position - global_position).length()
+			velocity = direction * battle_stats.move_speed
+			$Sprite2D.flip_h = sign(direction.x) < 0
+			
+			if target_distance >= 200:
+				move_and_slide()
+				if !animation_player.is_playing():
+					animation_player.play(&"idle")
+			elif animation_player.is_playing():
+				animation_player.stop()
+			
+			if attack_cooldown.is_stopped():
+				if  target_distance < 400:
+					in_attack = true
+					if randf() < 0.5:
+						attack_1()
+					else:
+						attack_3()
+				elif target_distance > 600:
+					in_attack = true
+					attack_2()
 
-
-func attack_1():
+# Attacks
+func attack_1() -> void:
 	animation_player.play(&"attack_1_charge")
 	await animation_player.animation_finished
 	animation_player.play(&"attack_1_hold")
-	await get_tree().create_timer(0.5).timeout
+	await get_tree().create_timer(0.5 / battle_stats.attack_speed).timeout
 	animation_player.play(&"attack_1_release")
 	await animation_player.animation_finished
+	attack_cooldown.start(2.0 / battle_stats.attack_speed)
 	in_attack = false
-
-func attack_2():
+func attack_1_action() -> void:
+	var attack:Projectile = attack_1_projectile.instantiate()
+	attack.global_position = global_position
+	attack.damage *= battle_stats.attack_base
+	
+	attack.source = self
+	get_tree().current_scene.add_child(attack)
+func attack_2() -> void:
 	animation_player.play(&"attack_2")
 	await animation_player.animation_finished
+	attack_cooldown.start(0.5 / battle_stats.attack_speed)
 	in_attack = false
-
-func attack_2_action():
-	var target_direction:Vector2 = (target.global_position - global_position).normalized()
-	
+func attack_2_action() -> void:
+	target_direction = (target.global_position - global_position).normalized()
 	var tang_direction:Vector2 = Vector2(-target_direction.y, target_direction.x)
 	
 	var end_point:Vector2 = (6.0 * target.global_position - global_position) * 0.2
+	
+	if end_point.length() < 1000:
+		end_point = end_point.normalized() * 1000
+	
 	var distance:float = (end_point - global_position).length()/2.0
 	
 	
@@ -57,25 +88,41 @@ func attack_2_action():
 	spawn_curved_projectile(control_point,end_point)
 	control_point = (global_position + end_point) * 0.5 - (tang_direction * distance)
 	spawn_curved_projectile(control_point,end_point)
-	
-
 func spawn_curved_projectile(control_point:Vector2,end_point:Vector2) -> void:
 	var attack:CurvedProjectile = attack_2_projectile.instantiate()
 	attack.global_position = global_position
 	attack.start_pos = global_position
 	attack.control_point = control_point
 	attack.target_pos = end_point
-	attack.speed = 800 / (target.global_position - global_position).length()
-	
-	add_child(attack)
-	print("spawn")
-
-func attack_1_action():
-	var attack:Projectile = attack_1_projectile.instantiate()
-	if $Sprite2D.flip_h:
-		attack.position = Vector2(-100,0)
-	else:
-		attack.position = Vector2(100,0)
-	
+	attack.speed = 800 / (end_point - global_position).length()
 	attack.source = self
-	self.add_child(attack)
+	attack.damage *= battle_stats.attack_base
+	
+	get_tree().current_scene.add_child(attack)
+func attack_3() -> void:
+	animation_player.play(&"attack_3_first")
+	await animation_player.animation_finished
+	animation_player.play(&"attack_3_second")
+	await animation_player.animation_finished
+	attack_cooldown.start(1.0 / battle_stats.attack_speed)
+	in_attack = false
+func attack_3_action() -> void:
+	target_direction = (target.global_position - global_position).normalized()
+	var attack:Projectile = attack_3_projectile.instantiate()
+	attack.global_position = global_position
+	attack.direction = target_direction
+	attack.rotation = target_direction.angle()
+	attack.source = self
+	attack.damage *= battle_stats.attack_base
+	
+	get_tree().current_scene.add_child(attack)
+
+# Health
+func hit(damage:float) -> void:
+	battle_stats.health -= damage
+func death() -> void:
+	if !is_dead:
+		is_dead = true
+		$ProgressBar.visible = false
+		animation_player.play(&"death")
+		await animation_player.animation_finished

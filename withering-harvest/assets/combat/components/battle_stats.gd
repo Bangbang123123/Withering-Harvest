@@ -1,4 +1,4 @@
-class_name BattleStats extends Resource
+class_name BattleStats extends Node
 
 # Health
 @export var max_health: float = 20:
@@ -10,12 +10,8 @@ class_name BattleStats extends Resource
 		health = clamp(value,0,max_health)
 
 # Attack
-# @export var attack_mult: float
 @export var attack_base: float = 1
 @export var attack_speed: float = 2.5
 
 # Speed
 @export var move_speed: float = 200
-
-func damage_action(damage:float) -> void:
-	health -= damage

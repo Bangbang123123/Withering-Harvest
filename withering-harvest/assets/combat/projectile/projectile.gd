@@ -11,7 +11,7 @@ func _process(delta: float) -> void:
 	time += delta
 	position += direction * delta * speed
 	if source.global_position.distance_squared_to(global_position) >= 10000000 or time >= life_time:
-		delete()
+		queue_free()
 
-func delete() -> void:
+func hit() -> void:
 	queue_free()

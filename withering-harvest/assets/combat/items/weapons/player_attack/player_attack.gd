@@ -15,7 +15,7 @@ func attack() -> void:
 	
 	for target in targets:
 		if target.has_method(&"hit"):
-			pass
+			target.hit(player.get_attack_damage())
 
 func _on_animation_player_animation_finished(_anim_name: StringName) -> void:
 	player.attack_ended()
