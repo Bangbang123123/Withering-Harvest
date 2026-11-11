@@ -160,8 +160,6 @@ func get_interactible() -> Interactible:
 	
 	return closest_body;
 
-#func attack() -> void: pass
-
 func _animation_finished(_anim_name: StringName) -> void:
 	if !animation_player.is_playing() and !is_dead:
 		animation_player.play(&"idle")
