@@ -12,7 +12,7 @@ class_name BattleStats extends Resource
 # Attack
 # @export var attack_mult: float
 @export var attack_base: float = 1
-@export var attack_speed: float = 5
+@export var attack_speed: float = 2.5
 
 # Speed
 @export var move_speed: float = 200

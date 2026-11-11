@@ -5,6 +5,7 @@ class_name PlayerAttack extends Area2D
 @export var shape:CollisionShape2D
 
 func reset(combo:ComboStep) -> void:
+	animation.speed_scale = player.get_attack_speed()
 	animation.play(combo.animation_name)
 	shape.shape.radius = combo.hitbox_radius
 	position = combo.hitbox_position

@@ -6,4 +6,5 @@
 script = ExtResource("1_5et7j")
 animation_name = &"slash_1"
 hitbox_radius = 65.0
+input_buffer = 0.5
 metadata/_custom_type_script = "uid://brtoqmwvrg8ct"

@@ -160,7 +160,7 @@ _data = {
 &"parry": SubResource("Animation_7hf3j")
 }
 
-[node name="Person" type="CharacterBody2D" unique_id=485751000 node_paths=PackedStringArray("interact_box", "dash_timer", "dash_duration", "defense_cooldown", "animation_player", "combo_component", "player_attack")]
+[node name="Player" type="CharacterBody2D" unique_id=485751000 node_paths=PackedStringArray("interact_box", "dash_timer", "dash_duration", "defense_cooldown", "animation_player", "combo_component", "player_attack")]
 collision_layer = 2
 script = ExtResource("1_fxbw8")
 interact_box = NodePath("InteractBox")

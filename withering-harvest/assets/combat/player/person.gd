@@ -14,7 +14,7 @@ enum INPUT_STATES {IDLE, MOVING, DASH, CHARGING, ATTACK, PARRY, DEFENSE}
 var current_speed:float = 0
 var direction:Vector2 = Vector2(0,0)
 var motion:Vector2 = Vector2.ZERO
-const speed:float = 500
+const speed:float = 300
 const acceleration:float = 2000
 const friction:float = 2000
 const dash_multiplier:float = 7
@@ -125,6 +125,9 @@ func update_attack(combo:ComboStep) -> void:
 	player_attack.reset(combo)
 func attack_ended() -> void:
 	combo_component.attack_ended()
+func get_attack_speed() -> float:
+	return battle_stats.attack_speed
+
 func get_interactible() -> Interactible:
 	var bodies:Array[Area2D] = interact_box.get_overlapping_areas()
 	var closest_body:Interactible = null
