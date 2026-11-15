@@ -9,6 +9,12 @@
 [ext_resource type="Resource" uid="uid://dv1y28h43fl1b" path="res://assets/combat/items/weapons/player_attack/combo/slash_1.tres" id="7_x2i0v"]
 [ext_resource type="Resource" uid="uid://dif7mq145uu1o" path="res://assets/combat/items/weapons/player_attack/combo/slash_2.tres" id="8_pty2c"]
 [ext_resource type="Script" uid="uid://b7dim26fsiywx" path="res://assets/combat/components/battle_stats.gd" id="9_x24e2"]
+[ext_resource type="PackedScene" uid="uid://p6hos0xly6ho" path="res://assets/combat/items/weapons/abyssbloom/abyssbloom.tscn" id="10_i5t25"]
+[ext_resource type="Script" uid="uid://bbch6lmi3g3vo" path="res://assets/combat/components/state_machine/state_machine.gd" id="10_iaai1"]
+[ext_resource type="Script" uid="uid://c07227875tauu" path="res://assets/combat/player/states/idle_state.gd" id="11_x2i0v"]
+[ext_resource type="Script" uid="uid://bqpcty0yxfta4" path="res://assets/combat/player/states/dash_state.gd" id="12_pty2c"]
+[ext_resource type="Script" uid="uid://0c8swbsygqtv" path="res://assets/combat/player/states/defense_state.gd" id="13_x24e2"]
+[ext_resource type="Script" uid="uid://byq1qtrv8756" path="res://assets/combat/player/states/move_state.gd" id="14_x2i0v"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_7hup6"]
 radius = 25.0
@@ -86,6 +92,7 @@ tracks/0/keys = {
 [sub_resource type="Animation" id="Animation_g7f4q"]
 resource_name = "defense"
 length = 0.25
+loop_mode = 1
 step = 0.0625
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -119,7 +126,7 @@ tracks/0/keys = {
 }
 
 [sub_resource type="Animation" id="Animation_j8ptq"]
-resource_name = "moving"
+resource_name = "move"
 length = 0.5
 loop_mode = 1
 step = 0.125
@@ -161,20 +168,19 @@ _data = {
 &"death": SubResource("Animation_o82ep"),
 &"defense": SubResource("Animation_g7f4q"),
 &"idle": SubResource("Animation_fop1u"),
-&"moving": SubResource("Animation_j8ptq"),
+&"move": SubResource("Animation_j8ptq"),
 &"parry": SubResource("Animation_7hf3j")
 }
 
-[node name="Player" type="CharacterBody2D" unique_id=485751000 node_paths=PackedStringArray("interact_box", "dash_timer", "dash_duration", "defense_cooldown", "animation_player", "combo_component", "player_attack", "battle_stats")]
+[node name="Player" type="CharacterBody2D" unique_id=485751000 node_paths=PackedStringArray("interact_box", "dash_timer", "defense_cooldown", "weapon", "state_machine", "animation_player", "battle_stats")]
 collision_layer = 2
 script = ExtResource("1_o82ep")
 interact_box = NodePath("InteractBox")
 dash_timer = NodePath("Cooldowns/DashTimer")
-dash_duration = NodePath("Cooldowns/DashDuration")
 defense_cooldown = NodePath("Cooldowns/DefenseCooldown")
+weapon = NodePath("Hotbar/AbyssBloom")
+state_machine = NodePath("StateMachine")
 animation_player = NodePath("AnimationPlayer")
-combo_component = NodePath("ComboComponent")
-player_attack = NodePath("PlayerAttack")
 battle_stats = NodePath("BattleStats")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=984508428]
@@ -202,6 +208,19 @@ parent = NodePath("..")
 position = Vector2(0, 20)
 shape = SubResource("CircleShape2D_7hup6")
 
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=1884467417]
+offset_left = -75.0
+offset_top = -94.0
+offset_right = 76.0
+offset_bottom = -67.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=208563042]
+libraries/ = SubResource("AnimationLibrary_7j67e")
+
+[node name="PlayerAttack" parent="." unique_id=2079734728 node_paths=PackedStringArray("player") instance=ExtResource("4_sxrry")]
+visible = false
+player = NodePath("..")
+
 [node name="Cooldowns" type="Node" parent="." unique_id=839120571]
 
 [node name="DashTimer" type="Timer" parent="Cooldowns" unique_id=1448068195]
@@ -215,18 +234,6 @@ one_shot = true
 [node name="DefenseCooldown" type="Timer" parent="Cooldowns" unique_id=754928694]
 one_shot = true
 
-[node name="ProgressBar" type="ProgressBar" parent="." unique_id=1884467417]
-offset_left = -75.0
-offset_top = -94.0
-offset_right = 76.0
-offset_bottom = -67.0
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=208563042]
-libraries/ = SubResource("AnimationLibrary_7j67e")
-
-[node name="PlayerAttack" parent="." unique_id=2079734728 node_paths=PackedStringArray("player") instance=ExtResource("4_sxrry")]
-player = NodePath("..")
-
 [node name="ComboComponent" type="Node" parent="." unique_id=886147519 node_paths=PackedStringArray("player")]
 script = ExtResource("5_cci1a")
 player = NodePath("..")
@@ -234,6 +241,54 @@ combo_steps = Array[ExtResource("6_iaai1")]([ExtResource("7_x2i0v"), ExtResource
 
 [node name="BattleStats" type="Node" parent="." unique_id=2081224177]
 script = ExtResource("9_x24e2")
+attack_speed = 2.0
 move_speed = 300.0
+
+[node name="StateMachine" type="Node" parent="." unique_id=1396671445 node_paths=PackedStringArray("initial_state", "animation")]
+script = ExtResource("10_iaai1")
+initial_state = NodePath("Idle")
+animation = NodePath("../AnimationPlayer")
+metadata/_custom_type_script = "uid://bbch6lmi3g3vo"
+
+[node name="Idle" type="Node" parent="StateMachine" unique_id=1324756585]
+script = ExtResource("11_x2i0v")
+metadata/_custom_type_script = "uid://c07227875tauu"
+
+[node name="Dash" type="Node" parent="StateMachine" unique_id=800551701]
+script = ExtResource("12_pty2c")
+metadata/_custom_type_script = "uid://bqpcty0yxfta4"
+
+[node name="Defense" type="Node" parent="StateMachine" unique_id=989644348]
+script = ExtResource("13_x24e2")
+metadata/_custom_type_script = "uid://0c8swbsygqtv"
+
+[node name="Move" type="Node" parent="StateMachine" unique_id=536725087]
+script = ExtResource("14_x2i0v")
+metadata/_custom_type_script = "uid://byq1qtrv8756"
+
+[node name="Hotbar" type="Node2D" parent="." unique_id=166056202]
+
+[node name="AbyssBloom" parent="Hotbar" unique_id=976902313 node_paths=PackedStringArray("battle_stats") instance=ExtResource("10_i5t25")]
+position = Vector2(46, 0)
+battle_stats = NodePath("../../BattleStats")
+max_stacks = 20.0
+
+[node name="charge" type="ProgressBar" parent="." unique_id=963001614]
+offset_left = 91.0
+offset_top = -33.0
+offset_right = 120.0
+offset_bottom = 92.0
+max_value = 1.0
+value = 1.0
+fill_mode = 3
+
+[node name="combo" type="ProgressBar" parent="." unique_id=1511986887]
+offset_left = 136.0
+offset_top = -33.0
+offset_right = 165.0
+offset_bottom = 92.0
+max_value = 20.0
+value = 1.0
+fill_mode = 3
 
 [connection signal="animation_finished" from="AnimationPlayer" to="." method="_animation_finished"]

@@ -50,13 +50,13 @@ func _process(_delta: float) -> void:
 
 # Attacks
 func attack_1() -> void:
-	animation_player.play(&"attack_1_charge")
-	await animation_player.animation_finished
+	if await change_animation(&"attack_1_charge") and await change_animation(&"attack_1_hold"):
+		await get_tree().create_timer(0.5 / battle_stats.attack_speed).timeout
+		if await change_animation(&"attack_1_release"):
+			attack_cooldown.start(2.0 / battle_stats.attack_speed)
 	animation_player.play(&"attack_1_hold")
-	await get_tree().create_timer(0.5 / battle_stats.attack_speed).timeout
-	animation_player.play(&"attack_1_release")
-	await animation_player.animation_finished
-	attack_cooldown.start(2.0 / battle_stats.attack_speed)
+	
+	
 	in_attack = false
 func attack_1_action() -> void:
 	var attack:Projectile = attack_1_projectile.instantiate()
@@ -66,9 +66,8 @@ func attack_1_action() -> void:
 	attack.source = self
 	get_tree().current_scene.add_child(attack)
 func attack_2() -> void:
-	animation_player.play(&"attack_2")
-	await animation_player.animation_finished
-	attack_cooldown.start(0.5 / battle_stats.attack_speed)
+	if await change_animation(&"attack_2"):
+		attack_cooldown.start(0.5 / battle_stats.attack_speed)
 	in_attack = false
 func attack_2_action() -> void:
 	target_direction = (target.global_position - global_position).normalized()
@@ -100,11 +99,9 @@ func spawn_curved_projectile(control_point:Vector2,end_point:Vector2) -> void:
 	
 	get_tree().current_scene.add_child(attack)
 func attack_3() -> void:
-	animation_player.play(&"attack_3_first")
-	await animation_player.animation_finished
-	animation_player.play(&"attack_3_second")
-	await animation_player.animation_finished
-	attack_cooldown.start(1.0 / battle_stats.attack_speed)
+	if await change_animation(&"attack_3_first") and await change_animation(&"attack_3_second"):
+		attack_cooldown.start(1.0 / battle_stats.attack_speed)
+	
 	in_attack = false
 func attack_3_action() -> void:
 	target_direction = (target.global_position - global_position).normalized()
@@ -116,6 +113,15 @@ func attack_3_action() -> void:
 	attack.damage *= battle_stats.attack_base
 	
 	get_tree().current_scene.add_child(attack)
+
+func change_animation(anim_name:StringName) -> bool:
+	if !is_dead: 
+		animation_player.play(anim_name)
+		await animation_player.animation_finished
+		return animation_player.current_animation == anim_name
+	return false
+	
+	# MAKE A SIGNAL THAT IS CHANGED BY ATTACK COMMANDS AND DEATH COMMANDS (AWAIT ANIM_END) AND CHECK IF LAST ANIMATION IS DEATH OR OTHER ONE
 
 # Health
 func hit(damage:float) -> void:
