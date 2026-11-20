@@ -14,6 +14,11 @@ var direction:Vector2
 var in_attack:bool = false
 var is_dead:bool = false
 
+# Sounds
+@export var audio:AudioComponent
+@export var death_sound:AudioStream = preload("res://assets/combat/components/sound/sfx_crystal_boss_spawn.mp3")
+@export var attack_1_sound:AudioStream = preload("res://assets/combat/components/sound/sfx_golem_boss_ground_punch.mp3")
+
 func _ready() -> void:
 	# TEMPORARY
 	$ProgressBar.max_value = battle_stats.max_health
@@ -51,6 +56,7 @@ func _process(_delta: float) -> void:
 # Attacks
 func attack_1() -> void:
 	animation_player.play(&"attack_1_charge")
+	audio.play_sound(attack_1_sound)
 	await animation_player.animation_finished
 	animation_player.play(&"attack_1_hold")
 	await get_tree().create_timer(0.5 / battle_stats.attack_speed).timeout
@@ -124,5 +130,8 @@ func death() -> void:
 	if !is_dead:
 		is_dead = true
 		$ProgressBar.visible = false
+		
 		animation_player.play(&"death")
+		await get_tree().create_timer(1.0).timeout
+		audio.play_sound(death_sound)
 		await animation_player.animation_finished

@@ -18,6 +18,13 @@ const acceleration:float = 2000
 const friction:float = 2000
 const dash_multiplier:float = 7
 
+# Sounds
+@export var audio:AudioComponent
+@export var death_sound:AudioStream = preload("res://assets/combat/components/sound/sfx_player_death.mp3")
+@export var parry_sound:AudioStream = preload("res://assets/combat/components/sound/sfx_player_parry.mp3")
+@export var attack_sound:AudioStream = preload("res://assets/combat/components/sound/sfx_player_normal_attack.mp3")
+
+
 # Stats
 var current_state:int = INPUT_STATES.IDLE
 @export var battle_stats:BattleStats
@@ -121,6 +128,7 @@ func hit(source:Projectile) -> void:
 			velocity = (global_position - source.position).normalized() * 100
 			defense_cooldown.stop()
 			animation_player.play(&"parry")
+			audio.play_sound(parry_sound)
 			source.hit()
 		elif current_state != INPUT_STATES.DASH:
 			battle_stats.health -= source.damage
@@ -129,9 +137,11 @@ func death() -> void:
 	if !is_dead:
 		is_dead = true
 		$ProgressBar.visible = false
+		audio.play_sound(death_sound)
 		animation_player.play(&"death")
 
 func update_attack(combo:ComboStep) -> void:
+	audio.play_sound(attack_sound)
 	player_attack.reset(combo)
 func attack_ended() -> void:
 	combo_component.attack_ended()

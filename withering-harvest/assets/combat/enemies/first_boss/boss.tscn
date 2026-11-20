@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://g5w5rurw70fh" path="res://assets/combat/enemies/first_boss/attack_2/attack_2.tscn" id="3_1uaky"]
 [ext_resource type="PackedScene" uid="uid://djoua50vostet" path="res://assets/combat/enemies/first_boss/attack_3/attack_3.tscn" id="4_ryx4b"]
 [ext_resource type="Script" uid="uid://b7dim26fsiywx" path="res://assets/combat/components/battle_stats.gd" id="6_6kkfm"]
+[ext_resource type="Script" uid="uid://bvrq8h4uy5n0j" path="res://assets/combat/components/sound/audio_component.gd" id="7_3ad4k"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 size = Vector2(196, 113)
@@ -228,7 +229,7 @@ _data = {
 &"idle": SubResource("Animation_ryx4b")
 }
 
-[node name="Boss" type="CharacterBody2D" unique_id=686078991 node_paths=PackedStringArray("animation_player", "attack_cooldown", "battle_stats")]
+[node name="Boss" type="CharacterBody2D" unique_id=686078991 node_paths=PackedStringArray("animation_player", "attack_cooldown", "battle_stats", "audio")]
 collision_layer = 4
 collision_mask = 9
 script = ExtResource("1_p2n2d")
@@ -238,6 +239,7 @@ attack_2_projectile = ExtResource("3_1uaky")
 attack_3_projectile = ExtResource("4_ryx4b")
 attack_cooldown = NodePath("AttackCooldown")
 battle_stats = NodePath("BattleStats")
+audio = NodePath("AudioComponent")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=277309241]
 position = Vector2(5, 71.5)
@@ -265,3 +267,10 @@ offset_left = -87.0
 offset_top = -79.0
 offset_right = 101.0
 offset_bottom = -52.0
+
+[node name="AudioComponent" type="Node" parent="." unique_id=1534701665 node_paths=PackedStringArray("audio_player")]
+script = ExtResource("7_3ad4k")
+audio_player = NodePath("AudioStreamPlayer")
+metadata/_custom_type_script = "uid://bvrq8h4uy5n0j"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="AudioComponent" unique_id=1846960486]
