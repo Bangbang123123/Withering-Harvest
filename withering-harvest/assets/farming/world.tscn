@@ -28,6 +28,9 @@ position = Vector2(1323, 678)
 visible = false
 position = Vector2(1320, 443)
 
+[node name="Boss" parent="." unique_id=686078991 node_paths=PackedStringArray("target") instance=ExtResource("5_tk3rn")]
+target = NodePath("../person")
+
 [node name="Button" type="Button" parent="." unique_id=533608659]
 visible = false
 offset_left = 55.0
@@ -36,9 +39,6 @@ offset_right = 135.0
 offset_bottom = 82.0
 text = "Exit"
 script = ExtResource("4_pkjy4")
-
-[node name="Boss" parent="." unique_id=686078991 node_paths=PackedStringArray("target") instance=ExtResource("5_tk3rn")]
-target = NodePath("../person")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=976512864]
 stream = ExtResource("7_pkjy4")

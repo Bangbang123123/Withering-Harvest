@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://bigf2w8xbcnv7"]
+
+[ext_resource type="Script" uid="uid://djbtasweyfhkd" path="res://assets/combat/items/weapons/attack_instance/attack_instance.gd" id="1_oyj7a"]
+[ext_resource type="Texture2D" uid="uid://dsyqfyyiuwur5" path="res://assets/combat/items/weapons/abyssbloom/combo/slash2.png" id="2_fpg86"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
+radius = 73.109505
+
+[sub_resource type="Animation" id="Animation_6ycfm"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_v7ga0"]
+resource_name = "slash"
+length = 0.16666667
+step = 0.083333336
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.083333336, 0.16666667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [0, 1, 2]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.083333336),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"attack"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_dg88g"]
+_data = {
+&"RESET": SubResource("Animation_6ycfm"),
+&"slash": SubResource("Animation_v7ga0")
+}
+
+[node name="AttackInstance" type="Area2D" unique_id=166110308]
+collision_layer = 8
+collision_mask = 4
+script = ExtResource("1_oyj7a")
+metadata/_custom_type_script = "uid://djbtasweyfhkd"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=464607264]
+shape = SubResource("CircleShape2D_g4v7s")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2130370839]
+texture = ExtResource("2_fpg86")
+hframes = 2
+vframes = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=828323415]
+libraries/ = SubResource("AnimationLibrary_dg88g")
