@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://elq3g71t5i2n" path="res://assets/farming/blocks/farm_block/farm_block.tscn" id="3_u0vl2"]
 [ext_resource type="Script" uid="uid://dfjapfhdvmil4" path="res://assets/misc/button.gd" id="4_pkjy4"]
 [ext_resource type="PackedScene" uid="uid://dhq3bc73bgtgr" path="res://assets/combat/enemies/first_boss/boss.tscn" id="5_tk3rn"]
+[ext_resource type="AudioStream" uid="uid://bgrick00k4gbk" path="res://assets/combat/components/sound/game_theme_6.mp3" id="7_pkjy4"]
 
 [node name="Node2D" type="Node2D" unique_id=381991578]
 
@@ -38,3 +39,7 @@ offset_right = 135.0
 offset_bottom = 82.0
 text = "Exit"
 script = ExtResource("4_pkjy4")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=976512864]
+stream = ExtResource("7_pkjy4")
+autoplay = true
