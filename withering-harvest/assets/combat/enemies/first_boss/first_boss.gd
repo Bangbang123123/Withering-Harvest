@@ -55,13 +55,13 @@ func _process(_delta: float) -> void:
 
 # Attacks
 func attack_1() -> void:
-	animation_player.play(&"attack_1_charge")
-	audio.play_sound(attack_1_sound)
+	animation_player.play(&"attack_1")
 	await animation_player.animation_finished
-	animation_player.play(&"attack_1_hold")
-	
-	
+	attack_cooldown.start(2.0)
 	in_attack = false
+func play_attack_1_sound() -> void: audio.play_sound(attack_1_sound)
+
+
 func attack_1_action() -> void:
 	var attack:Projectile = attack_1_projectile.instantiate()
 	attack.global_position = global_position

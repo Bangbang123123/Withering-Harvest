@@ -12,7 +12,7 @@ const states := {
 @export var interact_box: Area2D
 @export var dash_timer:Timer
 @export var defense_cooldown:Timer
-@export var weapon:AxeWeapon
+@export var weapon:SwordWeapon
 @export var state_machine:StateMachine
 @export var animation_player:AnimationPlayer
 
@@ -29,7 +29,6 @@ const friction:float = 2000
 @export var parry_sound:AudioStream = preload("res://assets/combat/components/sound/sfx_player_parry.mp3")
 @export var attack_sound:AudioStream = preload("res://assets/combat/components/sound/sfx_player_normal_attack.mp3")
 
-
 # Stats
 @export var battle_stats:BattleStats
 
@@ -39,8 +38,6 @@ func _ready() -> void:
 	$ProgressBar.max_value = battle_stats.max_health
 
 func _physics_process(delta: float) -> void:
-	$charge.value = weapon.charge_time
-	$combo.value = weapon.combo_stacks
 	$Hotbar.rotation = direction.angle()
 	weapon.rotation = direction.angle()
 	
@@ -69,11 +66,9 @@ func hit(source:Projectile) -> void:
 		if state_machine.current_state is DefenseState and state_machine.current_state.defense_current_time <= parry_window:
 			source.hit()
 			state_machine.change_state(states.IDLE)
-			print("parry")
 		elif !state_machine.test_state(states.DASH):
 			battle_stats.health -= source.damage
 			source.hit()
-		print(state_machine.current_state.name)
 func death() -> void:
 	if !is_dead:
 		is_dead = true

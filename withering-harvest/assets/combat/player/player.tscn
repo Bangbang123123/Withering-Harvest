@@ -3,18 +3,18 @@
 [ext_resource type="Script" uid="uid://b6kldtw157g1g" path="res://assets/combat/player/player.gd" id="1_o82ep"]
 [ext_resource type="Texture2D" uid="uid://dpygj0rlqcsh7" path="res://assets/combat/player/player.png" id="2_i5t25"]
 [ext_resource type="PackedScene" uid="uid://cyq3dwje0pld3" path="res://assets/combat/components/hitbox/hitbox_component.tscn" id="3_v1oti"]
-[ext_resource type="PackedScene" uid="uid://dvvvur5kmsed" path="res://assets/combat/items/weapons/player_attack/player_attack.tscn" id="4_sxrry"]
-[ext_resource type="Script" uid="uid://x1k5vv7omye0" path="res://assets/combat/components/combo/combo.gd" id="5_cci1a"]
-[ext_resource type="Script" uid="uid://brtoqmwvrg8ct" path="res://assets/combat/components/combo/combo_step.gd" id="6_iaai1"]
-[ext_resource type="Resource" uid="uid://dv1y28h43fl1b" path="res://assets/combat/items/weapons/player_attack/combo/slash_1.tres" id="7_x2i0v"]
-[ext_resource type="Resource" uid="uid://dif7mq145uu1o" path="res://assets/combat/items/weapons/player_attack/combo/slash_2.tres" id="8_pty2c"]
+[ext_resource type="Script" uid="uid://cwhq21mx8k0ga" path="res://assets/combat/components/attack_component.gd" id="4_x2i0v"]
+[ext_resource type="Script" uid="uid://bvrq8h4uy5n0j" path="res://assets/combat/components/sound/audio_component.gd" id="9_6im6k"]
 [ext_resource type="Script" uid="uid://b7dim26fsiywx" path="res://assets/combat/components/battle_stats.gd" id="9_x24e2"]
 [ext_resource type="PackedScene" uid="uid://p6hos0xly6ho" path="res://assets/combat/items/weapons/abyssbloom/abyssbloom.tscn" id="10_i5t25"]
 [ext_resource type="Script" uid="uid://bbch6lmi3g3vo" path="res://assets/combat/components/state_machine/state_machine.gd" id="10_iaai1"]
 [ext_resource type="Script" uid="uid://c07227875tauu" path="res://assets/combat/player/states/idle_state.gd" id="11_x2i0v"]
 [ext_resource type="Script" uid="uid://bqpcty0yxfta4" path="res://assets/combat/player/states/dash_state.gd" id="12_pty2c"]
+[ext_resource type="Script" uid="uid://sd07ircloynm" path="res://assets/combat/items/weapons/sword/sword.gd" id="13_x2i0v"]
 [ext_resource type="Script" uid="uid://0c8swbsygqtv" path="res://assets/combat/player/states/defense_state.gd" id="13_x24e2"]
+[ext_resource type="PackedScene" uid="uid://bxdlwfa8px74r" path="res://assets/combat/items/weapons/abyssbloom/combo/slash1.tscn" id="14_pty2c"]
 [ext_resource type="Script" uid="uid://byq1qtrv8756" path="res://assets/combat/player/states/move_state.gd" id="14_x2i0v"]
+[ext_resource type="PackedScene" uid="uid://bigf2w8xbcnv7" path="res://assets/combat/items/weapons/abyssbloom/combo/slash2.tscn" id="15_x24e2"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_7hup6"]
 radius = 25.0
@@ -172,15 +172,16 @@ _data = {
 &"parry": SubResource("Animation_7hf3j")
 }
 
-[node name="Player" type="CharacterBody2D" unique_id=485751000 node_paths=PackedStringArray("interact_box", "dash_timer", "defense_cooldown", "weapon", "state_machine", "animation_player", "battle_stats")]
+[node name="Player" type="CharacterBody2D" unique_id=485751000 node_paths=PackedStringArray("interact_box", "dash_timer", "defense_cooldown", "weapon", "state_machine", "animation_player", "audio", "battle_stats")]
 collision_layer = 2
 script = ExtResource("1_o82ep")
 interact_box = NodePath("InteractBox")
 dash_timer = NodePath("Cooldowns/DashTimer")
 defense_cooldown = NodePath("Cooldowns/DefenseCooldown")
-weapon = NodePath("Hotbar/AbyssBloom")
+weapon = NodePath("Hotbar/SwordWeapon")
 state_machine = NodePath("StateMachine")
 animation_player = NodePath("AnimationPlayer")
+audio = NodePath("AudioComponent")
 battle_stats = NodePath("BattleStats")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=984508428]
@@ -217,9 +218,11 @@ offset_bottom = -67.0
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=208563042]
 libraries/ = SubResource("AnimationLibrary_7j67e")
 
-[node name="PlayerAttack" parent="." unique_id=2079734728 node_paths=PackedStringArray("player") instance=ExtResource("4_sxrry")]
-visible = false
-player = NodePath("..")
+[node name="AttackComponent" type="Node" parent="." unique_id=1424000542 node_paths=PackedStringArray("state_machine", "weapon")]
+script = ExtResource("4_x2i0v")
+state_machine = NodePath("../StateMachine")
+weapon = NodePath("../Hotbar/SwordWeapon")
+metadata/_custom_type_script = "uid://cwhq21mx8k0ga"
 
 [node name="Cooldowns" type="Node" parent="." unique_id=839120571]
 
@@ -234,10 +237,11 @@ one_shot = true
 [node name="DefenseCooldown" type="Timer" parent="Cooldowns" unique_id=754928694]
 one_shot = true
 
-[node name="ComboComponent" type="Node" parent="." unique_id=886147519 node_paths=PackedStringArray("player")]
-script = ExtResource("5_cci1a")
-player = NodePath("..")
-combo_steps = Array[ExtResource("6_iaai1")]([ExtResource("7_x2i0v"), ExtResource("8_pty2c")])
+[node name="AudioComponent" type="Node" parent="." unique_id=1162760224]
+script = ExtResource("9_6im6k")
+metadata/_custom_type_script = "uid://bvrq8h4uy5n0j"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="AudioComponent" unique_id=1241772487]
 
 [node name="BattleStats" type="Node" parent="." unique_id=2081224177]
 script = ExtResource("9_x24e2")
@@ -273,22 +277,10 @@ position = Vector2(46, 0)
 battle_stats = NodePath("../../BattleStats")
 max_stacks = 20.0
 
-[node name="charge" type="ProgressBar" parent="." unique_id=963001614]
-offset_left = 91.0
-offset_top = -33.0
-offset_right = 120.0
-offset_bottom = 92.0
-max_value = 1.0
-value = 1.0
-fill_mode = 3
-
-[node name="combo" type="ProgressBar" parent="." unique_id=1511986887]
-offset_left = 136.0
-offset_top = -33.0
-offset_right = 165.0
-offset_bottom = 92.0
-max_value = 20.0
-value = 1.0
-fill_mode = 3
-
-[connection signal="animation_finished" from="AnimationPlayer" to="." method="_animation_finished"]
+[node name="SwordWeapon" type="Node2D" parent="Hotbar" unique_id=394018293 node_paths=PackedStringArray("battle_stats")]
+script = ExtResource("13_x2i0v")
+slash1 = ExtResource("14_pty2c")
+slash2 = ExtResource("15_x24e2")
+battle_stats = NodePath("../../BattleStats")
+max_combo = 2
+metadata/_custom_type_script = "uid://sd07ircloynm"

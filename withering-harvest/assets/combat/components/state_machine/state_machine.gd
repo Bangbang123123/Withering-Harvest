@@ -3,6 +3,7 @@ class_name StateMachine extends Node
 @export var initial_state:State
 var current_state:State
 var states:Dictionary[StringName,State] = {}
+signal state_changed(name)
 
 @export var animation:AnimationPlayer
 
@@ -37,5 +38,7 @@ func change_state(state_name:StringName) -> void:
 		animation.play(state_name)
 	else:
 		assert(false,"Invalid ["+ state_name +"] state")
+	
+	state_changed.emit(current_state.name.to_lower())
 func test_state(state_name:StringName) -> bool:
 	return current_state.name.to_lower() == state_name.to_lower()

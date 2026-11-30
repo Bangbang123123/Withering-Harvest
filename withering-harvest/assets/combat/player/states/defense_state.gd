@@ -11,7 +11,5 @@ func update(delta:float) -> void:
 func handle_input(event:InputEvent) -> void:
 	if event.is_action_pressed(&"dash"):
 		state_machine.change_state(&"dash")
-	elif event.is_action_pressed(&"attack"):
-		state_machine.change_state(&"attack")
 	elif event.is_action_released(&"defense"):
 		state_machine.change_state(&"idle")

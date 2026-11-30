@@ -1,5 +1,6 @@
 class_name AttackInstance extends Area2D
 signal attack_finished
+signal attack_hit(target:Node2D)
 
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 var damage:float
@@ -20,3 +21,7 @@ func attack() -> void:
 	for target in targets:
 		if target.has_method(&"hit"):
 			target.hit(damage)
+			attack_hit.emit(target)
+
+func cancel_attack() -> void:
+	call_deferred(&"queue_free")

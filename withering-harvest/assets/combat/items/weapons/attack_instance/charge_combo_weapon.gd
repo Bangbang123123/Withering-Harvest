@@ -6,6 +6,7 @@
 var current_combo:int = 0
 var charge_time:float = 0.0
 var in_attack:bool = false
+signal attack_stop
 
 func attack_just_pressed() -> void:
 	if !in_attack:
@@ -21,6 +22,7 @@ func attack_released() -> void:
 	charge_time = 0
 func attack_stopped() -> void:
 	in_attack = false
+	attack_stop.emit()
 
 @abstract func normal_attack(combo:int) -> void
 @abstract func charged_attack() -> void
