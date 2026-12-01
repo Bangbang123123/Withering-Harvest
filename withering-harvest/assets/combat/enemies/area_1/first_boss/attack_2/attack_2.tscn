@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://g5w5rurw70fh"]
 
-[ext_resource type="Script" uid="uid://bqhq2lrcntw4g" path="res://assets/combat/enemies/first_boss/attack_2/attack_2.gd" id="1_6xo0k"]
-[ext_resource type="Texture2D" uid="uid://c1mwtb3a6n4gh" path="res://assets/combat/enemies/first_boss/attack_2/attack_2.png" id="2_e6app"]
+[ext_resource type="Script" uid="uid://bqhq2lrcntw4g" path="res://assets/combat/enemies/area_1/first_boss/attack_2/attack_2.gd" id="1_6xo0k"]
+[ext_resource type="Texture2D" uid="uid://c1mwtb3a6n4gh" path="res://assets/combat/enemies/area_1/first_boss/attack_2/attack_2.png" id="2_e6app"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
 radius = 28.86174

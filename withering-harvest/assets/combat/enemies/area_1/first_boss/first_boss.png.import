@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://drqtdtpbe3rar"
-path="res://.godot/imported/first_boss (for edit).png-7e540d59f13e459279ee5723b5a889a7.ctex"
+uid="uid://o2edvjxvld2p"
+path="res://.godot/imported/first_boss.png-d05dbef7454af8114c9688206eda91b5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/combat/enemies/first_boss/first_boss (for edit).png"
-dest_files=["res://.godot/imported/first_boss (for edit).png-7e540d59f13e459279ee5723b5a889a7.ctex"]
+source_file="res://assets/combat/enemies/area_1/first_boss/first_boss.png"
+dest_files=["res://.godot/imported/first_boss.png-d05dbef7454af8114c9688206eda91b5.ctex"]
 
 [params]
 

@@ -1,13 +1,16 @@
 [gd_scene format=3 uid="uid://dmm73iob8nj2k"]
 
 [ext_resource type="PackedScene" uid="uid://ci8dtt6l810q3" path="res://assets/farming/blocks/build/build.tscn" id="1_mh2tk"]
+[ext_resource type="PackedScene" uid="uid://dlcgdtv83jxyb" path="res://assets/combat/enemies/area_1/knight/knight.tscn" id="1_u0vl2"]
 [ext_resource type="PackedScene" uid="uid://b3vy614cvlscq" path="res://assets/combat/player/player.tscn" id="2_tk3rn"]
 [ext_resource type="PackedScene" uid="uid://elq3g71t5i2n" path="res://assets/farming/blocks/farm_block/farm_block.tscn" id="3_u0vl2"]
 [ext_resource type="Script" uid="uid://dfjapfhdvmil4" path="res://assets/misc/button.gd" id="4_pkjy4"]
-[ext_resource type="PackedScene" uid="uid://dhq3bc73bgtgr" path="res://assets/combat/enemies/first_boss/boss.tscn" id="5_tk3rn"]
 [ext_resource type="AudioStream" uid="uid://bgrick00k4gbk" path="res://assets/combat/components/sound/game_theme_6.mp3" id="7_pkjy4"]
 
 [node name="Node2D" type="Node2D" unique_id=381991578]
+
+[node name="Knight" parent="." unique_id=1209997241 node_paths=PackedStringArray("target") instance=ExtResource("1_u0vl2")]
+target = NodePath("../person")
 
 [node name="Build" parent="." unique_id=860968946 instance=ExtResource("1_mh2tk")]
 visible = false
@@ -27,9 +30,6 @@ position = Vector2(1323, 678)
 [node name="Farm Block2" parent="." unique_id=799917096 instance=ExtResource("3_u0vl2")]
 visible = false
 position = Vector2(1320, 443)
-
-[node name="Boss" parent="." unique_id=686078991 node_paths=PackedStringArray("target") instance=ExtResource("5_tk3rn")]
-target = NodePath("../person")
 
 [node name="Button" type="Button" parent="." unique_id=533608659]
 visible = false

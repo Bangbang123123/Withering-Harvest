@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://dhq3bc73bgtgr"]
 
-[ext_resource type="Texture2D" uid="uid://o2edvjxvld2p" path="res://assets/combat/enemies/first_boss/first_boss.png" id="1_a3hts"]
-[ext_resource type="Script" uid="uid://drck8d0e32s5w" path="res://assets/combat/enemies/first_boss/first_boss.gd" id="1_p2n2d"]
-[ext_resource type="PackedScene" uid="uid://b2ueedc6xme37" path="res://assets/combat/enemies/first_boss/attack_1/attack_1.tscn" id="2_jsqoc"]
-[ext_resource type="PackedScene" uid="uid://g5w5rurw70fh" path="res://assets/combat/enemies/first_boss/attack_2/attack_2.tscn" id="3_1uaky"]
-[ext_resource type="PackedScene" uid="uid://djoua50vostet" path="res://assets/combat/enemies/first_boss/attack_3/attack_3.tscn" id="4_ryx4b"]
+[ext_resource type="Texture2D" uid="uid://o2edvjxvld2p" path="res://assets/combat/enemies/area_1/first_boss/first_boss.png" id="1_a3hts"]
+[ext_resource type="Script" uid="uid://drck8d0e32s5w" path="res://assets/combat/enemies/area_1/first_boss/first_boss.gd" id="1_p2n2d"]
+[ext_resource type="PackedScene" uid="uid://b2ueedc6xme37" path="res://assets/combat/enemies/area_1/first_boss/attack_1/attack_1.tscn" id="2_jsqoc"]
+[ext_resource type="PackedScene" uid="uid://g5w5rurw70fh" path="res://assets/combat/enemies/area_1/first_boss/attack_2/attack_2.tscn" id="3_1uaky"]
+[ext_resource type="PackedScene" uid="uid://djoua50vostet" path="res://assets/combat/enemies/area_1/first_boss/attack_3/attack_3.tscn" id="4_ryx4b"]
 [ext_resource type="Script" uid="uid://b7dim26fsiywx" path="res://assets/combat/components/battle_stats.gd" id="6_6kkfm"]
 [ext_resource type="Script" uid="uid://bvrq8h4uy5n0j" path="res://assets/combat/components/sound/audio_component.gd" id="7_3ad4k"]
 
