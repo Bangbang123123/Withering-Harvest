@@ -1,4 +1,4 @@
-extends CharacterBody2D
+class_name FirstBoss extends CharacterBody2D
 
 @export var target:Node2D
 @export var animation_player:AnimationPlayer

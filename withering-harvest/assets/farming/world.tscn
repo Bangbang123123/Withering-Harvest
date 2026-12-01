@@ -1,16 +1,17 @@
 [gd_scene format=3 uid="uid://dmm73iob8nj2k"]
 
 [ext_resource type="PackedScene" uid="uid://ci8dtt6l810q3" path="res://assets/farming/blocks/build/build.tscn" id="1_mh2tk"]
+[ext_resource type="Script" uid="uid://cbu77utw3x51t" path="res://assets/farming/world.gd" id="1_pkjy4"]
 [ext_resource type="PackedScene" uid="uid://dlcgdtv83jxyb" path="res://assets/combat/enemies/area_1/knight/knight.tscn" id="1_u0vl2"]
+[ext_resource type="PackedScene" uid="uid://dhq3bc73bgtgr" path="res://assets/combat/enemies/area_1/first_boss/boss.tscn" id="2_pkjy4"]
 [ext_resource type="PackedScene" uid="uid://b3vy614cvlscq" path="res://assets/combat/player/player.tscn" id="2_tk3rn"]
 [ext_resource type="PackedScene" uid="uid://elq3g71t5i2n" path="res://assets/farming/blocks/farm_block/farm_block.tscn" id="3_u0vl2"]
-[ext_resource type="Script" uid="uid://dfjapfhdvmil4" path="res://assets/misc/button.gd" id="4_pkjy4"]
 [ext_resource type="AudioStream" uid="uid://bgrick00k4gbk" path="res://assets/combat/components/sound/game_theme_6.mp3" id="7_pkjy4"]
 
 [node name="Node2D" type="Node2D" unique_id=381991578]
-
-[node name="Knight" parent="." unique_id=1209997241 node_paths=PackedStringArray("target") instance=ExtResource("1_u0vl2")]
-target = NodePath("../person")
+script = ExtResource("1_pkjy4")
+boss_prefab = ExtResource("2_pkjy4")
+enemy_prefab = ExtResource("1_u0vl2")
 
 [node name="Build" parent="." unique_id=860968946 instance=ExtResource("1_mh2tk")]
 visible = false
@@ -31,15 +32,48 @@ position = Vector2(1323, 678)
 visible = false
 position = Vector2(1320, 443)
 
-[node name="Button" type="Button" parent="." unique_id=533608659]
-visible = false
-offset_left = 55.0
-offset_top = 49.0
-offset_right = 135.0
-offset_bottom = 82.0
-text = "Exit"
-script = ExtResource("4_pkjy4")
-
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=976512864]
 stream = ExtResource("7_pkjy4")
 autoplay = true
+
+[node name="Control" type="Control" parent="." unique_id=1486115635]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="spawn_boss" type="Button" parent="Control" unique_id=703846090]
+layout_mode = 0
+offset_left = 264.0
+offset_top = 46.0
+offset_right = 370.0
+offset_bottom = 81.0
+focus_mode = 0
+text = "Spawn Boss"
+
+[node name="restart" type="Button" parent="Control" unique_id=1027447245]
+layout_mode = 0
+offset_left = 157.0
+offset_top = 48.0
+offset_right = 237.0
+offset_bottom = 83.0
+focus_mode = 0
+text = "Restart"
+
+[node name="exit" type="Button" parent="Control" unique_id=1258735545]
+layout_mode = 0
+offset_left = 65.0
+offset_top = 47.0
+offset_right = 123.0
+offset_bottom = 84.0
+focus_mode = 0
+text = "Exit"
+
+[node name="spawn_enemy" type="Button" parent="Control" unique_id=403252930]
+layout_mode = 0
+offset_left = 399.0
+offset_top = 46.0
+offset_right = 526.0
+offset_bottom = 83.0
+focus_mode = 0
+text = "Spawn Enemy"

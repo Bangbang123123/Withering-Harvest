@@ -8,7 +8,7 @@ func _ready() -> void:
 	state_machine.state_changed.connect(is_active)
 
 func is_active(state_name:StringName) -> void:
-	active = state_name != &"dash" and state_name != &"defense"
+	active = state_name != &"dash" and state_name != &"defense" and state_name != &"death"
 	if !active: weapon.cancel_attack()
 
 func _unhandled_input(event: InputEvent) -> void:

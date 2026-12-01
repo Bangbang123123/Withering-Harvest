@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://bbch6lmi3g3vo" path="res://assets/combat/components/state_machine/state_machine.gd" id="10_iaai1"]
 [ext_resource type="Script" uid="uid://c07227875tauu" path="res://assets/combat/player/states/idle_state.gd" id="11_x2i0v"]
 [ext_resource type="Script" uid="uid://bqpcty0yxfta4" path="res://assets/combat/player/states/dash_state.gd" id="12_pty2c"]
+[ext_resource type="Script" uid="uid://bh3j8k2yj44bg" path="res://assets/combat/player/states/death_state.gd" id="12_x24e2"]
 [ext_resource type="Script" uid="uid://sd07ircloynm" path="res://assets/combat/items/weapons/sword/sword.gd" id="13_x2i0v"]
 [ext_resource type="Script" uid="uid://0c8swbsygqtv" path="res://assets/combat/player/states/defense_state.gd" id="13_x24e2"]
 [ext_resource type="PackedScene" uid="uid://bxdlwfa8px74r" path="res://assets/combat/items/weapons/abyssbloom/combo/slash1.tscn" id="14_pty2c"]
@@ -269,6 +270,10 @@ metadata/_custom_type_script = "uid://0c8swbsygqtv"
 [node name="Move" type="Node" parent="StateMachine" unique_id=536725087]
 script = ExtResource("14_x2i0v")
 metadata/_custom_type_script = "uid://byq1qtrv8756"
+
+[node name="Death" type="Node" parent="StateMachine" unique_id=1806980289]
+script = ExtResource("12_x24e2")
+metadata/_custom_type_script = "uid://bh3j8k2yj44bg"
 
 [node name="Hotbar" type="Node2D" parent="." unique_id=166056202]
 
