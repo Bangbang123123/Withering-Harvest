@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bv2dn06yrmlpb"]
 
-[ext_resource type="Texture2D" uid="uid://bwes1001h6bxq" path="res://assets/misc/shadertest/New Piskel.png" id="1_mqeus"]
-[ext_resource type="Shader" uid="uid://dtvcxo7sqfxm3" path="res://assets/misc/shadertest/sprite_2d.gdshader" id="1_to8kp"]
+[ext_resource type="Texture2D" uid="uid://bwes1001h6bxq" path="res://assets/unused/shadertest/New Piskel.png" id="1_mqeus"]
+[ext_resource type="Shader" uid="uid://dtvcxo7sqfxm3" path="res://assets/unused/shadertest/sprite_2d.gdshader" id="1_to8kp"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_to8kp"]
 shader = ExtResource("1_to8kp")

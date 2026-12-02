@@ -3,6 +3,10 @@ extends Node2D
 @export var boss_prefab:PackedScene
 @export var enemy_prefab:PackedScene
 
+func _input(event:InputEvent) -> void:
+	if event.is_action_pressed(&"inventory"):
+		$Control/Inventory.visible = !$Control/Inventory.visible
+
 func _ready() -> void:
 	$Control/spawn_boss.pressed.connect(spawn_boss)
 	$Control/spawn_enemy.pressed.connect(spawn_enemy)

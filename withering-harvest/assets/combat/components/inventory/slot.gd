@@ -1,9 +1,25 @@
-class_name Slot extends Button
+class_name Slot extends TextureButton
 
-@export var item_held:Item
-var item_stack:int
+@export var empty_slot:Texture
+@export var item_held:Item:
+	set(value):
+		item_held = value
+		call_deferred("update_view")
+@export var item_stack:int:
+	set(value):
+		item_stack = value
+		call_deferred("update_view")
 @export var input_locked:bool = false
 @export var output_locked:bool = false
+
+func _ready() -> void:
+	update_view()
+
+func update_view() -> void:
+	if item_held:
+		texture_normal = item_held.icon
+	else:
+		texture_normal = empty_slot
 
 func test_change(item:Item) -> bool:
 	# No change between nulls

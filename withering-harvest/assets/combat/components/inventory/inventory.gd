@@ -14,16 +14,16 @@ func _ready() -> void:
 			assert(false,"All childs of Inventory must be Slots")
 
 func _process(_delta: float) -> void:
-	item_held.visible = item_held.object_held != null
+	item_held.update_view()
 	item_held.global_position = get_global_mouse_position()
 
 func slot_pressed(slot:Slot) -> void:
-	if slot.test_restriction(item_held.object_held):
-		var aux:Resource = item_held.object_held
-		item_held.object_held = slot.object_held
-		slot.object_held = aux
+	if slot.test_change(item_held.item_held):
+		var aux:Resource = item_held.item_held
+		item_held.item_held = slot.item_held
+		slot.item_held = aux
 
-func add_item_from_slot(origin_slot: Slot, quantity: int) -> void:
+func add_item_to_slot(origin_slot: Slot, quantity: int) -> void:
 	var item: Item = origin_slot.item_held
 	if quantity > origin_slot.item_stack: assert(false,"Quantity above real value not allowed")
 	
