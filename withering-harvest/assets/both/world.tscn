@@ -1,39 +1,39 @@
 [gd_scene format=3 uid="uid://dmm73iob8nj2k"]
 
-[ext_resource type="PackedScene" uid="uid://ci8dtt6l810q3" path="res://assets/farming/blocks/build/build.tscn" id="1_mh2tk"]
-[ext_resource type="Script" uid="uid://cbu77utw3x51t" path="res://assets/farming/world.gd" id="1_pkjy4"]
-[ext_resource type="PackedScene" uid="uid://dlcgdtv83jxyb" path="res://assets/combat/enemies/area_1/knight/knight.tscn" id="1_u0vl2"]
-[ext_resource type="PackedScene" uid="uid://dhq3bc73bgtgr" path="res://assets/combat/enemies/area_1/first_boss/boss.tscn" id="2_pkjy4"]
-[ext_resource type="PackedScene" uid="uid://b3vy614cvlscq" path="res://assets/combat/player/player.tscn" id="2_tk3rn"]
-[ext_resource type="PackedScene" uid="uid://elq3g71t5i2n" path="res://assets/farming/blocks/farm_block/farm_block.tscn" id="3_u0vl2"]
-[ext_resource type="AudioStream" uid="uid://bgrick00k4gbk" path="res://assets/combat/components/sound/game_theme_6.mp3" id="7_pkjy4"]
+[ext_resource type="Script" uid="uid://cbu77utw3x51t" path="res://assets/both/world.gd" id="1_rclqq"]
+[ext_resource type="PackedScene" uid="uid://dhq3bc73bgtgr" path="res://assets/combat/enemies/area_1/first_boss/boss.tscn" id="2_t8f2w"]
+[ext_resource type="PackedScene" uid="uid://dlcgdtv83jxyb" path="res://assets/combat/enemies/area_1/knight/knight.tscn" id="3_oh7uh"]
+[ext_resource type="PackedScene" uid="uid://ci8dtt6l810q3" path="res://assets/farming/blocks/build/build.tscn" id="4_os1lw"]
+[ext_resource type="PackedScene" uid="uid://b3vy614cvlscq" path="res://assets/combat/player/player.tscn" id="5_nkyww"]
+[ext_resource type="PackedScene" uid="uid://elq3g71t5i2n" path="res://assets/farming/blocks/farm_block/farm_block.tscn" id="6_htvba"]
+[ext_resource type="AudioStream" uid="uid://bgrick00k4gbk" path="res://assets/combat/components/sound/game_theme_6.mp3" id="7_838te"]
 
 [node name="Node2D" type="Node2D" unique_id=381991578]
-script = ExtResource("1_pkjy4")
-boss_prefab = ExtResource("2_pkjy4")
-enemy_prefab = ExtResource("1_u0vl2")
+script = ExtResource("1_rclqq")
+boss_prefab = ExtResource("2_t8f2w")
+enemy_prefab = ExtResource("3_oh7uh")
 
-[node name="Build" parent="." unique_id=860968946 instance=ExtResource("1_mh2tk")]
+[node name="Build" parent="." unique_id=860968946 instance=ExtResource("4_os1lw")]
 visible = false
 position = Vector2(617, 801)
 rotation = -1.5707964
 collision_layer = 0
 collision_mask = 0
 
-[node name="person" parent="." unique_id=485751000 instance=ExtResource("2_tk3rn")]
+[node name="person" parent="." unique_id=485751000 instance=ExtResource("5_nkyww")]
 position = Vector2(606, 606)
 disable_mode = 1
 
-[node name="Farm Block" parent="." unique_id=46496588 instance=ExtResource("3_u0vl2")]
+[node name="Farm Block" parent="." unique_id=46496588 instance=ExtResource("6_htvba")]
 visible = false
 position = Vector2(1323, 678)
 
-[node name="Farm Block2" parent="." unique_id=799917096 instance=ExtResource("3_u0vl2")]
+[node name="Farm Block2" parent="." unique_id=799917096 instance=ExtResource("6_htvba")]
 visible = false
 position = Vector2(1320, 443)
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=976512864]
-stream = ExtResource("7_pkjy4")
+stream = ExtResource("7_838te")
 autoplay = true
 
 [node name="Control" type="Control" parent="." unique_id=1486115635]
