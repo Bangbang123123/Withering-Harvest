@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://cagm8krl38f62"]
+
+[ext_resource type="Script" uid="uid://cxd7mrilpbn42" path="res://assets/components/inventory/slot.gd" id="1_pa1oh"]
+[ext_resource type="Texture2D" uid="uid://w8kdd85km44v" path="res://assets/components/inventory/empty_slot.png" id="2_5nhll"]
+[ext_resource type="FontFile" uid="uid://647tvbebrkq7" path="res://assets/Minecraft.ttf" id="4_do02w"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_g4v7s"]
+font = ExtResource("4_do02w")
+shadow_size = 3
+shadow_color = Color(0, 0, 0, 1)
+
+[node name="Slot" type="TextureButton" unique_id=1026105040]
+offset_right = 64.0
+offset_bottom = 64.0
+focus_mode = 0
+script = ExtResource("1_pa1oh")
+empty_slot = ExtResource("2_5nhll")
+
+[node name="Label" type="Label" parent="." unique_id=1581225415]
+layout_mode = 0
+offset_left = 45.0
+offset_top = 50.0
+offset_right = 64.0
+offset_bottom = 66.0
+text = "
+"
+label_settings = SubResource("LabelSettings_g4v7s")
+horizontal_alignment = 2

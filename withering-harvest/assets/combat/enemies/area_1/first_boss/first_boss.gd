@@ -16,8 +16,8 @@ var is_dead:bool = false
 
 # Sounds
 @export var audio:AudioComponent
-@export var death_sound:AudioStream = preload("res://assets/combat/components/sound/sfx_crystal_boss_spawn.mp3")
-@export var attack_1_sound:AudioStream = preload("res://assets/combat/components/sound/sfx_golem_boss_ground_punch.mp3")
+@export var death_sound:AudioStream = preload("res://assets/components/sound/sfx_crystal_boss_spawn.mp3")
+@export var attack_1_sound:AudioStream = preload("res://assets/components/sound/sfx_golem_boss_ground_punch.mp3")
 
 func _ready() -> void:
 	# TEMPORARY

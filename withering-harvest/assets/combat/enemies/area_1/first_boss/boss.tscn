@@ -5,8 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://b2ueedc6xme37" path="res://assets/combat/enemies/area_1/first_boss/attack_1/attack_1.tscn" id="2_jsqoc"]
 [ext_resource type="PackedScene" uid="uid://g5w5rurw70fh" path="res://assets/combat/enemies/area_1/first_boss/attack_2/attack_2.tscn" id="3_1uaky"]
 [ext_resource type="PackedScene" uid="uid://djoua50vostet" path="res://assets/combat/enemies/area_1/first_boss/attack_3/attack_3.tscn" id="4_ryx4b"]
-[ext_resource type="Script" uid="uid://b7dim26fsiywx" path="res://assets/combat/components/battle_stats.gd" id="6_6kkfm"]
-[ext_resource type="Script" uid="uid://bvrq8h4uy5n0j" path="res://assets/combat/components/sound/audio_component.gd" id="7_3ad4k"]
+[ext_resource type="Script" uid="uid://b7dim26fsiywx" path="res://assets/components/battle_stats.gd" id="6_6kkfm"]
+[ext_resource type="Script" uid="uid://bvrq8h4uy5n0j" path="res://assets/components/sound/audio_component.gd" id="7_3ad4k"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 size = Vector2(196, 113)

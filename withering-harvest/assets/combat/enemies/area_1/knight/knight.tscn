@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://dfbpho40ofghv" path="res://assets/combat/enemies/area_1/knight/knight.gd" id="1_224j3"]
 [ext_resource type="Texture2D" uid="uid://ych5kql5vkeg" path="res://assets/combat/enemies/area_1/knight/knight.png" id="1_atcpf"]
 [ext_resource type="PackedScene" uid="uid://budcjxk2i6roa" path="res://assets/combat/enemies/area_1/knight/dash_attack/dash_attack.tscn" id="2_clcxw"]
-[ext_resource type="Script" uid="uid://b7dim26fsiywx" path="res://assets/combat/components/battle_stats.gd" id="3_clcxw"]
+[ext_resource type="Script" uid="uid://b7dim26fsiywx" path="res://assets/components/battle_stats.gd" id="3_clcxw"]
 
 [sub_resource type="Animation" id="Animation_yuvbn"]
 length = 0.001

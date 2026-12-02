@@ -1,8 +1,0 @@
-[gd_scene format=3 uid="uid://cagm8krl38f62"]
-
-[ext_resource type="Script" uid="uid://cxd7mrilpbn42" path="res://assets/combat/components/inventory/slot.gd" id="1_pa1oh"]
-[ext_resource type="Texture2D" uid="uid://w8kdd85km44v" path="res://assets/combat/components/inventory/empty_slot.png" id="2_5nhll"]
-
-[node name="Slot" type="TextureButton" unique_id=1026105040]
-script = ExtResource("1_pa1oh")
-empty_slot = ExtResource("2_5nhll")

@@ -2,20 +2,20 @@
 
 [ext_resource type="Script" uid="uid://b6kldtw157g1g" path="res://assets/combat/player/player.gd" id="1_o82ep"]
 [ext_resource type="Texture2D" uid="uid://dpygj0rlqcsh7" path="res://assets/combat/player/player.png" id="2_i5t25"]
-[ext_resource type="PackedScene" uid="uid://cyq3dwje0pld3" path="res://assets/combat/components/hitbox/hitbox_component.tscn" id="3_v1oti"]
-[ext_resource type="Script" uid="uid://btfeomlxwplmc" path="res://assets/combat/components/state_machine/animated_state_machine.gd" id="6_pty2c"]
-[ext_resource type="Script" uid="uid://bvrq8h4uy5n0j" path="res://assets/combat/components/sound/audio_component.gd" id="9_6im6k"]
-[ext_resource type="Script" uid="uid://b7dim26fsiywx" path="res://assets/combat/components/battle_stats.gd" id="9_x24e2"]
+[ext_resource type="PackedScene" uid="uid://cyq3dwje0pld3" path="res://assets/components/hitbox/hitbox_component.tscn" id="3_v1oti"]
+[ext_resource type="Script" uid="uid://btfeomlxwplmc" path="res://assets/components/state_machine/animated_state_machine.gd" id="6_pty2c"]
+[ext_resource type="Script" uid="uid://bvrq8h4uy5n0j" path="res://assets/components/sound/audio_component.gd" id="9_6im6k"]
+[ext_resource type="Script" uid="uid://b7dim26fsiywx" path="res://assets/components/battle_stats.gd" id="9_x24e2"]
 [ext_resource type="Script" uid="uid://c07227875tauu" path="res://assets/combat/player/states/idle_state.gd" id="11_x2i0v"]
-[ext_resource type="PackedScene" uid="uid://dn2qbixh7xrqo" path="res://assets/combat/components/hotbar/hotbar_component.tscn" id="12_6im6k"]
+[ext_resource type="PackedScene" uid="uid://dn2qbixh7xrqo" path="res://assets/components/hotbar/hotbar_component.tscn" id="12_6im6k"]
 [ext_resource type="Script" uid="uid://bqpcty0yxfta4" path="res://assets/combat/player/states/dash_state.gd" id="12_pty2c"]
 [ext_resource type="Script" uid="uid://bh3j8k2yj44bg" path="res://assets/combat/player/states/death_state.gd" id="12_x24e2"]
-[ext_resource type="Script" uid="uid://sd07ircloynm" path="res://assets/both/items/weapons/sword/sword.gd" id="13_x2i0v"]
+[ext_resource type="Script" uid="uid://sd07ircloynm" path="res://assets/resources/items/weapons/sword/sword.gd" id="13_x2i0v"]
 [ext_resource type="Script" uid="uid://0c8swbsygqtv" path="res://assets/combat/player/states/defense_state.gd" id="13_x24e2"]
-[ext_resource type="PackedScene" uid="uid://bxdlwfa8px74r" path="res://assets/unused/abyssbloom/combo/slash1.tscn" id="14_pty2c"]
+[ext_resource type="PackedScene" uid="uid://bxdlwfa8px74r" path="res://_unused/abyssbloom/combo/slash1.tscn" id="14_pty2c"]
 [ext_resource type="Script" uid="uid://byq1qtrv8756" path="res://assets/combat/player/states/move_state.gd" id="14_x2i0v"]
-[ext_resource type="PackedScene" uid="uid://bigf2w8xbcnv7" path="res://assets/unused/abyssbloom/combo/slash2.tscn" id="15_x24e2"]
-[ext_resource type="Script" uid="uid://bp7jngqjbhyrf" path="res://assets/both/items/artifacts/healing_crystal/healing_crystal.gd" id="16_x24e2"]
+[ext_resource type="PackedScene" uid="uid://bigf2w8xbcnv7" path="res://_unused/abyssbloom/combo/slash2.tscn" id="15_x24e2"]
+[ext_resource type="Script" uid="uid://bp7jngqjbhyrf" path="res://assets/resources/items/artifacts/healing_crystal/healing_crystal.gd" id="16_x24e2"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_7hup6"]
 radius = 25.0
@@ -274,13 +274,6 @@ player_state_machine = NodePath("../StateMachine")
 weapon = NodePath("SwordWeapon")
 artifact = NodePath("HealingCrystal")
 
-[node name="ProgressBar" type="ProgressBar" parent="HotbarComponent" unique_id=1265133795]
-offset_left = 92.0
-offset_top = -84.0
-offset_right = 302.0
-offset_bottom = 117.0
-fill_mode = 3
-
 [node name="SwordWeapon" type="Node2D" parent="HotbarComponent" unique_id=394018293 node_paths=PackedStringArray("battle_stats")]
 script = ExtResource("13_x2i0v")
 slash1 = ExtResource("14_pty2c")
@@ -288,8 +281,7 @@ slash2 = ExtResource("15_x24e2")
 battle_stats = NodePath("../../BattleStats")
 max_combo = 2
 
-[node name="HealingCrystal" type="Node2D" parent="HotbarComponent" unique_id=365093416 node_paths=PackedStringArray("battle_stats", "bars")]
+[node name="HealingCrystal" type="Node2D" parent="HotbarComponent" unique_id=365093416 node_paths=PackedStringArray("battle_stats")]
 script = ExtResource("16_x24e2")
 battle_stats = NodePath("../../BattleStats")
-bars = NodePath("../ProgressBar")
 metadata/_custom_type_script = "uid://bp7jngqjbhyrf"

@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://1ru26dudy8fn"]
+
+[ext_resource type="Script" uid="uid://jasftkjkl7g8" path="res://assets/combat/item_drop/item_drop.gd" id="1_5wk7d"]
+[ext_resource type="Texture2D" uid="uid://usljr6g5csfm" path="res://assets/resources/items/materials/everbloom/everbloom.png" id="1_x18nw"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
+radius = 37.01351
+
+[node name="ItemDrop" type="Area2D" unique_id=2103203092]
+collision_layer = 32
+collision_mask = 2
+script = ExtResource("1_5wk7d")
+metadata/_custom_type_script = "uid://jasftkjkl7g8"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1435523933]
+texture = ExtResource("1_x18nw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1941538288]
+shape = SubResource("CircleShape2D_g4v7s")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -26,9 +26,9 @@ const friction:float = 2000
 
 # Sounds
 @export var audio:AudioComponent
-@export var death_sound:AudioStream = preload("res://assets/combat/components/sound/sfx_player_death.mp3")
-@export var parry_sound:AudioStream = preload("res://assets/combat/components/sound/sfx_player_parry.mp3")
-@export var attack_sound:AudioStream = preload("res://assets/combat/components/sound/sfx_player_normal_attack.mp3")
+@export var death_sound:AudioStream = preload("res://assets/components/sound/sfx_player_death.mp3")
+@export var parry_sound:AudioStream = preload("res://assets/components/sound/sfx_player_parry.mp3")
+@export var attack_sound:AudioStream = preload("res://assets/components/sound/sfx_player_normal_attack.mp3")
 
 # Stats
 @export var battle_stats:BattleStats

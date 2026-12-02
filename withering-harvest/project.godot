@@ -27,6 +27,15 @@ window/size/mode=2
 window/size/borderless=true
 window/vsync/vsync_mode=0
 
+[file_customization]
+
+folder_colors={
+"res://assets/combat/": "red",
+"res://assets/components/": "blue",
+"res://assets/farming/": "green",
+"res://assets/resources/": "purple"
+}
+
 [input]
 
 up={
@@ -92,6 +101,7 @@ inventory={
 2d_physics/layer_3="enemy"
 2d_physics/layer_4="player_proj"
 2d_physics/layer_5="enemy_proj"
+2d_physics/layer_6="drops"
 
 [physics]
 

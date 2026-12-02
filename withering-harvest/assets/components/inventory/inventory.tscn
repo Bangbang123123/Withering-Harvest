@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://cuji2aqtjym4m"]
+
+[ext_resource type="Script" uid="uid://cpnaphvre7kl3" path="res://assets/components/inventory/inventory.gd" id="1_cy8jd"]
+[ext_resource type="PackedScene" uid="uid://cagm8krl38f62" path="res://assets/components/inventory/slot.tscn" id="1_n0wbs"]
+
+[node name="Inventory" type="GridContainer" unique_id=1123465473]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+columns = 2
+script = ExtResource("1_cy8jd")
+
+[node name="Slot4" parent="." unique_id=1026105040 instance=ExtResource("1_n0wbs")]
+layout_mode = 2
+
+[node name="Slot3" parent="." unique_id=930092383 instance=ExtResource("1_n0wbs")]
+layout_mode = 2
+
+[node name="Slot" parent="." unique_id=1430961501 instance=ExtResource("1_n0wbs")]
+layout_mode = 2
+
+[node name="Slot2" parent="." unique_id=1003843103 instance=ExtResource("1_n0wbs")]
+layout_mode = 2
