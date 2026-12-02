@@ -3,19 +3,20 @@
 [ext_resource type="Script" uid="uid://b6kldtw157g1g" path="res://assets/combat/player/player.gd" id="1_o82ep"]
 [ext_resource type="Texture2D" uid="uid://dpygj0rlqcsh7" path="res://assets/combat/player/player.png" id="2_i5t25"]
 [ext_resource type="PackedScene" uid="uid://cyq3dwje0pld3" path="res://assets/combat/components/hitbox/hitbox_component.tscn" id="3_v1oti"]
-[ext_resource type="Script" uid="uid://cwhq21mx8k0ga" path="res://assets/combat/components/attack_component.gd" id="4_x2i0v"]
+[ext_resource type="Script" uid="uid://cwhq21mx8k0ga" path="res://assets/combat/components/item_scripts/attack_component.gd" id="4_x2i0v"]
 [ext_resource type="Script" uid="uid://bvrq8h4uy5n0j" path="res://assets/combat/components/sound/audio_component.gd" id="9_6im6k"]
 [ext_resource type="Script" uid="uid://b7dim26fsiywx" path="res://assets/combat/components/battle_stats.gd" id="9_x24e2"]
-[ext_resource type="PackedScene" uid="uid://p6hos0xly6ho" path="res://assets/combat/items/weapons/abyssbloom/abyssbloom.tscn" id="10_i5t25"]
 [ext_resource type="Script" uid="uid://bbch6lmi3g3vo" path="res://assets/combat/components/state_machine/state_machine.gd" id="10_iaai1"]
 [ext_resource type="Script" uid="uid://c07227875tauu" path="res://assets/combat/player/states/idle_state.gd" id="11_x2i0v"]
 [ext_resource type="Script" uid="uid://bqpcty0yxfta4" path="res://assets/combat/player/states/dash_state.gd" id="12_pty2c"]
 [ext_resource type="Script" uid="uid://bh3j8k2yj44bg" path="res://assets/combat/player/states/death_state.gd" id="12_x24e2"]
-[ext_resource type="Script" uid="uid://sd07ircloynm" path="res://assets/combat/items/weapons/sword/sword.gd" id="13_x2i0v"]
+[ext_resource type="Script" uid="uid://sd07ircloynm" path="res://assets/both/items/weapons/sword/sword.gd" id="13_x2i0v"]
 [ext_resource type="Script" uid="uid://0c8swbsygqtv" path="res://assets/combat/player/states/defense_state.gd" id="13_x24e2"]
-[ext_resource type="PackedScene" uid="uid://bxdlwfa8px74r" path="res://assets/combat/items/weapons/abyssbloom/combo/slash1.tscn" id="14_pty2c"]
+[ext_resource type="PackedScene" uid="uid://bxdlwfa8px74r" path="res://assets/both/items/weapons/abyssbloom/combo/slash1.tscn" id="14_pty2c"]
 [ext_resource type="Script" uid="uid://byq1qtrv8756" path="res://assets/combat/player/states/move_state.gd" id="14_x2i0v"]
-[ext_resource type="PackedScene" uid="uid://bigf2w8xbcnv7" path="res://assets/combat/items/weapons/abyssbloom/combo/slash2.tscn" id="15_x24e2"]
+[ext_resource type="PackedScene" uid="uid://bigf2w8xbcnv7" path="res://assets/both/items/weapons/abyssbloom/combo/slash2.tscn" id="15_x24e2"]
+[ext_resource type="Script" uid="uid://bp7jngqjbhyrf" path="res://assets/both/items/artifacts/healing_crystal/healing_crystal.gd" id="16_x24e2"]
+[ext_resource type="Script" uid="uid://xytv20u5g4un" path="res://assets/combat/components/item_scripts/artifact_component.gd" id="17_6im6k"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_7hup6"]
 radius = 25.0
@@ -277,15 +278,28 @@ metadata/_custom_type_script = "uid://bh3j8k2yj44bg"
 
 [node name="Hotbar" type="Node2D" parent="." unique_id=166056202]
 
-[node name="AbyssBloom" parent="Hotbar" unique_id=976902313 node_paths=PackedStringArray("battle_stats") instance=ExtResource("10_i5t25")]
-position = Vector2(46, 0)
-battle_stats = NodePath("../../BattleStats")
-max_stacks = 20.0
-
 [node name="SwordWeapon" type="Node2D" parent="Hotbar" unique_id=394018293 node_paths=PackedStringArray("battle_stats")]
 script = ExtResource("13_x2i0v")
 slash1 = ExtResource("14_pty2c")
 slash2 = ExtResource("15_x24e2")
 battle_stats = NodePath("../../BattleStats")
 max_combo = 2
-metadata/_custom_type_script = "uid://sd07ircloynm"
+
+[node name="HealingCrystal" type="Node" parent="Hotbar" unique_id=85411479 node_paths=PackedStringArray("battle_stats", "bars")]
+script = ExtResource("16_x24e2")
+battle_stats = NodePath("../../BattleStats")
+bars = NodePath("../ProgressBar")
+metadata/_custom_type_script = "uid://bp7jngqjbhyrf"
+
+[node name="ProgressBar" type="ProgressBar" parent="Hotbar" unique_id=1265133795]
+offset_left = 92.0
+offset_top = -84.0
+offset_right = 302.0
+offset_bottom = 117.0
+fill_mode = 3
+
+[node name="ArtifactComponent" type="Node" parent="." unique_id=1163557502 node_paths=PackedStringArray("state_machine", "artifact")]
+script = ExtResource("17_6im6k")
+state_machine = NodePath("../StateMachine")
+artifact = NodePath("../Hotbar/HealingCrystal")
+metadata/_custom_type_script = "uid://xytv20u5g4un"

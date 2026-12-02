@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://kcgait3fsbd"
-path="res://.godot/imported/charged.png-cb4f861b871a8cb2d8f77b05fc33dbcd.ctex"
+uid="uid://chgb8thw74t0s"
+path="res://.godot/imported/item_3.png-4f093c1796bc26517aebfb95c707363a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/combat/items/weapons/abyssbloom/combo/charged.png"
-dest_files=["res://.godot/imported/charged.png-cb4f861b871a8cb2d8f77b05fc33dbcd.ctex"]
+source_file="res://assets/both/items/not_items_yet/item_3.png"
+dest_files=["res://.godot/imported/item_3.png-4f093c1796bc26517aebfb95c707363a.ctex"]
 
 [params]
 

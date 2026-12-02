@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://b52mmbpgch0up"]
+
+[ext_resource type="Script" uid="uid://cmqqyfbx8nrjh" path="res://assets/combat/components/inventory/item.gd" id="1_pal62"]
+[ext_resource type="Texture2D" uid="uid://usljr6g5csfm" path="res://assets/both/items/materials/everbloom/everbloom.png" id="1_se6oc"]
+
+[resource]
+script = ExtResource("1_pal62")
+name = "Everbloom"
+category = 2
+icon = ExtResource("1_se6oc")
+description = "Has healing properties, grow indefinitely.s
+
+\"I'll keep going\""
+metadata/_custom_type_script = "uid://cmqqyfbx8nrjh"

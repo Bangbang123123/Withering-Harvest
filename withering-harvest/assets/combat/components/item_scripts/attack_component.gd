@@ -11,6 +11,6 @@ func is_active(state_name:StringName) -> void:
 	active = state_name != &"dash" and state_name != &"defense" and state_name != &"death"
 	if !active: weapon.cancel_attack()
 
-func _unhandled_input(event: InputEvent) -> void:
+func _input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"attack") and active:
 		weapon.attack_just_pressed()
