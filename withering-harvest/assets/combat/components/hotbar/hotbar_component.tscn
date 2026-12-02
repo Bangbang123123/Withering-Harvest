@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://dn2qbixh7xrqo"]
+
+[ext_resource type="Script" uid="uid://coa48vvs3r1h8" path="res://assets/combat/components/hotbar/hotbar_component.gd" id="1_k6qec"]
+[ext_resource type="Script" uid="uid://bbch6lmi3g3vo" path="res://assets/combat/components/state_machine/state_machine.gd" id="2_v40dn"]
+[ext_resource type="Script" uid="uid://cfwquovmcog5d" path="res://assets/combat/components/hotbar/states/idle_state.gd" id="3_rqpgq"]
+[ext_resource type="Script" uid="uid://ds3sbfjpmktxp" path="res://assets/combat/components/hotbar/states/weapon_state.gd" id="4_di6kb"]
+[ext_resource type="Script" uid="uid://vp6y6evvgw1v" path="res://assets/combat/components/hotbar/states/artifact_state.gd" id="5_mtc3e"]
+
+[node name="HotbarComponent" type="Node2D" unique_id=1414763552 node_paths=PackedStringArray("hotbar_state_machine")]
+script = ExtResource("1_k6qec")
+hotbar_state_machine = NodePath("StateMachine")
+
+[node name="StateMachine" type="Node" parent="." unique_id=743590692 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("2_v40dn")
+initial_state = NodePath("Idle")
+metadata/_custom_type_script = "uid://bbch6lmi3g3vo"
+
+[node name="Idle" type="Node" parent="StateMachine" unique_id=1921477720]
+script = ExtResource("3_rqpgq")
+metadata/_custom_type_script = "uid://cfwquovmcog5d"
+
+[node name="Weapon" type="Node" parent="StateMachine" unique_id=842045294]
+script = ExtResource("4_di6kb")
+metadata/_custom_type_script = "uid://ds3sbfjpmktxp"
+
+[node name="Artifact" type="Node" parent="StateMachine" unique_id=624166631]
+script = ExtResource("5_mtc3e")
+metadata/_custom_type_script = "uid://vp6y6evvgw1v"

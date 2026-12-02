@@ -21,7 +21,7 @@ func spawn_attack(atk_scene:PackedScene,total_damage:float,speed:float) -> void:
 	atk.damage = total_damage
 	atk.global_position = global_position
 	atk.attack_finished.connect(attack_stopped)
-	stop_attack.connect(atk.cancel_attack)
+	stopped_use.connect(atk.cancel_attack)
 	atk.rotation = rotation
 	
 	get_tree().current_scene.add_child(atk)

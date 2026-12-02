@@ -1,7 +1,7 @@
-[gd_scene format=3 uid="uid://bxdlwfa8px74r"]
+[gd_scene format=3 uid="uid://bigf2w8xbcnv7"]
 
-[ext_resource type="Script" uid="uid://djbtasweyfhkd" path="res://assets/both/items/weapons/attack_instance/attack_instance.gd" id="1_hoalr"]
-[ext_resource type="Texture2D" uid="uid://dmp2aj684s7nb" path="res://assets/both/items/weapons/abyssbloom/combo/slash1.png" id="2_oxbif"]
+[ext_resource type="Script" uid="uid://djbtasweyfhkd" path="res://assets/both/items/weapons/weapon_base/attack_instance/attack_instance.gd" id="1_oyj7a"]
+[ext_resource type="Texture2D" uid="uid://dsyqfyyiuwur5" path="res://assets/unused/abyssbloom/combo/slash2.png" id="2_fpg86"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
 radius = 73.109505
@@ -61,14 +61,14 @@ _data = {
 [node name="AttackInstance" type="Area2D" unique_id=166110308]
 collision_layer = 8
 collision_mask = 4
-script = ExtResource("1_hoalr")
+script = ExtResource("1_oyj7a")
 metadata/_custom_type_script = "uid://djbtasweyfhkd"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=464607264]
 shape = SubResource("CircleShape2D_g4v7s")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2130370839]
-texture = ExtResource("2_oxbif")
+texture = ExtResource("2_fpg86")
 hframes = 2
 vframes = 2
 

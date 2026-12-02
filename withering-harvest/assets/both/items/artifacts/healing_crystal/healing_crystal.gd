@@ -1,4 +1,4 @@
-class_name HealingCrystal extends Node
+class_name HealingCrystal extends UsableItem
 
 @export var battle_stats:BattleStats
 var charges:int = 3
@@ -25,12 +25,19 @@ func stop() -> void:
 		battle_stats.move_speed *= 2
 		heal_time.stop()
 		is_healing = false
+		stopped_use.emit()
 
 func activate() -> void:
 	if charges > 0:
 		battle_stats.move_speed *= 0.5
 		heal_time.start()
 		is_healing = true
+
+func input(event: InputEvent) -> void:
+	if event.is_action_pressed(&"artifact"):
+		activate()
+	if event.is_action_released(&"artifact"):
+		stop()
 
 func heal() -> void:
 	# Heal

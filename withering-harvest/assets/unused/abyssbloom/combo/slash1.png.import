@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dsyqfyyiuwur5"
-path="res://.godot/imported/slash2.png-2c7be9080f496e4b9b2e2d10a6096736.ctex"
+uid="uid://dmp2aj684s7nb"
+path="res://.godot/imported/slash1.png-041620c650ae6cbff9bcbc0a479e0485.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/both/items/weapons/abyssbloom/combo/slash2.png"
-dest_files=["res://.godot/imported/slash2.png-2c7be9080f496e4b9b2e2d10a6096736.ctex"]
+source_file="res://assets/unused/abyssbloom/combo/slash1.png"
+dest_files=["res://.godot/imported/slash1.png-041620c650ae6cbff9bcbc0a479e0485.ctex"]
 
 [params]
 

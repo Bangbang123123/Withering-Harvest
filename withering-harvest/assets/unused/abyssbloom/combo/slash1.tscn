@@ -1,12 +1,12 @@
-[gd_scene format=3 uid="uid://bd8p0vc4sgcfx"]
+[gd_scene format=3 uid="uid://bxdlwfa8px74r"]
 
-[ext_resource type="Script" uid="uid://djbtasweyfhkd" path="res://assets/both/items/weapons/attack_instance/attack_instance.gd" id="1_vgcy1"]
-[ext_resource type="Texture2D" uid="uid://kcgait3fsbd" path="res://assets/both/items/weapons/abyssbloom/combo/charged.png" id="2_2d0bo"]
+[ext_resource type="Script" uid="uid://djbtasweyfhkd" path="res://assets/both/items/weapons/weapon_base/attack_instance/attack_instance.gd" id="1_hoalr"]
+[ext_resource type="Texture2D" uid="uid://dmp2aj684s7nb" path="res://assets/unused/abyssbloom/combo/slash1.png" id="2_oxbif"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
-radius = 98.0816
+radius = 73.109505
 
-[sub_resource type="Animation" id="Animation_xxxsk"]
+[sub_resource type="Animation" id="Animation_6ycfm"]
 length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -21,7 +21,7 @@ tracks/0/keys = {
 "values": [0]
 }
 
-[sub_resource type="Animation" id="Animation_a77m3"]
+[sub_resource type="Animation" id="Animation_v7ga0"]
 resource_name = "slash"
 length = 0.16666667
 step = 0.083333336
@@ -44,7 +44,7 @@ tracks/1/path = NodePath(".")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0),
+"times": PackedFloat32Array(0.083333336),
 "transitions": PackedFloat32Array(1),
 "values": [{
 "args": [],
@@ -52,25 +52,25 @@ tracks/1/keys = {
 }]
 }
 
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_n7j37"]
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_dg88g"]
 _data = {
-&"RESET": SubResource("Animation_xxxsk"),
-&"slash": SubResource("Animation_a77m3")
+&"RESET": SubResource("Animation_6ycfm"),
+&"slash": SubResource("Animation_v7ga0")
 }
 
-[node name="AttackInstance" type="Area2D" unique_id=1067220574]
+[node name="AttackInstance" type="Area2D" unique_id=166110308]
 collision_layer = 8
 collision_mask = 4
-script = ExtResource("1_vgcy1")
+script = ExtResource("1_hoalr")
 metadata/_custom_type_script = "uid://djbtasweyfhkd"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1023155021]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=464607264]
 shape = SubResource("CircleShape2D_g4v7s")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1103583777]
-texture = ExtResource("2_2d0bo")
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2130370839]
+texture = ExtResource("2_oxbif")
 hframes = 2
 vframes = 2
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=969089464]
-libraries/ = SubResource("AnimationLibrary_n7j37")
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=828323415]
+libraries/ = SubResource("AnimationLibrary_dg88g")

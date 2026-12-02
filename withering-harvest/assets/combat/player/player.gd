@@ -14,7 +14,7 @@ const states := {
 @export var dash_timer:Timer
 @export var defense_cooldown:Timer
 @export var weapon:SwordWeapon
-@export var state_machine:StateMachine
+@export var state_machine:AnimatedStateMachine
 @export var animation_player:AnimationPlayer
 
 # Movement
@@ -37,7 +37,6 @@ func _ready() -> void:
 	$ProgressBar.max_value = battle_stats.max_health
 
 func _physics_process(delta: float) -> void:
-	$Hotbar.rotation = direction.angle()
 	weapon.rotation = direction.angle()
 	
 	if !state_machine.test_state(states.DEATH):
