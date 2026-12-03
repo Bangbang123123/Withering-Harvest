@@ -45,10 +45,6 @@ func _physics_process(delta: float) -> void:
 			velocity = velocity.move_toward(Vector2.ZERO, friction * delta)
 		move_and_slide()
 		
-		# Interact
-		if (Input.is_action_just_pressed("interact")):
-			var target:Interactible = get_interactible()
-			if target != null: target.interact()
 		
 		# TEMPORARY
 		$ProgressBar.value = battle_stats.health
@@ -71,23 +67,3 @@ func death() -> void:
 		state_machine.change_state(states.DEATH)
 		$ProgressBar.visible = false
 		audio.play_sound(death_sound)
-
-func get_interactible() -> Interactible:
-	var bodies:Array[Area2D] = interact_box.get_overlapping_areas()
-	var closest_body:Interactible = null
-	var distance: float = 0
-	var lowest_distance: float = INF
-	
-	if (bodies.size() != 0):
-		for body in bodies:
-			if (body is Interactible && body != self):
-				if (!body.is_interactible()):
-					continue
-				
-				distance = body.global_position.distance_squared_to(self.global_position)
-				
-				if (lowest_distance > distance):
-					closest_body = body
-					lowest_distance = distance
-	
-	return closest_body;

@@ -7,6 +7,6 @@ enum Category {WEAPON, ARTIFACT, MATERIAL}
 @export var category:Category
 @export var icon: Texture2D
 @export_multiline var description: String
-@export var max_stack:int
+@export var max_stack:int = 64
 
 @export var item_logic:PackedScene

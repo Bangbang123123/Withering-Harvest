@@ -3,7 +3,9 @@ class_name ItemDrop extends Area2D
 @export var player:Player
 @export var world:World
 @export var item:Item
-@export var quantity:int
+@export var quantity:int:
+	set(value):
+		quantity = min(value,item.max_stack)
 
 var direction:Vector2
 var speed:float

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://bfb5vq5ewnnna"]
+
+[ext_resource type="Script" uid="uid://cmqqyfbx8nrjh" path="res://assets/components/inventory/item.gd" id="1_avn7i"]
+[ext_resource type="Texture2D" uid="uid://cklrn7uotm2lu" path="res://assets/resources/items/materials/everbloom_seeds/everbloom_seed.png" id="1_uk5nd"]
+
+[resource]
+script = ExtResource("1_avn7i")
+name = "Everbloom Seeds"
+category = 2
+icon = ExtResource("1_uk5nd")
+description = "Can be planted."
+max_stack = 64
+metadata/_custom_type_script = "uid://cmqqyfbx8nrjh"

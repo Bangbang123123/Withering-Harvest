@@ -30,11 +30,9 @@ position = Vector2(606, 606)
 disable_mode = 1
 
 [node name="Farm Block" parent="." unique_id=46496588 instance=ExtResource("6_htvba")]
-visible = false
 position = Vector2(1323, 678)
 
 [node name="Farm Block2" parent="." unique_id=799917096 instance=ExtResource("6_htvba")]
-visible = false
 position = Vector2(1320, 443)
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=976512864]

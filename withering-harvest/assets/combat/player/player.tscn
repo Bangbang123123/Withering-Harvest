@@ -16,6 +16,7 @@
 [ext_resource type="Script" uid="uid://byq1qtrv8756" path="res://assets/combat/player/states/move_state.gd" id="14_x2i0v"]
 [ext_resource type="PackedScene" uid="uid://bigf2w8xbcnv7" path="res://_unused/abyssbloom/combo/slash2.tscn" id="15_x24e2"]
 [ext_resource type="Script" uid="uid://bp7jngqjbhyrf" path="res://assets/resources/items/artifacts/healing_crystal/healing_crystal.gd" id="16_x24e2"]
+[ext_resource type="Script" uid="uid://d1fdu7asq7unl" path="res://assets/resources/items/tools/watering_can.gd" id="17_x24e2"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_7hup6"]
 radius = 25.0
@@ -269,10 +270,11 @@ metadata/_custom_type_script = "uid://byq1qtrv8756"
 script = ExtResource("12_x24e2")
 metadata/_custom_type_script = "uid://bh3j8k2yj44bg"
 
-[node name="HotbarComponent" parent="." unique_id=630698552 node_paths=PackedStringArray("player_state_machine", "weapon", "artifact") instance=ExtResource("12_6im6k")]
+[node name="HotbarComponent" parent="." unique_id=630698552 node_paths=PackedStringArray("player_state_machine", "weapon", "artifact", "tool") instance=ExtResource("12_6im6k")]
 player_state_machine = NodePath("../StateMachine")
 weapon = NodePath("SwordWeapon")
 artifact = NodePath("HealingCrystal")
+tool = NodePath("WateringCan")
 
 [node name="SwordWeapon" type="Node2D" parent="HotbarComponent" unique_id=394018293 node_paths=PackedStringArray("battle_stats")]
 script = ExtResource("13_x2i0v")
@@ -285,3 +287,8 @@ max_combo = 2
 script = ExtResource("16_x24e2")
 battle_stats = NodePath("../../BattleStats")
 metadata/_custom_type_script = "uid://bp7jngqjbhyrf"
+
+[node name="WateringCan" type="Node2D" parent="HotbarComponent" unique_id=1385239058 node_paths=PackedStringArray("interact_box")]
+script = ExtResource("17_x24e2")
+interact_box = NodePath("../../InteractBox")
+metadata/_custom_type_script = "uid://d1fdu7asq7unl"

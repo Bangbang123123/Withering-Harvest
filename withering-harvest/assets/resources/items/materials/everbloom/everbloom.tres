@@ -8,8 +8,6 @@ script = ExtResource("1_pal62")
 name = "Everbloom"
 category = 2
 icon = ExtResource("1_se6oc")
-description = "Has healing properties, grow indefinitely.
-
-\"I'll keep going\""
+description = "Has healing properties, grow indefinitely."
 max_stack = 64
 metadata/_custom_type_script = "uid://cmqqyfbx8nrjh"

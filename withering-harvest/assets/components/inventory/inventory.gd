@@ -46,7 +46,7 @@ func add_item(item: Item, quantity: int) -> int:
 		if slot.input_locked: continue
 		
 		# Check if slot holds the exact same item and has room
-		if slot.item_held == item and slot.item_stack < item.max_stack:
+		if slot.item_held == item and slot.item_stack <= item.max_stack:
 			var stack_space: int = item.max_stack - slot.item_stack
 			var transfer_amount: int = min(quantity, stack_space)
 			

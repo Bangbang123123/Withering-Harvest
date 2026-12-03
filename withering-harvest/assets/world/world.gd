@@ -38,9 +38,8 @@ func spawn_item() -> void:
 	
 	new_item.player = $Player
 	new_item.world = self
-	new_item.quantity = 5
-	new_item.item = load("res://assets/resources/items/materials/everbloom/everbloom.tres")
-	
+	new_item.item = load("res://assets/resources/items/artifacts/healing_crystal/healing_crystal.tres")
+	new_item.quantity = 3
 	add_child(new_item)
 func restart() -> void: get_tree().reload_current_scene()
 func exit() -> void: get_tree().quit()

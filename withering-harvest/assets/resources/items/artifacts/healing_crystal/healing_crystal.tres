@@ -8,4 +8,8 @@ script = ExtResource("2_bvlnu")
 name = "Healing Crystal"
 category = 1
 icon = ExtResource("1_um5k7")
+description = "
+
+Recharge with Everbloom."
+max_stack = 1
 metadata/_custom_type_script = "uid://cmqqyfbx8nrjh"

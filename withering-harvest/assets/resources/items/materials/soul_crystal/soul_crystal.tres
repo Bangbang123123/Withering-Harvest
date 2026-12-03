@@ -9,4 +9,5 @@ name = "Soul Crystal"
 category = 2
 icon = ExtResource("1_uawul")
 description = "Remnants of returning souls."
+max_stack = 64
 metadata/_custom_type_script = "uid://cmqqyfbx8nrjh"
