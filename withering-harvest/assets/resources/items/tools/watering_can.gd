@@ -12,7 +12,7 @@ func stop() -> void: stopped_use.emit()
 func activate() -> void:
 	var closest_body:Interactible = get_interactible()
 	if closest_body:
-		if closest_body is FarmBlock: # farm block
+		if closest_body is FarmBlock:
 			if (closest_body.state == FarmBlock.FarmState.PLANTED):
 				if charges > 0:
 					charges -= 1
@@ -20,7 +20,7 @@ func activate() -> void:
 			# ELSE TEMPORARIO, APENAS TESTES!!!!!!!
 			else:
 				closest_body.interact()
-		elif closest_body is Water: # water
+		elif closest_body is Water:
 			charges = max_charges
 
 func get_interactible() -> Interactible:
