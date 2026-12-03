@@ -19,13 +19,31 @@ var item_logic:UsableItem
 
 func _ready() -> void:
 	player_state_machine.state_changed.connect(is_active)
-	for item in item_list:
-		if item and item_list[item] and item_list[item].item_logic:
-			item_logics[item] = item_list[item].item_logic.instantiate()
-			add_child(item_logics[item])
+	for slot in item_list:
+		if item_list[slot] and item_list[slot].item_logic:
+			item_logics[slot] = item_list[slot].item_logic.instantiate()
+			add_child(item_logics[slot])
 		else:
-			item_logics[item] = null
+			item_logics[slot] = null
 	change_state("idle")
+
+func update_item(item:Item,slot:StringName) -> void:
+	if !item_list.has(slot): assert(false,"Invalid slot")
+	print(item)
+	if item == item_list[slot]: return
+	
+	
+	if item_logics[slot]:
+		item_logics[slot].queue_free()
+		item_logics[slot] = null
+	item_list[slot] = item
+	if item_list[slot] and item_list[slot].item_logic:
+		item_logics[slot] = item_list[slot].item_logic.instantiate()
+		add_child(item_logics[slot])
+	else:
+		item_logics[slot] = null
+	
+	print(item_list[slot])
 
 func is_active(state_name:StringName) -> void:
 	active = state_name != &"dash" and state_name != &"defense" and state_name != &"death"

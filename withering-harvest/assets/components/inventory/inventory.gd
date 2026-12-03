@@ -1,5 +1,6 @@
 class_name Inventory extends Control
 
+@export var player:Player
 @export var item_held:Slot
 var item_slots:Array[Slot] = []
 var slot_count:int = 0
@@ -26,6 +27,8 @@ func slot_pressed(slot:Slot) -> void:
 		var aux2:int = item_held.item_stack
 		item_held.item_stack = slot.item_stack
 		slot.item_stack = aux2
+	if slot == $Slot5:
+		player.change_item_hotbar(slot.item_held)
 
 func add_item_to_slot(origin_slot: Slot, quantity: int) -> void:
 	var item: Item = origin_slot.item_held

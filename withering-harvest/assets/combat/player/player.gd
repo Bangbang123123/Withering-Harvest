@@ -65,3 +65,7 @@ func death() -> void:
 		state_machine.change_state(states.DEATH)
 		$ProgressBar.visible = false
 		audio.play_sound(death_sound)
+
+func change_item_hotbar(item:Item) -> void:
+	print("changed i guess")
+	$HotbarComponent.update_item(item,&"interact")

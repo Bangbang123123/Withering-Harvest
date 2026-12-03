@@ -23,3 +23,6 @@ layout_mode = 2
 
 [node name="Slot2" parent="." unique_id=1003843103 instance=ExtResource("1_n0wbs")]
 layout_mode = 2
+
+[node name="Slot5" parent="." unique_id=1447283859 instance=ExtResource("1_n0wbs")]
+layout_mode = 2

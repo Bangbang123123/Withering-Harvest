@@ -1,9 +1,16 @@
-extends Node2D
-
+extends World
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	$exit.pressed.connect(exit);
+	
+	inventory = $Control/Inventory
+	spawn_item()
+
+func collect_item(item:Item,quantity:int) -> int:
+	var i:int = inventory.add_item(item,quantity)
+	print(i)
+	return i
 
 func _input(event:InputEvent) -> void:
 	if event.is_action_pressed(&"inventory"):

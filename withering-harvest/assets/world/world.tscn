@@ -81,13 +81,18 @@ offset_bottom = 83.0
 focus_mode = 0
 text = "Spawn Enemy"
 
-[node name="Inventory" parent="Control" unique_id=1123465473 node_paths=PackedStringArray("item_held") instance=ExtResource("8_oh7uh")]
+[node name="Inventory" parent="Control" unique_id=1123465473 node_paths=PackedStringArray("player", "item_held") instance=ExtResource("8_oh7uh")]
 visible = false
 offset_left = 1093.0
 offset_top = 77.0
 offset_right = -65.0
 offset_bottom = -249.0
-item_held = NodePath("../Slot")
+player = NodePath("../../Player")
+item_held = NodePath("../ItemHeld")
 
-[node name="Slot" parent="Control" unique_id=1540779664 instance=ExtResource("9_os1lw")]
+[node name="ItemHeld" parent="Control" unique_id=1026105040 instance=ExtResource("9_os1lw")]
+offset_left = 838.0
+offset_top = 651.0
+offset_right = 902.0
+offset_bottom = 715.0
 mouse_filter = 2
