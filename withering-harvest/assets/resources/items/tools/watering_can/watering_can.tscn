@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bww26nqebidwb"]
+
+[ext_resource type="Script" uid="uid://d1fdu7asq7unl" path="res://assets/resources/items/tools/watering_can/watering_can.gd" id="1_36p7i"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_36p7i"]
+radius = 110.29053
+
+[node name="WateringCan" type="Node2D" unique_id=752327551 node_paths=PackedStringArray("interact_box")]
+script = ExtResource("1_36p7i")
+interact_box = NodePath("InteractBox")
+metadata/_custom_type_script = "uid://d1fdu7asq7unl"
+
+[node name="InteractBox" type="Area2D" parent="." unique_id=1292677018]
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractBox" unique_id=2119740826]
+shape = SubResource("CircleShape2D_36p7i")

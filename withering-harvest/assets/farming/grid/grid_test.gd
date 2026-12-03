@@ -10,7 +10,6 @@ func _input(event:InputEvent) -> void:
 		$Control/Inventory.visible = !$Control/Inventory.visible
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func _process(_delta: float) -> void: pass
 
 func exit() -> void: get_tree().quit()

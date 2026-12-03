@@ -1,5 +1,6 @@
 class_name WateringCan extends UsableItem
 
+var item:Item = load("res://assets/resources/items/tools/watering_can/watering_can.tres")
 @export var interact_box:Area2D
 var max_charges:int = 6
 var charges:int = 0:
@@ -12,14 +13,9 @@ func stop() -> void: stopped_use.emit()
 func activate() -> void:
 	var closest_body:Interactible = get_interactible()
 	if closest_body:
-		if closest_body is FarmBlock:
-			if (closest_body.state == FarmBlock.FarmState.PLANTED):
-				if charges > 0:
-					charges -= 1
-					closest_body.interact()
-			# ELSE TEMPORARIO, APENAS TESTES!!!!!!!
-			else:
-				closest_body.interact()
+		if closest_body is FarmBlock and closest_body.state == FarmBlock.FarmState.PLANTED and charges > 0:
+			if closest_body.interact(item):
+				charges -= 1
 		elif closest_body is Water:
 			charges = max_charges
 
@@ -32,7 +28,7 @@ func get_interactible() -> Interactible:
 	if (bodies.size() != 0):
 		for body in bodies:
 			if (body is Interactible && body != self):
-				if (!body.is_interactible()):
+				if (!body.is_interactible(item)):
 					continue
 				
 				distance = body.global_position.distance_squared_to(self.global_position)

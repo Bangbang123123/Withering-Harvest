@@ -7,22 +7,16 @@
 [ext_resource type="Script" uid="uid://bvrq8h4uy5n0j" path="res://assets/components/sound/audio_component.gd" id="9_6im6k"]
 [ext_resource type="Script" uid="uid://b7dim26fsiywx" path="res://assets/components/battle_stats.gd" id="9_x24e2"]
 [ext_resource type="Script" uid="uid://c07227875tauu" path="res://assets/combat/player/states/idle_state.gd" id="11_x2i0v"]
-[ext_resource type="PackedScene" uid="uid://dn2qbixh7xrqo" path="res://assets/components/hotbar/hotbar_component.tscn" id="12_6im6k"]
 [ext_resource type="Script" uid="uid://bqpcty0yxfta4" path="res://assets/combat/player/states/dash_state.gd" id="12_pty2c"]
+[ext_resource type="Script" uid="uid://coa48vvs3r1h8" path="res://assets/components/hotbar/hotbar_component.gd" id="12_sxrry"]
 [ext_resource type="Script" uid="uid://bh3j8k2yj44bg" path="res://assets/combat/player/states/death_state.gd" id="12_x24e2"]
-[ext_resource type="Script" uid="uid://sd07ircloynm" path="res://assets/resources/items/weapons/sword/sword.gd" id="13_x2i0v"]
 [ext_resource type="Script" uid="uid://0c8swbsygqtv" path="res://assets/combat/player/states/defense_state.gd" id="13_x24e2"]
-[ext_resource type="PackedScene" uid="uid://bxdlwfa8px74r" path="res://_unused/abyssbloom/combo/slash1.tscn" id="14_pty2c"]
+[ext_resource type="Script" uid="uid://cmqqyfbx8nrjh" path="res://assets/components/inventory/item.gd" id="13_xfxal"]
+[ext_resource type="Resource" uid="uid://codt1fji5df7b" path="res://assets/resources/items/tools/watering_can/watering_can.tres" id="14_o8xub"]
 [ext_resource type="Script" uid="uid://byq1qtrv8756" path="res://assets/combat/player/states/move_state.gd" id="14_x2i0v"]
-[ext_resource type="PackedScene" uid="uid://bigf2w8xbcnv7" path="res://_unused/abyssbloom/combo/slash2.tscn" id="15_x24e2"]
-[ext_resource type="Script" uid="uid://bp7jngqjbhyrf" path="res://assets/resources/items/artifacts/healing_crystal/healing_crystal.gd" id="16_x24e2"]
-[ext_resource type="Script" uid="uid://d1fdu7asq7unl" path="res://assets/resources/items/tools/watering_can.gd" id="17_x24e2"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_7hup6"]
 radius = 25.0
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_pvnrs"]
-radius = 110.29053
 
 [sub_resource type="Animation" id="Animation_trvqc"]
 length = 0.001
@@ -174,13 +168,12 @@ _data = {
 &"parry": SubResource("Animation_7hf3j")
 }
 
-[node name="Player" type="CharacterBody2D" unique_id=485751000 node_paths=PackedStringArray("interact_box", "dash_timer", "defense_cooldown", "weapon", "state_machine", "animation_player", "audio", "battle_stats")]
+[node name="Player" type="CharacterBody2D" unique_id=485751000 node_paths=PackedStringArray("interact_box", "dash_timer", "defense_cooldown", "state_machine", "animation_player", "audio", "battle_stats")]
 collision_layer = 2
 script = ExtResource("1_o82ep")
-interact_box = NodePath("InteractBox")
+interact_box = NodePath("")
 dash_timer = NodePath("Cooldowns/DashTimer")
 defense_cooldown = NodePath("Cooldowns/DefenseCooldown")
-weapon = NodePath("HotbarComponent/SwordWeapon")
 state_machine = NodePath("StateMachine")
 animation_player = NodePath("AnimationPlayer")
 audio = NodePath("AudioComponent")
@@ -194,13 +187,6 @@ vframes = 6
 [node name="Collision" type="CollisionShape2D" parent="." unique_id=98441109]
 position = Vector2(0, 20)
 shape = SubResource("CircleShape2D_7hup6")
-
-[node name="InteractBox" type="Area2D" parent="." unique_id=1668931852]
-monitorable = false
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractBox" unique_id=1736368753]
-position = Vector2(0, 13)
-shape = SubResource("CircleShape2D_pvnrs")
 
 [node name="HitboxComponent" parent="." unique_id=2065939896 node_paths=PackedStringArray("parent") instance=ExtResource("3_v1oti")]
 collision_layer = 2
@@ -270,29 +256,6 @@ metadata/_custom_type_script = "uid://byq1qtrv8756"
 script = ExtResource("12_x24e2")
 metadata/_custom_type_script = "uid://bh3j8k2yj44bg"
 
-[node name="HotbarComponent" parent="." unique_id=630698552 node_paths=PackedStringArray("player_state_machine", "weapon", "artifact", "tool") instance=ExtResource("12_6im6k")]
-player_state_machine = NodePath("../StateMachine")
-weapon = NodePath("SwordWeapon")
-artifact = NodePath("HealingCrystal")
-tool = NodePath("WateringCan")
-
-[node name="SwordWeapon" type="Node2D" parent="HotbarComponent" unique_id=394018293 node_paths=PackedStringArray("battle_stats")]
-script = ExtResource("13_x2i0v")
-slash1 = ExtResource("14_pty2c")
-slash2 = ExtResource("15_x24e2")
-battle_stats = NodePath("../../BattleStats")
-max_combo = 2
-
-[node name="HealingCrystal" type="Node2D" parent="HotbarComponent" unique_id=365093416 node_paths=PackedStringArray("battle_stats")]
-script = ExtResource("16_x24e2")
-battle_stats = NodePath("../../BattleStats")
-metadata/_custom_type_script = "uid://bp7jngqjbhyrf"
-
-[node name="WateringCan" type="Node2D" parent="HotbarComponent" unique_id=1385239058 node_paths=PackedStringArray("interact_box")]
-script = ExtResource("17_x24e2")
-interact_box = NodePath("../../InteractBox")
-metadata/_custom_type_script = "uid://d1fdu7asq7unl"
-
 [node name="Camera2D" type="Camera2D" parent="." unique_id=160606538]
 
 [node name="water" type="ProgressBar" parent="." unique_id=533692313]
@@ -301,3 +264,14 @@ offset_top = -133.0
 offset_right = 216.0
 offset_bottom = -106.0
 max_value = 6.0
+
+[node name="HotbarComponent" type="Node2D" parent="." unique_id=1420428878 node_paths=PackedStringArray("player_state_machine")]
+script = ExtResource("12_sxrry")
+player_state_machine = NodePath("../StateMachine")
+item_list = Dictionary[String, ExtResource("13_xfxal")]({
+"artifact": null,
+"attack": null,
+"idle": null,
+"interact": ExtResource("14_o8xub")
+})
+metadata/_custom_type_script = "uid://coa48vvs3r1h8"
