@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://pv0hdiyb4f1x"]
+
+[ext_resource type="Texture2D" uid="uid://bq6hjdpbh28l5" path="res://assets/farming/blocks/water/water.png" id="1_1ouij"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(64, 64)
+
+[node name="Water" type="Area2D" unique_id=698247308]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1220174034]
+texture = ExtResource("1_1ouij")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1422489332]
+shape = SubResource("RectangleShape2D_g4v7s")

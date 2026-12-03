@@ -292,3 +292,5 @@ metadata/_custom_type_script = "uid://bp7jngqjbhyrf"
 script = ExtResource("17_x24e2")
 interact_box = NodePath("../../InteractBox")
 metadata/_custom_type_script = "uid://d1fdu7asq7unl"
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=160606538]

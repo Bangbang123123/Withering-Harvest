@@ -4,14 +4,15 @@
 [ext_resource type="Texture2D" uid="uid://cnf5i70mlwsye" path="res://assets/farming/blocks/farm_block/farm_block.png" id="1_pno2o"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pvnrs"]
-size = Vector2(152, 150)
+size = Vector2(64, 64)
 
 [node name="Farm Block" type="Area2D" unique_id=46496588 node_paths=PackedStringArray("texture")]
 script = ExtResource("1_0ue4d")
 texture = NodePath("Sprite2D")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=959840323]
-scale = Vector2(9.53125, 9.374999)
+position = Vector2(1.9073486e-06, -1.9073486e-06)
+scale = Vector2(3.9999998, 3.9999998)
 texture = ExtResource("1_pno2o")
 hframes = 2
 vframes = 2
