@@ -9,7 +9,7 @@ var time_planted: float
 var state: FarmState = FarmState.EMPTY
 
 func _process(delta: float) -> void:
-	if (state == FarmState.PLANTED):
+	if (state == FarmState.WATERED):
 		time_planted += delta
 	
 	if (time_planted > 2):
@@ -17,7 +17,7 @@ func _process(delta: float) -> void:
 		state = FarmState.READY
 
 func is_interactible() -> bool:
-	return (state == FarmState.EMPTY || state == FarmState.READY)
+	return (state == FarmState.EMPTY || state == FarmState.READY || state == FarmState.PLANTED)
 
 func interact() -> void:
 	if (state == FarmState.EMPTY):
@@ -28,3 +28,6 @@ func interact() -> void:
 		time_planted = 0
 		texture.frame = 0
 		state = FarmState.EMPTY
+	elif (state == FarmState.PLANTED):
+		state = FarmState.WATERED
+		time_planted = 0
