@@ -2,17 +2,21 @@ class_name WateringCan extends UsableItem
 
 @export var interact_box:Area2D
 var max_charges:int = 6
-var charges:int = 6
+var charges:int = 6:
+	set(value):
+		charges = value
+		$"../../water".value = value
+
 
 func stop() -> void: stopped_use.emit()
 func activate() -> void:
 	var closest_body:Interactible = get_interactible()
 	if closest_body:
-		if closest_body is Interactible: # farm block
+		if closest_body is FarmBlock: # farm block
 			if charges > 0:
 				charges -= 1
 				closest_body.interact()
-		else: # water
+		elif closest_body is Water: # water
 			charges = max_charges
 	print(closest_body)
 

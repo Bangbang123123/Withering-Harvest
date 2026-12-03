@@ -294,3 +294,10 @@ interact_box = NodePath("../../InteractBox")
 metadata/_custom_type_script = "uid://d1fdu7asq7unl"
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=160606538]
+
+[node name="water" type="ProgressBar" parent="." unique_id=533692313]
+offset_left = -220.0
+offset_top = -133.0
+offset_right = 216.0
+offset_bottom = -106.0
+max_value = 6.0

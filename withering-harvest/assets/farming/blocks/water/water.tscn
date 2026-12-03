@@ -1,11 +1,13 @@
 [gd_scene format=3 uid="uid://pv0hdiyb4f1x"]
 
 [ext_resource type="Texture2D" uid="uid://bq6hjdpbh28l5" path="res://assets/farming/blocks/water/water.png" id="1_1ouij"]
+[ext_resource type="Script" uid="uid://b3vomednd3mnw" path="res://assets/farming/blocks/water/water.gd" id="1_m0bcl"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 size = Vector2(64, 64)
 
 [node name="Water" type="Area2D" unique_id=698247308]
+script = ExtResource("1_m0bcl")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1220174034]
 texture = ExtResource("1_1ouij")
