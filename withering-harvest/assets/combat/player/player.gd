@@ -10,11 +10,8 @@ const states := {
 	DEFENSE = &"defense",
 	DEATH = &"death"
 }
-@export var interact_box: Area2D
-@export var dash_timer:Timer
-@export var defense_cooldown:Timer
+@export var hotbar:HotbarComponent
 @export var state_machine:AnimatedStateMachine
-@export var animation_player:AnimationPlayer
 
 # Movement
 var parry_window:float = 0.5
@@ -66,6 +63,5 @@ func death() -> void:
 		$ProgressBar.visible = false
 		audio.play_sound(death_sound)
 
-func change_item_hotbar(item:Item) -> void:
-	print("changed i guess")
-	$HotbarComponent.update_item(item,&"interact")
+func change_item_hotbar(item:Item,slot:StringName) -> void:
+	hotbar.update_item(item,slot)

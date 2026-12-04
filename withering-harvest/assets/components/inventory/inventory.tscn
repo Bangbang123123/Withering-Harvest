@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cpnaphvre7kl3" path="res://assets/components/inventory/inventory.gd" id="1_cy8jd"]
 [ext_resource type="PackedScene" uid="uid://cagm8krl38f62" path="res://assets/components/inventory/slot.tscn" id="1_n0wbs"]
+[ext_resource type="PackedScene" uid="uid://dei8fh1qtlj7p" path="res://assets/components/inventory/hotbar_slot.tscn" id="3_tlpi5"]
 
 [node name="Inventory" type="GridContainer" unique_id=1123465473]
 anchors_preset = 15
@@ -9,7 +10,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-columns = 2
+columns = 3
 script = ExtResource("1_cy8jd")
 
 [node name="Slot4" parent="." unique_id=1026105040 instance=ExtResource("1_n0wbs")]
@@ -26,3 +27,17 @@ layout_mode = 2
 
 [node name="Slot5" parent="." unique_id=1447283859 instance=ExtResource("1_n0wbs")]
 layout_mode = 2
+
+[node name="Slot6" parent="." unique_id=918346202 instance=ExtResource("1_n0wbs")]
+layout_mode = 2
+
+[node name="HotbarSlot" parent="." unique_id=70558409 instance=ExtResource("3_tlpi5")]
+layout_mode = 2
+
+[node name="HotbarSlot2" parent="." unique_id=1552417858 instance=ExtResource("3_tlpi5")]
+layout_mode = 2
+slot_category = 2
+
+[node name="HotbarSlot3" parent="." unique_id=2130415027 instance=ExtResource("3_tlpi5")]
+layout_mode = 2
+slot_category = 1

@@ -1,5 +1,6 @@
 class_name HotbarComponent extends Node2D
 
+@export var player:Player
 @export var player_state_machine:AnimatedStateMachine
 var active:bool = true
 
@@ -23,6 +24,7 @@ func _ready() -> void:
 		if item_list[slot] and item_list[slot].item_logic:
 			item_logics[slot] = item_list[slot].item_logic.instantiate()
 			add_child(item_logics[slot])
+			if "player" in item_logics[slot]: item_logics[slot].player = player
 		else:
 			item_logics[slot] = null
 	change_state("idle")
@@ -40,6 +42,7 @@ func update_item(item:Item,slot:StringName) -> void:
 	if item_list[slot] and item_list[slot].item_logic:
 		item_logics[slot] = item_list[slot].item_logic.instantiate()
 		add_child(item_logics[slot])
+		if "player" in item_logics[slot]: item_logics[slot].player = player
 	else:
 		item_logics[slot] = null
 	

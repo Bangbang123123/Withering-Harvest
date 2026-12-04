@@ -2,10 +2,11 @@ extends World
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	$exit.pressed.connect(exit);
+	$Control/exit.pressed.connect(exit);
 	
 	inventory = $Control/Inventory
-	spawn_item()
+	spawn_item(load("res://assets/resources/items/tools/watering_can/watering_can.tres"))
+	spawn_item(sword)
 
 func collect_item(item:Item,quantity:int) -> int:
 	var i:int = inventory.add_item(item,quantity)

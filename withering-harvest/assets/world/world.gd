@@ -3,6 +3,9 @@ class_name World extends Node2D
 @export var boss_prefab:PackedScene
 @export var enemy_prefab:PackedScene
 @export var item_prefab:PackedScene
+
+var sword:Item = load("res://assets/resources/items/weapons/sword/sword.tres")
+
 @export var inventory:Inventory
 
 # Inventory
@@ -18,7 +21,7 @@ func collect_item(item:Item,quantity:int) -> int:
 func _ready() -> void:
 	$Control/spawn_boss.pressed.connect(spawn_boss)
 	$Control/spawn_enemy.pressed.connect(spawn_enemy)
-	$Control/spawn_item.pressed.connect(spawn_item)
+	$Control/spawn_item.pressed.connect(spawn_item.bind(sword))
 	$Control/restart.pressed.connect(restart)
 	$Control/exit.pressed.connect(exit)
 func spawn_boss() -> void:
@@ -33,12 +36,12 @@ func spawn_enemy() -> void:
 	new_enemy.target = $Player
 	
 	add_child(new_enemy)
-func spawn_item() -> void:
+func spawn_item(item:Item) -> void:
 	var new_item:ItemDrop = item_prefab.instantiate()
 	
 	new_item.player = $Player
 	new_item.world = self
-	new_item.item = load("res://assets/resources/items/tools/watering_can/watering_can.tres")
+	new_item.item = item
 	new_item.quantity = 3
 	add_child(new_item)
 func restart() -> void: get_tree().reload_current_scene()

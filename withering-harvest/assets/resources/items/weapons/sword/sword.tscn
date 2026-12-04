@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://sg80adddvb10"]
+
+[ext_resource type="Script" uid="uid://sd07ircloynm" path="res://assets/resources/items/weapons/sword/sword.gd" id="1_36vba"]
+[ext_resource type="PackedScene" uid="uid://bxdlwfa8px74r" path="res://assets/resources/items/weapons/sword/combo/slash1.tscn" id="2_86icy"]
+[ext_resource type="PackedScene" uid="uid://bigf2w8xbcnv7" path="res://assets/resources/items/weapons/sword/combo/slash2.tscn" id="3_idjjj"]
+
+[node name="SwordWeapon" type="Node2D" unique_id=2142538544]
+script = ExtResource("1_36vba")
+slash1 = ExtResource("2_86icy")
+slash2 = ExtResource("3_idjjj")
+max_combo = 2
+item_type = 2
+metadata/_custom_type_script = "uid://sd07ircloynm"

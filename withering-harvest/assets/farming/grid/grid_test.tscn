@@ -1028,15 +1028,15 @@ tile_set = SubResource("TileSet_ckt2k")
 [node name="Player" parent="." unique_id=485751000 instance=ExtResource("1_q4q4r")]
 position = Vector2(960, 539)
 
-[node name="exit" type="Button" parent="." unique_id=742906358]
+[node name="Control" type="CanvasLayer" parent="." unique_id=1846472355]
+
+[node name="exit" type="Button" parent="Control" unique_id=742906358]
 offset_left = 1838.0
 offset_top = 21.0
 offset_right = 1896.0
 offset_bottom = 58.0
 focus_mode = 0
 text = "Exit"
-
-[node name="Control" type="CanvasLayer" parent="." unique_id=1846472355]
 
 [node name="Slot2" parent="Control" unique_id=1026105040 instance=ExtResource("7_7k714")]
 mouse_filter = 2

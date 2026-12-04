@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://2trb4a2lluw2"]
+
+[ext_resource type="Texture2D" uid="uid://fa48hhjmdbmt" path="res://assets/resources/items/weapons/sword/sword.png" id="1_kp3la"]
+[ext_resource type="Script" uid="uid://cmqqyfbx8nrjh" path="res://assets/components/inventory/item.gd" id="1_l5ft3"]
+[ext_resource type="PackedScene" uid="uid://sg80adddvb10" path="res://assets/resources/items/weapons/sword/sword.tscn" id="2_aftj6"]
+
+[resource]
+script = ExtResource("1_l5ft3")
+name = "Sword"
+icon = ExtResource("1_kp3la")
+max_stack = 1
+item_logic = ExtResource("2_aftj6")
+metadata/_custom_type_script = "uid://cmqqyfbx8nrjh"

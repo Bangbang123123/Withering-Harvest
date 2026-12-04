@@ -166,14 +166,11 @@ _data = {
 &"parry": SubResource("Animation_7hf3j")
 }
 
-[node name="Player" type="CharacterBody2D" unique_id=485751000 node_paths=PackedStringArray("interact_box", "dash_timer", "defense_cooldown", "state_machine", "animation_player", "audio", "battle_stats")]
+[node name="Player" type="CharacterBody2D" unique_id=485751000 node_paths=PackedStringArray("hotbar", "state_machine", "audio", "battle_stats")]
 collision_layer = 2
 script = ExtResource("1_o82ep")
-interact_box = NodePath("")
-dash_timer = NodePath("Cooldowns/DashTimer")
-defense_cooldown = NodePath("Cooldowns/DefenseCooldown")
+hotbar = NodePath("HotbarComponent")
 state_machine = NodePath("StateMachine")
-animation_player = NodePath("AnimationPlayer")
 audio = NodePath("AudioComponent")
 battle_stats = NodePath("BattleStats")
 
@@ -256,14 +253,8 @@ metadata/_custom_type_script = "uid://bh3j8k2yj44bg"
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=160606538]
 
-[node name="water" type="ProgressBar" parent="." unique_id=533692313]
-offset_left = -220.0
-offset_top = -133.0
-offset_right = 216.0
-offset_bottom = -106.0
-max_value = 6.0
-
-[node name="HotbarComponent" type="Node2D" parent="." unique_id=1420428878 node_paths=PackedStringArray("player_state_machine")]
+[node name="HotbarComponent" type="Node2D" parent="." unique_id=1420428878 node_paths=PackedStringArray("player", "player_state_machine")]
 script = ExtResource("12_sxrry")
+player = NodePath("..")
 player_state_machine = NodePath("../StateMachine")
 metadata/_custom_type_script = "uid://coa48vvs3r1h8"

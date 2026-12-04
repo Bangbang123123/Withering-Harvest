@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dei8fh1qtlj7p"]
+
+[ext_resource type="Script" uid="uid://cue6jisajolk0" path="res://assets/components/inventory/hotbar_slot.gd" id="1_s2h4s"]
+[ext_resource type="Texture2D" uid="uid://w8kdd85km44v" path="res://assets/components/inventory/empty_slot.png" id="2_2jvsv"]
+
+[node name="HotbarSlot" type="TextureButton" unique_id=70558409]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_s2h4s")
+empty_slot = ExtResource("2_2jvsv")
+metadata/_custom_type_script = "uid://cue6jisajolk0"
+
+[node name="Label" type="Label" parent="." unique_id=1553517584]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0

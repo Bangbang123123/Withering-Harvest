@@ -27,4 +27,10 @@ func test_change(item:Item) -> bool:
 	# No change between nulls
 	# on input (item != null) there needs to be input unlocked
 	# on output (item_held != null) there needs to be output unlocked
-	return !(item == null && item_held == null) && (item == null || !input_locked) && (item_held == null || !output_locked)
+	return !(
+			item == null && item_held == null
+		) && (
+			item == null || !input_locked
+		) && (
+			item_held == null || !output_locked
+		)

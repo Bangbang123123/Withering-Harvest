@@ -2,12 +2,12 @@ class_name SwordWeapon extends NormalComboWeapon
 
 @export var slash1:PackedScene
 @export var slash2:PackedScene
-@export var battle_stats:BattleStats
+@export var player:Player
 
 func normal_attack(combo:int) -> void:
 	# Combo stacks
-	var total_damage:float = battle_stats.attack_base
-	var speed:float = battle_stats.attack_speed
+	var total_damage:float = player.battle_stats.attack_base
+	var speed:float = player.battle_stats.attack_speed
 	
 	# Combo attacks
 	match combo:
@@ -19,9 +19,9 @@ func spawn_attack(atk_scene:PackedScene,total_damage:float,speed:float) -> void:
 	
 	atk.speed = speed
 	atk.damage = total_damage
-	atk.global_position = global_position
 	atk.attack_finished.connect(attack_stopped)
 	stopped_use.connect(atk.cancel_attack)
-	atk.rotation = rotation
+	atk.rotation = player.direction.angle()
+	atk.position = 30.0 * player.direction
 	
-	get_tree().current_scene.add_child(atk)
+	add_child(atk)

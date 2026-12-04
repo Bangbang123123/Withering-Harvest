@@ -1,13 +1,14 @@
 [gd_scene format=3 uid="uid://bxdlwfa8px74r"]
 
 [ext_resource type="Script" uid="uid://djbtasweyfhkd" path="res://assets/resources/items/weapons/weapon_base/attack_instance/attack_instance.gd" id="1_hoalr"]
-[ext_resource type="Texture2D" uid="uid://dmp2aj684s7nb" path="res://_unused/abyssbloom/combo/slash1.png" id="2_oxbif"]
+[ext_resource type="Texture2D" uid="uid://dmp2aj684s7nb" path="res://assets/resources/items/weapons/sword/combo/slash1.png" id="2_oxbif"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
 radius = 73.109505
 
 [sub_resource type="Animation" id="Animation_6ycfm"]
 length = 0.001
+step = 0.125
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -23,7 +24,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_v7ga0"]
 resource_name = "slash"
-length = 0.16666667
+length = 0.41666666
 step = 0.083333336
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -32,7 +33,7 @@ tracks/0/path = NodePath("Sprite2D:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.083333336, 0.16666667),
+"times": PackedFloat32Array(0, 0.16666667, 0.33333334),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [0, 1, 2]

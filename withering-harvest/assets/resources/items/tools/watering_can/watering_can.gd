@@ -3,10 +3,7 @@ class_name WateringCan extends UsableItem
 var item:Item = load("res://assets/resources/items/tools/watering_can/watering_can.tres")
 @export var interact_box:Area2D
 var max_charges:int = 6
-var charges:int = 0:
-	set(value):
-		charges = value
-		$"../../water".value = value
+var charges:int = 0
 
 
 func stop() -> void: stopped_use.emit()
