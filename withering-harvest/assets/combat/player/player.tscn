@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://bvrq8h4uy5n0j" path="res://assets/components/sound/audio_component.gd" id="9_6im6k"]
 [ext_resource type="Script" uid="uid://b7dim26fsiywx" path="res://assets/components/battle_stats.gd" id="9_x24e2"]
 [ext_resource type="Script" uid="uid://c07227875tauu" path="res://assets/combat/player/states/idle_state.gd" id="11_x2i0v"]
+[ext_resource type="Script" uid="uid://esgtq3cfyxly" path="res://assets/combat/player/states/item_state.gd" id="12_cci1a"]
 [ext_resource type="Script" uid="uid://bqpcty0yxfta4" path="res://assets/combat/player/states/dash_state.gd" id="12_pty2c"]
 [ext_resource type="Script" uid="uid://coa48vvs3r1h8" path="res://assets/components/hotbar/hotbar_component.gd" id="12_sxrry"]
 [ext_resource type="Script" uid="uid://bh3j8k2yj44bg" path="res://assets/combat/player/states/death_state.gd" id="12_x24e2"]
@@ -154,6 +155,24 @@ tracks/0/keys = {
 "values": [12, 13, 14, 15]
 }
 
+[sub_resource type="Animation" id="Animation_cci1a"]
+resource_name = "usingitem"
+length = 0.375
+loop_mode = 1
+step = 0.125
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.25),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [30, 31, 32]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_7j67e"]
 _data = {
 &"RESET": SubResource("Animation_trvqc"),
@@ -163,7 +182,8 @@ _data = {
 &"defense": SubResource("Animation_g7f4q"),
 &"idle": SubResource("Animation_fop1u"),
 &"move": SubResource("Animation_j8ptq"),
-&"parry": SubResource("Animation_7hf3j")
+&"parry": SubResource("Animation_7hf3j"),
+&"usingitem": SubResource("Animation_cci1a")
 }
 
 [node name="Player" type="CharacterBody2D" unique_id=485751000 node_paths=PackedStringArray("hotbar", "state_machine", "audio", "battle_stats")]
@@ -176,7 +196,7 @@ battle_stats = NodePath("BattleStats")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=984508428]
 texture = ExtResource("2_i5t25")
-hframes = 5
+hframes = 6
 vframes = 6
 
 [node name="Collision" type="CollisionShape2D" parent="." unique_id=98441109]
@@ -250,6 +270,10 @@ metadata/_custom_type_script = "uid://byq1qtrv8756"
 [node name="Death" type="Node" parent="StateMachine" unique_id=1806980289]
 script = ExtResource("12_x24e2")
 metadata/_custom_type_script = "uid://bh3j8k2yj44bg"
+
+[node name="UsingItem" type="Node" parent="StateMachine" unique_id=466127283]
+script = ExtResource("12_cci1a")
+metadata/_custom_type_script = "uid://esgtq3cfyxly"
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=160606538]
 

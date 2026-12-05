@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://di8d82sexurhg"]
+
+[ext_resource type="Script" uid="uid://cf8ma8866y5v6" path="res://assets/resources/items/cultives/interact_item.gd" id="1_oc2eu"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_oc2eu"]
+radius = 110.29053
+
+[node name="InteractItem" type="Node2D" unique_id=1105752746 node_paths=PackedStringArray("interact_box")]
+script = ExtResource("1_oc2eu")
+interact_box = NodePath("InteractBox")
+metadata/_custom_type_script = "uid://cf8ma8866y5v6"
+
+[node name="InteractBox" type="Area2D" parent="." unique_id=2121112157]
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractBox" unique_id=1090994295]
+shape = SubResource("CircleShape2D_oc2eu")

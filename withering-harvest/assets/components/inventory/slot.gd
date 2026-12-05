@@ -7,6 +7,8 @@ class_name Slot extends TextureButton
 		call_deferred("update_view")
 @export var item_stack:int:
 	set(value):
+		assert(value >= 0,"Stack of item cannot be negative")
+		if value == 0: item_held = null
 		item_stack = value
 		call_deferred("update_view")
 @export var input_locked:bool = false

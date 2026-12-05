@@ -28,7 +28,7 @@ func slot_pressed(slot:Slot) -> void:
 		item_held.item_stack = slot.item_stack
 		slot.item_stack = aux2
 		if slot is HotbarSlot:
-			player.change_item_hotbar(slot.item_held,slot.get_input_type())
+			player.update_item_hotbar(slot.get_input_type())
 
 func add_item_to_slot(origin_slot: Slot, quantity: int) -> void:
 	var item: Item = origin_slot.item_held

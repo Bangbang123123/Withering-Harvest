@@ -15,6 +15,7 @@ func _process(delta: float) -> void:
 	input_buffer = max(0, input_buffer - delta)
 func activate() -> void:
 	if cooldown.is_stopped():
+		started_use.emit()
 		normal_attack(current_combo)
 		in_attack = true
 		current_combo = (current_combo + 1) % max_combo

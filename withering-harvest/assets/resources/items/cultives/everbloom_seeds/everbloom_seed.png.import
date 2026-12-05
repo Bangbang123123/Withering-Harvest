@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cklrn7uotm2lu"
-path="res://.godot/imported/everbloom_seed.png-fb4461661f6559dc82299a4f461631ce.ctex"
+path="res://.godot/imported/everbloom_seed.png-66d3cdc6c12f63500d62ef1aea62eb48.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/resources/items/materials/everbloom_seeds/everbloom_seed.png"
-dest_files=["res://.godot/imported/everbloom_seed.png-fb4461661f6559dc82299a4f461631ce.ctex"]
+source_file="res://assets/resources/items/cultives/everbloom_seeds/everbloom_seed.png"
+dest_files=["res://.godot/imported/everbloom_seed.png-66d3cdc6c12f63500d62ef1aea62eb48.ctex"]
 
 [params]
 

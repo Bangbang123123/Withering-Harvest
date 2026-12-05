@@ -6,11 +6,11 @@ func _ready() -> void:
 	
 	inventory = $Control/Inventory
 	spawn_item(load("res://assets/resources/items/tools/watering_can/watering_can.tres"))
+	spawn_item(load("res://assets/resources/items/cultives/everbloom_seeds/everbloom_seed.tres"))
 	spawn_item(sword)
 
 func collect_item(item:Item,quantity:int) -> int:
 	var i:int = inventory.add_item(item,quantity)
-	print(i)
 	return i
 
 func _input(event:InputEvent) -> void:

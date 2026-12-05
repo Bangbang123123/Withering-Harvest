@@ -63,5 +63,5 @@ func death() -> void:
 		$ProgressBar.visible = false
 		audio.play_sound(death_sound)
 
-func change_item_hotbar(item:Item,slot:StringName) -> void:
-	hotbar.update_item(item,slot)
+func update_item_hotbar(slot:StringName) -> void:
+	hotbar.update_item(slot)

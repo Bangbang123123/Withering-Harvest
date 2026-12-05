@@ -10,8 +10,8 @@ script = ExtResource("1_36p7i")
 interact_box = NodePath("InteractBox")
 metadata/_custom_type_script = "uid://d1fdu7asq7unl"
 
-[node name="InteractBox" type="Area2D" parent="." unique_id=1292677018]
+[node name="InteractBox" type="Area2D" parent="." unique_id=141675846]
 monitorable = false
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractBox" unique_id=2119740826]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractBox" unique_id=1227188939]
 shape = SubResource("CircleShape2D_36p7i")

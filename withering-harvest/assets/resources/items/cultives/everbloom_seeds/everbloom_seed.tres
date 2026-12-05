@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://bfb5vq5ewnnna"]
+
+[ext_resource type="Texture2D" uid="uid://cklrn7uotm2lu" path="res://assets/resources/items/cultives/everbloom_seeds/everbloom_seed.png" id="1_hlkb1"]
+[ext_resource type="PackedScene" uid="uid://ciothk7psi748" path="res://assets/resources/items/cultives/cultive_item.tscn" id="2_wgy0d"]
+[ext_resource type="Script" uid="uid://cmqqyfbx8nrjh" path="res://assets/components/inventory/item.gd" id="3_ximk4"]
+
+[resource]
+script = ExtResource("3_ximk4")
+name = "Everbloom Seeds"
+category = 3
+icon = ExtResource("1_hlkb1")
+description = "Can be planted."
+item_logic = ExtResource("2_wgy0d")
+metadata/_custom_type_script = "uid://cmqqyfbx8nrjh"

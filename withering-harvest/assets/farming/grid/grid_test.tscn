@@ -1028,6 +1028,14 @@ tile_set = SubResource("TileSet_ckt2k")
 [node name="Player" parent="." unique_id=485751000 instance=ExtResource("1_q4q4r")]
 position = Vector2(960, 539)
 
+[node name="HotbarComponent" parent="Player" index="10" unique_id=1420428878 node_paths=PackedStringArray("slot_list")]
+slot_list = {
+"artifact": NodePath("../../Control/Inventory/HotbarSlot3"),
+"attack": NodePath("../../Control/Inventory/HotbarSlot"),
+"idle": null,
+"interact": NodePath("../../Control/Inventory/HotbarSlot2")
+}
+
 [node name="Control" type="CanvasLayer" parent="." unique_id=1846472355]
 
 [node name="exit" type="Button" parent="Control" unique_id=742906358]
@@ -1043,9 +1051,12 @@ mouse_filter = 2
 
 [node name="Inventory" parent="Control" unique_id=1123465473 node_paths=PackedStringArray("player", "item_held") instance=ExtResource("6_vwyaw")]
 visible = false
-offset_left = 1093.0
-offset_top = 77.0
-offset_right = -65.0
-offset_bottom = -249.0
+offset_left = 772.0
+offset_top = 23.0
+offset_right = -44.0
+offset_bottom = -303.0
 player = NodePath("../../Player")
 item_held = NodePath("../Slot2")
+
+[editable path="Player"]
+[editable path="Control/Inventory"]

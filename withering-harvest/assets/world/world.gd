@@ -14,7 +14,6 @@ func _input(event:InputEvent) -> void:
 		$Control/Inventory.visible = !$Control/Inventory.visible
 func collect_item(item:Item,quantity:int) -> int:
 	var i:int = inventory.add_item(item,quantity)
-	print(i)
 	return i
 
 # Debug Buttons
