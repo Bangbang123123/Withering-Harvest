@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bulq45otrcmi2"
-path="res://.godot/imported/enemy.png-a090dec45b221b0d6f90684d8cc2755d.ctex"
+uid="uid://b5pomr3rr8d8i"
+path="res://.godot/imported/watering_can_empty.png-9f27c426efb580c6dacd4e39bb9c7a5f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/combat/enemies/test_enemy/enemy.png"
-dest_files=["res://.godot/imported/enemy.png-a090dec45b221b0d6f90684d8cc2755d.ctex"]
+source_file="res://assets/resources/items/tools/watering_can/watering_can_empty.png"
+dest_files=["res://.godot/imported/watering_can_empty.png-9f27c426efb580c6dacd4e39bb9c7a5f.ctex"]
 
 [params]
 

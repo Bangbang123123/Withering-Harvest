@@ -29,6 +29,14 @@ collision_mask = 0
 position = Vector2(606, 606)
 disable_mode = 1
 
+[node name="HotbarComponent" parent="Player" index="10" unique_id=1420428878 node_paths=PackedStringArray("slot_list")]
+slot_list = {
+"artifact": NodePath("../../Control/Inventory/HotbarSlot3"),
+"attack": NodePath("../../Control/Inventory/HotbarSlot"),
+"idle": null,
+"interact": NodePath("../../Control/Inventory/HotbarSlot2")
+}
+
 [node name="Farm Block" parent="." unique_id=46496588 instance=ExtResource("6_htvba")]
 position = Vector2(1323, 678)
 
@@ -96,3 +104,6 @@ offset_top = 651.0
 offset_right = 902.0
 offset_bottom = 715.0
 mouse_filter = 2
+
+[editable path="Player"]
+[editable path="Control/Inventory"]

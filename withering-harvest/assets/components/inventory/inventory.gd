@@ -16,7 +16,7 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	item_held.update_view()
-	item_held.global_position = get_global_mouse_position()
+	item_held.global_position = get_global_mouse_position() - item_held.size/2
 
 func slot_pressed(slot:Slot) -> void:
 	if slot.test_change(item_held.item_held):

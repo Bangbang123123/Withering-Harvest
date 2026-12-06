@@ -5,9 +5,9 @@ func _ready() -> void:
 	$Control/exit.pressed.connect(exit);
 	
 	inventory = $Control/Inventory
-	spawn_item(load("res://assets/resources/items/tools/watering_can/watering_can.tres"))
-	spawn_item(load("res://assets/resources/items/cultives/everbloom_seeds/everbloom_seed.tres"))
-	spawn_item(sword)
+	spawn_item(load("res://assets/resources/items/tools/watering_can/watering_can.tres"),1)
+	spawn_item(load("res://assets/resources/items/cultives/everbloom_seeds/everbloom_seed.tres"),10)
+	spawn_item(sword,1)
 
 func collect_item(item:Item,quantity:int) -> int:
 	var i:int = inventory.add_item(item,quantity)
