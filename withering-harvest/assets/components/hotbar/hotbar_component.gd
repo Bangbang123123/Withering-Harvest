@@ -51,8 +51,6 @@ func is_active(state_name:StringName) -> void:
 
 func enter() -> void:
 	if selected_slot and selected_slot.item_held and selected_slot.item_held.item_logic:
-		print(selected_slot.item_held.item_logic)
-		print(item_logic)
 		if not item_logic.stopped_use.is_connected(item_stopped):
 			item_logic.stopped_use.connect(item_stopped)
 		if not item_logic.started_use.is_connected(item_activated):

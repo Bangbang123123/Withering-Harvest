@@ -23,6 +23,8 @@ func _ready() -> void:
 	$Control/spawn_item.pressed.connect(spawn_item.bind(sword))
 	$Control/restart.pressed.connect(restart)
 	$Control/exit.pressed.connect(exit)
+	
+	spawn_item(sword,1)
 func spawn_boss() -> void:
 	var new_boss:FirstBoss = boss_prefab.instantiate()
 	
@@ -35,13 +37,13 @@ func spawn_enemy() -> void:
 	new_enemy.target = $Player
 	
 	add_child(new_enemy)
-func spawn_item(item:Item) -> void:
+func spawn_item(item:Item,quantity:int) -> void:
 	var new_item:ItemDrop = item_prefab.instantiate()
 	
 	new_item.player = $Player
 	new_item.world = self
 	new_item.item = item
-	new_item.quantity = 3
+	new_item.quantity = quantity
 	add_child(new_item)
 func restart() -> void: get_tree().reload_current_scene()
 func exit() -> void: get_tree().quit()
