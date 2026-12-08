@@ -1,12 +1,18 @@
 [gd_scene format=3 uid="uid://bww26nqebidwb"]
 
 [ext_resource type="Script" uid="uid://d1fdu7asq7unl" path="res://assets/resources/items/tools/watering_can/watering_can.gd" id="1_36p7i"]
+[ext_resource type="Texture2D" uid="uid://b5pomr3rr8d8i" path="res://assets/resources/items/tools/watering_can/watering_can_empty.png" id="2_plq6g"]
+[ext_resource type="Texture2D" uid="uid://cclit4ieu1ruy" path="res://assets/resources/items/tools/watering_can/watering_can.png" id="3_qh3t7"]
+[ext_resource type="Texture2D" uid="uid://b4yargw4em2de" path="res://assets/resources/items/tools/watering_can/watering_can_halved.png" id="4_qh3t7"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_36p7i"]
 radius = 110.29053
 
 [node name="WateringCan" type="Node2D" unique_id=752327551 node_paths=PackedStringArray("interact_box")]
 script = ExtResource("1_36p7i")
+empty_png = ExtResource("2_plq6g")
+full_png = ExtResource("3_qh3t7")
+halved_png = ExtResource("4_qh3t7")
 interact_box = NodePath("InteractBox")
 metadata/_custom_type_script = "uid://d1fdu7asq7unl"
 

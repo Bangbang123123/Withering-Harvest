@@ -2,6 +2,9 @@ class_name WateringCan extends InteractItem
 
 var max_charges:int = 6
 var charges:int = 0
+@export var empty_png: Texture2D
+@export var full_png: Texture2D
+@export var halved_png: Texture2D
 
 func activate() -> void:
 	var closest_body:Interactible = get_interactible()
@@ -9,5 +12,14 @@ func activate() -> void:
 		if closest_body is FarmBlock and closest_body.state == FarmBlock.FarmState.PLANTED and charges > 0:
 			if closest_body.interact(hotbar.selected_slot.item_held):
 				charges -= 1
+				if charges == 0:
+					self.hotbar.selected_slot.item_held.icon = empty_png
+					self.hotbar.selected_slot.update_view()
+				elif charges == 3:
+					self.hotbar.selected_slot.item_held.icon = halved_png
+					self.hotbar.selected_slot.update_view()
+					
 		elif closest_body is Water:
 			charges = max_charges
+			self.hotbar.selected_slot.item_held.icon = full_png
+			self.hotbar.selected_slot.update_view()

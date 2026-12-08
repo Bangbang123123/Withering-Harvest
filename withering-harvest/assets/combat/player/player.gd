@@ -13,6 +13,9 @@ const states := {
 @export var hotbar:HotbarComponent
 @export var state_machine:AnimatedStateMachine
 
+##criar uma interact box de verdade
+@export var interact_box: Area2D
+
 # Movement
 var parry_window:float = 0.5
 var current_speed:float = 0
@@ -47,6 +50,13 @@ func _physics_process(delta: float) -> void:
 		
 		if battle_stats.health <= 0:
 			death()
+			
+		
+		if (Input.is_action_just_pressed("interact")):
+			var target_body: Node2D = get_closest_body()
+			
+			if (target_body is Interactible):
+				target_body.interact(hotbar.selected_slot)
 
 # Attack and defense
 func hit(source:Projectile) -> void:
@@ -65,3 +75,28 @@ func death() -> void:
 
 func update_item_hotbar(slot:StringName) -> void:
 	hotbar.update_item(slot)
+
+func get_closest_body() -> Node2D:
+	
+	var bodies:Array[Area2D] = interact_box.get_overlapping_areas()
+	var closest_body:Node2D = null
+	var distance: float = 0
+	var lowest_distance: float = INF
+	
+	if (bodies.size() != 0):
+		for body in bodies:
+			
+			if (body == self):
+				continue
+				
+			if (body is Interactible):
+				if (!body.is_interactible(hotbar.selected_slot)):
+					continue
+			
+				distance = body.global_position.distance_squared_to(self.global_position)
+				
+				if (lowest_distance > distance):
+					closest_body = body
+					lowest_distance = distance
+	
+	return closest_body;

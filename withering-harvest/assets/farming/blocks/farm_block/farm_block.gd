@@ -14,24 +14,24 @@ func _process(delta: float) -> void:
 	
 	if (time_planted > 2):
 		texture.frame = 2
+		time_planted = 0
 		state = FarmState.READY
+		print("ficou ready")
 
 func is_interactible(_item: Item) -> bool:
-	return (state == FarmState.EMPTY || state == FarmState.READY || state == FarmState.PLANTED)
+	return !(state == FarmState.WATERED)
 
 func interact(item: Item) -> bool:
 	if state == FarmState.EMPTY and item.category == Item.Category.CULTIVE:
-			texture.frame = 1
-			state = FarmState.PLANTED
-			time_planted = 0
-			return true
+		texture.frame = 1
+		state = FarmState.PLANTED
+		return true
 	elif state == FarmState.READY:
-		time_planted = 0
 		texture.frame = 0
 		state = FarmState.EMPTY
+		print("abababba")
 		return true
 	elif state == FarmState.PLANTED and item == watering_can:
 		state = FarmState.WATERED
-		time_planted = 0
 		return true
 	return false

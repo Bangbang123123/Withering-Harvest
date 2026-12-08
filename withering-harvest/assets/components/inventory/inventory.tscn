@@ -33,11 +33,14 @@ layout_mode = 2
 
 [node name="HotbarSlot" parent="." unique_id=70558409 instance=ExtResource("3_tlpi5")]
 layout_mode = 2
+focus_mode = 0
 
 [node name="HotbarSlot2" parent="." unique_id=1552417858 instance=ExtResource("3_tlpi5")]
 layout_mode = 2
+focus_mode = 0
 slot_category = 2
 
 [node name="HotbarSlot3" parent="." unique_id=2130415027 instance=ExtResource("3_tlpi5")]
 layout_mode = 2
+focus_mode = 0
 slot_category = 1

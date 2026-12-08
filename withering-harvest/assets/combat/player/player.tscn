@@ -186,11 +186,12 @@ _data = {
 &"usingitem": SubResource("Animation_cci1a")
 }
 
-[node name="Player" type="CharacterBody2D" unique_id=485751000 node_paths=PackedStringArray("hotbar", "state_machine", "audio", "battle_stats")]
+[node name="Player" type="CharacterBody2D" unique_id=485751000 node_paths=PackedStringArray("hotbar", "state_machine", "interact_box", "audio", "battle_stats")]
 collision_layer = 2
 script = ExtResource("1_o82ep")
 hotbar = NodePath("HotbarComponent")
 state_machine = NodePath("StateMachine")
+interact_box = NodePath("HitboxComponent")
 audio = NodePath("AudioComponent")
 battle_stats = NodePath("BattleStats")
 
