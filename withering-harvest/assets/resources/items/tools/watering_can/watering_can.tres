@@ -1,8 +1,7 @@
-[gd_resource type="Resource" script_class="Item" format=3 uid="uid://codt1fji5df7b"]
+[gd_resource type="Resource" script_class="ItemResource" format=3 uid="uid://dj5gdoyy0ylvm"]
 
 [ext_resource type="Texture2D" uid="uid://b5pomr3rr8d8i" path="res://assets/resources/items/tools/watering_can/watering_can_empty.png" id="1_3lds7"]
-[ext_resource type="Script" uid="uid://cmqqyfbx8nrjh" path="res://assets/components/inventory/item.gd" id="1_yjnqb"]
-[ext_resource type="PackedScene" uid="uid://bww26nqebidwb" path="res://assets/resources/items/tools/watering_can/watering_can.tscn" id="2_vddsw"]
+[ext_resource type="Script" uid="uid://cmqqyfbx8nrjh" path="res://assets/components/inventory/item_resource.gd" id="1_yjnqb"]
 
 [resource]
 script = ExtResource("1_yjnqb")
@@ -10,5 +9,4 @@ name = "Watering Can"
 category = 4
 icon = ExtResource("1_3lds7")
 max_stack = 1
-item_logic = ExtResource("2_vddsw")
 metadata/_custom_type_script = "uid://cmqqyfbx8nrjh"

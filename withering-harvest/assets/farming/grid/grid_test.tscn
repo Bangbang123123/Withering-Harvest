@@ -3,9 +3,12 @@
 [ext_resource type="Script" uid="uid://dk5aqk66b6mkt" path="res://assets/farming/grid/grid_test.gd" id="1_8nwvy"]
 [ext_resource type="Texture2D" uid="uid://byasiq6ejiui" path="res://assets/farming/grid/tilesheet_complete_2X.png" id="1_huhdb"]
 [ext_resource type="PackedScene" uid="uid://b3vy614cvlscq" path="res://assets/combat/player/player.tscn" id="1_q4q4r"]
+[ext_resource type="PackedScene" uid="uid://ciothk7psi748" path="res://assets/resources/items/cultives/cultive_item.tscn" id="2_4tisi"]
 [ext_resource type="PackedScene" uid="uid://1ru26dudy8fn" path="res://assets/combat/item_drop/item_drop.tscn" id="2_7k714"]
+[ext_resource type="PackedScene" uid="uid://bww26nqebidwb" path="res://assets/resources/items/tools/watering_can/watering_can.tscn" id="3_uwstm"]
 [ext_resource type="PackedScene" uid="uid://elq3g71t5i2n" path="res://assets/farming/blocks/farm_block/farm_block.tscn" id="3_vp0lk"]
 [ext_resource type="PackedScene" uid="uid://pv0hdiyb4f1x" path="res://assets/farming/blocks/water/water.tscn" id="4_eevpr"]
+[ext_resource type="PackedScene" uid="uid://sg80adddvb10" path="res://assets/resources/items/weapons/sword/sword.tscn" id="5_s1gee"]
 [ext_resource type="PackedScene" uid="uid://cuji2aqtjym4m" path="res://assets/components/inventory/inventory.tscn" id="6_vwyaw"]
 [ext_resource type="PackedScene" uid="uid://cagm8krl38f62" path="res://assets/components/inventory/slot.tscn" id="7_7k714"]
 
@@ -1014,10 +1017,12 @@ physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_q4q4r")
 sources/1 = SubResource("TileSetScenesCollectionSource_8nwvy")
 
-[node name="GridTest" type="Node2D" unique_id=676931373 node_paths=PackedStringArray("inventory")]
+[node name="GridTest" type="Node2D" unique_id=676931373]
 script = ExtResource("1_8nwvy")
+seeds = ExtResource("2_4tisi")
+watering_can = ExtResource("3_uwstm")
 item_prefab = ExtResource("2_7k714")
-inventory = NodePath("Control/Inventory")
+sword = ExtResource("5_s1gee")
 
 [node name="Systems" type="Node2D" parent="." unique_id=1418130380]
 
@@ -1049,13 +1054,14 @@ text = "Exit"
 [node name="Slot2" parent="Control" unique_id=1026105040 instance=ExtResource("7_7k714")]
 mouse_filter = 2
 
-[node name="Inventory" parent="Control" unique_id=1123465473 node_paths=PackedStringArray("player", "item_held") instance=ExtResource("6_vwyaw")]
+[node name="Inventory" parent="Control" unique_id=1123465473 node_paths=PackedStringArray("player", "hotbar", "item_held") instance=ExtResource("6_vwyaw")]
 visible = false
 offset_left = 772.0
 offset_top = 23.0
 offset_right = -44.0
 offset_bottom = -303.0
 player = NodePath("../../Player")
+hotbar = NodePath("../../Player/HotbarComponent")
 item_held = NodePath("../Slot2")
 
 [editable path="Player"]

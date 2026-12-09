@@ -52,11 +52,14 @@ func _physics_process(delta: float) -> void:
 			death()
 			
 		
+		
+		"""
 		if (Input.is_action_just_pressed("interact")):
 			var target_body: Node2D = get_closest_body()
 			
 			if (target_body is Interactible):
 				target_body.interact(hotbar.selected_slot)
+		"""
 
 # Attack and defense
 func hit(source:Projectile) -> void:

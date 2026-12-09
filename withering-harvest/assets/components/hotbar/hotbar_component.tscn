@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dn2qbixh7xrqo"]
 
 [ext_resource type="Script" uid="uid://coa48vvs3r1h8" path="res://assets/components/hotbar/hotbar_component.gd" id="1_k6qec"]
-[ext_resource type="Script" uid="uid://cmqqyfbx8nrjh" path="res://assets/components/inventory/item.gd" id="2_wg7ih"]
+[ext_resource type="Script" uid="uid://cmqqyfbx8nrjh" path="res://assets/components/inventory/item_resource.gd" id="2_wg7ih"]
 [ext_resource type="Resource" uid="uid://codt1fji5df7b" path="res://assets/resources/items/tools/watering_can/watering_can.tres" id="3_np3rg"]
 
 [node name="HotbarComponent" type="Node2D" unique_id=1414763552 node_paths=PackedStringArray("interact_box")]

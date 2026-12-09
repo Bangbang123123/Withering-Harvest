@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="Item" format=3 uid="uid://b52mmbpgch0up"]
 
-[ext_resource type="Script" uid="uid://cmqqyfbx8nrjh" path="res://assets/components/inventory/item.gd" id="1_pal62"]
+[ext_resource type="Script" uid="uid://cmqqyfbx8nrjh" path="res://assets/components/inventory/item_resource.gd" id="1_pal62"]
 [ext_resource type="Texture2D" uid="uid://usljr6g5csfm" path="res://assets/resources/items/materials/everbloom/everbloom.png" id="1_se6oc"]
 
 [resource]

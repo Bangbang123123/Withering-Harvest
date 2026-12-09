@@ -1,15 +1,12 @@
 class_name Slot extends TextureButton
 
+@warning_ignore("unused_signal")
+signal item_changed
+
 @export var empty_slot:Texture
 @export var item_held:Item:
 	set(value):
 		item_held = value
-		call_deferred("update_view")
-@export var item_stack:int:
-	set(value):
-		assert(value >= 0,"Stack of item cannot be negative")
-		if value == 0: item_held = null
-		item_stack = value
 		call_deferred("update_view")
 @export var input_locked:bool = false
 @export var output_locked:bool = false
@@ -17,10 +14,30 @@ class_name Slot extends TextureButton
 func _ready() -> void:
 	update_view()
 
+func update_item(item:Item) -> void:
+	if item_held and item_held.quantity_changed.is_connected(update_view):
+		item_held.quantity_changed.disconnect(update_view)
+	
+	item_held = item
+	
+	if item_held and not item_held.quantity_changed.is_connected(update_view):
+		item_held.quantity_changed.connect(update_view)
+	
+	item_changed.emit()
+
 func update_view() -> void:
 	if item_held:
-		texture_normal = item_held.icon
-		$Label.text = str(item_stack)
+		if item_held.quantity == 0:
+			item_held.call_deferred(&"queue_free")
+			item_held = null
+			texture_normal = empty_slot
+			$Label.text = ""
+		else:
+			texture_normal = item_held.item_resource.icon
+			if item_held.quantity != 1:
+				$Label.text = str(item_held.quantity)
+			else:
+				$Label.text = ""
 	else:
 		texture_normal = empty_slot
 		$Label.text = ""

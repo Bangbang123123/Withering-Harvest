@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="Item" format=3 uid="uid://b6sqnp7d57c6w"]
 
 [ext_resource type="Texture2D" uid="uid://crbg7gqw48r82" path="res://assets/resources/items/materials/soul_crystal/soul_crystal.png" id="1_uawul"]
-[ext_resource type="Script" uid="uid://cmqqyfbx8nrjh" path="res://assets/components/inventory/item.gd" id="2_q7awy"]
+[ext_resource type="Script" uid="uid://cmqqyfbx8nrjh" path="res://assets/components/inventory/item_resource.gd" id="2_q7awy"]
 
 [resource]
 script = ExtResource("2_q7awy")

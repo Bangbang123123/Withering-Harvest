@@ -16,12 +16,12 @@ func test_change(item:Item) -> bool:
 		) && test_category(item)
 
 func test_category(item:Item) -> bool:
-	if item:
-		match item.category:
-			Item.Category.WEAPON: return slot_category == Category.WEAPON
-			Item.Category.TOOL: return slot_category == Category.INTERACT
-			Item.Category.CULTIVE: return slot_category == Category.INTERACT
-			Item.Category.ARTIFACT: return slot_category == Category.ARTIFACT
+	if item and item.item_resource:
+		match item.item_resource.category:
+			ItemResource.Category.WEAPON: return slot_category == Category.WEAPON
+			ItemResource.Category.TOOL: return slot_category == Category.INTERACT
+			ItemResource.Category.CULTIVE: return slot_category == Category.INTERACT
+			ItemResource.Category.ARTIFACT: return slot_category == Category.ARTIFACT
 		return false
 	else:
 		return true

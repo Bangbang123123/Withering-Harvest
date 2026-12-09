@@ -4,7 +4,7 @@ class_name World extends Node2D
 @export var enemy_prefab:PackedScene
 @export var item_prefab:PackedScene
 
-var sword:Item = load("res://assets/resources/items/weapons/sword/sword.tres")
+@export var sword:PackedScene
 
 @export var inventory:Inventory
 
@@ -12,8 +12,8 @@ var sword:Item = load("res://assets/resources/items/weapons/sword/sword.tres")
 func _input(event:InputEvent) -> void:
 	if event.is_action_pressed(&"inventory"):
 		$Control/Inventory.visible = !$Control/Inventory.visible
-func collect_item(item:Item,quantity:int) -> int:
-	var i:int = inventory.add_item(item,quantity)
+func collect_item(item:Item) -> int:
+	var i:int = inventory.add_item(item,item.quantity)
 	return i
 
 # Debug Buttons
@@ -37,13 +37,15 @@ func spawn_enemy() -> void:
 	new_enemy.target = $Player
 	
 	add_child(new_enemy)
-func spawn_item(item:Item,quantity:int) -> void:
+func spawn_item(item_base:PackedScene,quantity:int) -> void:
+	var item:Item = item_base.instantiate()
+	
 	var new_item:ItemDrop = item_prefab.instantiate()
 	
 	new_item.player = $Player
 	new_item.world = self
 	new_item.item = item
-	new_item.quantity = quantity
+	new_item.item.quantity = quantity
 	add_child(new_item)
 func restart() -> void: get_tree().reload_current_scene()
 func exit() -> void: get_tree().quit()

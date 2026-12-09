@@ -3,7 +3,7 @@ class_name FarmBlock
 
 enum FarmState {EMPTY, WATERED, PLANTED, READY}
 
-var watering_can:Item = load("res://assets/resources/items/tools/watering_can/watering_can.tres")
+var watering_can:Item = load("res://assets/resources/items/tools/watering_can/watering_can.tscn").instantiate()
 @export var texture: Sprite2D
 var time_planted: float
 var state: FarmState = FarmState.EMPTY
@@ -18,11 +18,11 @@ func _process(delta: float) -> void:
 		state = FarmState.READY
 		print("ficou ready")
 
-func is_interactible(_item: Item) -> bool:
+func is_interactible(_item: ItemResource) -> bool:
 	return !(state == FarmState.WATERED)
 
-func interact(item: Item) -> bool:
-	if state == FarmState.EMPTY and item.category == Item.Category.CULTIVE:
+func interact(item: ItemResource) -> bool:
+	if state == FarmState.EMPTY and item.category == ItemResource.Category.CULTIVE:
 		texture.frame = 1
 		state = FarmState.PLANTED
 		return true
@@ -31,7 +31,7 @@ func interact(item: Item) -> bool:
 		state = FarmState.EMPTY
 		print("abababba")
 		return true
-	elif state == FarmState.PLANTED and item == watering_can:
+	elif state == FarmState.PLANTED and item == watering_can.item_resource:
 		state = FarmState.WATERED
 		return true
 	return false

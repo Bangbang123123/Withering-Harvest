@@ -6,7 +6,7 @@ class_name InteractItem extends UsableItem
 func stop() -> void: stopped_use.emit()
 func activate() -> void:
 	var closest_body:Interactible = get_interactible()
-	if closest_body: closest_body.interact(hotbar.selected_item)
+	if closest_body: closest_body.interact(hotbar.selected_slot.item_held.item_resource)
 
 func get_interactible() -> Interactible:
 	var bodies:Array[Area2D] = interact_box.get_overlapping_areas()
@@ -17,7 +17,7 @@ func get_interactible() -> Interactible:
 	if (bodies.size() != 0):
 		for body in bodies:
 			if (body is Interactible && body != self):
-				if (!body.is_interactible(hotbar.selected_slot.item_held)):
+				if (!body.is_interactible(hotbar.selected_slot.item_held.item_resource)):
 					continue
 				
 				distance = body.global_position.distance_squared_to(self.global_position)

@@ -10,16 +10,16 @@ func activate() -> void:
 	var closest_body:Interactible = get_interactible()
 	if closest_body:
 		if closest_body is FarmBlock and closest_body.state == FarmBlock.FarmState.PLANTED and charges > 0:
-			if closest_body.interact(hotbar.selected_slot.item_held):
+			if closest_body.interact(hotbar.selected_slot.item_held.item_resource):
 				charges -= 1
 				if charges == 0:
-					self.hotbar.selected_slot.item_held.icon = empty_png
+					self.hotbar.selected_slot.item_held.item_resource.icon = empty_png
 					self.hotbar.selected_slot.update_view()
 				elif charges == 3:
-					self.hotbar.selected_slot.item_held.icon = halved_png
+					self.hotbar.selected_slot.item_held.item_resource.icon = halved_png
 					self.hotbar.selected_slot.update_view()
 					
 		elif closest_body is Water:
 			charges = max_charges
-			self.hotbar.selected_slot.item_held.icon = full_png
+			self.hotbar.selected_slot.item_held.item_resource.icon = full_png
 			self.hotbar.selected_slot.update_view()

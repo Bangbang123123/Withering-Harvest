@@ -1,13 +1,21 @@
 [gd_scene format=3 uid="uid://ciothk7psi748"]
 
-[ext_resource type="Script" uid="uid://cw2mntja3eymr" path="res://assets/resources/items/cultives/cultive_item.gd" id="1_bxohk"]
+[ext_resource type="Script" uid="uid://bwl6j8ceagvmw" path="res://assets/components/inventory/item.gd" id="1_36mxf"]
+[ext_resource type="Resource" uid="uid://bfb5vq5ewnnna" path="res://assets/resources/items/cultives/everbloom_seeds/everbloom_seed.tres" id="2_1ef0x"]
+[ext_resource type="Script" uid="uid://cw2mntja3eymr" path="res://assets/resources/items/cultives/cultive_item.gd" id="3_36mxf"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_eur3w"]
 radius = 110.29053
 
-[node name="CultiveItem" type="Node2D" unique_id=1380011837 node_paths=PackedStringArray("interact_box")]
-script = ExtResource("1_bxohk")
-interact_box = NodePath("InteractBox")
+[node name="CultiveItem" type="Node2D" unique_id=1749282652 node_paths=PackedStringArray("item_logic")]
+script = ExtResource("1_36mxf")
+item_resource = ExtResource("2_1ef0x")
+item_logic = NodePath("CultiveItem")
+metadata/_custom_type_script = "uid://bwl6j8ceagvmw"
+
+[node name="CultiveItem" type="Node2D" parent="." unique_id=85372807 node_paths=PackedStringArray("interact_box")]
+script = ExtResource("3_36mxf")
+interact_box = NodePath("../InteractBox")
 metadata/_custom_type_script = "uid://cw2mntja3eymr"
 
 [node name="InteractBox" type="Area2D" parent="." unique_id=370073231]
