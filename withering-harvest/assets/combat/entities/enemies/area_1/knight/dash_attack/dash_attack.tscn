@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://budcjxk2i6roa"]
+
+[ext_resource type="Script" uid="uid://bnm0xhkv58gsa" path="res://assets/combat/entities/enemies/area_1/first_boss/attack_1/animated_attack.gd" id="1_27lg4"]
+[ext_resource type="Texture2D" uid="uid://b58k26dh6nwj0" path="res://assets/combat/entities/enemies/area_1/knight/dash_attack/dash_attack.png" id="2_kt2a4"]
+
+[sub_resource type="Animation" id="Animation_ydtvl"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_8icgf"]
+resource_name = "default"
+length = 0.1875
+step = 0.0625
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.0625, 0.125),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [0, 1, 2]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_8rf1s"]
+_data = {
+&"RESET": SubResource("Animation_ydtvl"),
+&"default": SubResource("Animation_8icgf")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
+radius = 46.010868
+
+[node name="DashAttack" type="Area2D" unique_id=1415310071 node_paths=PackedStringArray("animation")]
+collision_layer = 16
+collision_mask = 3
+script = ExtResource("1_27lg4")
+animation = NodePath("AnimationPlayer")
+metadata/_custom_type_script = "uid://bnm0xhkv58gsa"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=417750121]
+libraries/ = SubResource("AnimationLibrary_8rf1s")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1761418607]
+texture = ExtResource("2_kt2a4")
+hframes = 2
+vframes = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=448827799]
+shape = SubResource("CircleShape2D_g4v7s")

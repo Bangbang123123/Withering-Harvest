@@ -5,15 +5,10 @@ class_name World extends Node2D
 @export var item_prefab:PackedScene
 
 @export var sword:PackedScene
+@export var player:Player
 
-@export var inventory:Inventory
-
-# Inventory
-func _input(event:InputEvent) -> void:
-	if event.is_action_pressed(&"inventory"):
-		$Control/Inventory.visible = !$Control/Inventory.visible
 func collect_item(item:Item) -> int:
-	var i:int = inventory.add_item(item,item.quantity)
+	var i:int = player.collect_item(item)
 	return i
 
 # Debug Buttons
@@ -43,7 +38,6 @@ func spawn_item(item_base:PackedScene,quantity:int) -> void:
 	var new_item:ItemDrop = item_prefab.instantiate()
 	
 	new_item.player = $Player
-	new_item.world = self
 	new_item.item = item
 	new_item.item.quantity = quantity
 	add_child(new_item)

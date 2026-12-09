@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cf0vq257vm2h6"]
+
+[ext_resource type="Script" uid="uid://unmqyngk1y7b" path="res://assets/combat/entities/projectile/projectile.gd" id="1_elcbv"]
+[ext_resource type="Texture2D" uid="uid://vu8nd1h0yvxx" path="res://assets/combat/entities/projectile/projectile.png" id="2_w8oyp"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_h6n7b"]
+radius = 19.0
+
+[node name="Bullet" type="Area2D" unique_id=1906886183]
+collision_layer = 16
+collision_mask = 2
+monitoring = false
+script = ExtResource("1_elcbv")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1941911572]
+texture = ExtResource("2_w8oyp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1760329319]
+shape = SubResource("CircleShape2D_h6n7b")

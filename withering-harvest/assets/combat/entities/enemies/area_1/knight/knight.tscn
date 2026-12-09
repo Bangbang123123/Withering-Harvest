@@ -1,0 +1,134 @@
+[gd_scene format=3 uid="uid://dlcgdtv83jxyb"]
+
+[ext_resource type="Script" uid="uid://dfbpho40ofghv" path="res://assets/combat/entities/enemies/area_1/knight/knight.gd" id="1_224j3"]
+[ext_resource type="Texture2D" uid="uid://ych5kql5vkeg" path="res://assets/combat/entities/enemies/area_1/knight/knight.png" id="1_atcpf"]
+[ext_resource type="PackedScene" uid="uid://budcjxk2i6roa" path="res://assets/combat/entities/enemies/area_1/knight/dash_attack/dash_attack.tscn" id="2_clcxw"]
+[ext_resource type="Script" uid="uid://b7dim26fsiywx" path="res://assets/components/battle_stats.gd" id="3_clcxw"]
+
+[sub_resource type="Animation" id="Animation_yuvbn"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_224j3"]
+resource_name = "dash_attack"
+length = 1.5
+step = 0.125
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875, 1.25, 1.375),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.875),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"attack_1_action"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_51yft"]
+resource_name = "death"
+length = 0.75
+step = 0.125
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.25, 0.375, 0.5, 0.625),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [13, 14, 15, 16, 17, 18]
+}
+
+[sub_resource type="Animation" id="Animation_clcxw"]
+resource_name = "idle"
+length = 0.5
+loop_mode = 1
+step = 0.125
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.25, 0.375),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_51yft"]
+_data = {
+&"RESET": SubResource("Animation_yuvbn"),
+&"dash_attack": SubResource("Animation_224j3"),
+&"death": SubResource("Animation_51yft"),
+&"idle": SubResource("Animation_clcxw")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
+radius = 26.0
+
+[node name="Knight" type="CharacterBody2D" unique_id=599228505 node_paths=PackedStringArray("animation_player", "attack_cooldown", "battle_stats")]
+collision_layer = 4
+script = ExtResource("1_224j3")
+animation_player = NodePath("AnimationPlayer")
+attack_1_projectile = ExtResource("2_clcxw")
+attack_cooldown = NodePath("Timer")
+battle_stats = NodePath("BattleStats")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1056848658]
+texture = ExtResource("1_atcpf")
+hframes = 4
+vframes = 5
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=920512193]
+libraries/ = SubResource("AnimationLibrary_51yft")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1977143015]
+position = Vector2(0, 13)
+shape = SubResource("CircleShape2D_g4v7s")
+
+[node name="BattleStats" type="Node" parent="." unique_id=272666713]
+script = ExtResource("3_clcxw")
+max_health = 5.0
+health = 5.0
+attack_speed = 1.0
+metadata/_custom_type_script = "uid://b7dim26fsiywx"
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=1370269009]
+offset_left = -57.0
+offset_top = -62.0
+offset_right = 58.0
+offset_bottom = -35.0
+
+[node name="Timer" type="Timer" parent="." unique_id=1597889108]
+one_shot = true

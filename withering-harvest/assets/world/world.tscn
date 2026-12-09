@@ -1,11 +1,12 @@
 [gd_scene format=3 uid="uid://dmm73iob8nj2k"]
 
 [ext_resource type="Script" uid="uid://cbu77utw3x51t" path="res://assets/world/world.gd" id="1_rclqq"]
-[ext_resource type="PackedScene" uid="uid://dhq3bc73bgtgr" path="res://assets/combat/enemies/area_1/first_boss/boss.tscn" id="2_t8f2w"]
-[ext_resource type="PackedScene" uid="uid://dlcgdtv83jxyb" path="res://assets/combat/enemies/area_1/knight/knight.tscn" id="3_oh7uh"]
+[ext_resource type="PackedScene" uid="uid://dhq3bc73bgtgr" path="res://assets/combat/entities/enemies/area_1/first_boss/boss.tscn" id="2_t8f2w"]
+[ext_resource type="PackedScene" uid="uid://dlcgdtv83jxyb" path="res://assets/combat/entities/enemies/area_1/knight/knight.tscn" id="3_oh7uh"]
 [ext_resource type="PackedScene" uid="uid://ci8dtt6l810q3" path="res://assets/farming/blocks/build/build.tscn" id="4_os1lw"]
-[ext_resource type="PackedScene" uid="uid://1ru26dudy8fn" path="res://assets/combat/item_drop/item_drop.tscn" id="4_v8xi1"]
-[ext_resource type="PackedScene" uid="uid://b3vy614cvlscq" path="res://assets/combat/player/player.tscn" id="5_nkyww"]
+[ext_resource type="PackedScene" uid="uid://1ru26dudy8fn" path="res://assets/combat/entities/item_drop/item_drop.tscn" id="4_v8xi1"]
+[ext_resource type="PackedScene" uid="uid://b3vy614cvlscq" path="res://assets/combat/entities/player/player.tscn" id="5_nkyww"]
+[ext_resource type="PackedScene" uid="uid://sg80adddvb10" path="res://assets/resources/items/weapons/sword/sword.tscn" id="5_pk4gp"]
 [ext_resource type="PackedScene" uid="uid://elq3g71t5i2n" path="res://assets/farming/blocks/farm_block/farm_block.tscn" id="6_htvba"]
 [ext_resource type="AudioStream" uid="uid://bgrick00k4gbk" path="res://assets/components/sound/game_theme_6.mp3" id="7_838te"]
 [ext_resource type="PackedScene" uid="uid://cuji2aqtjym4m" path="res://assets/components/inventory/inventory.tscn" id="8_oh7uh"]
@@ -16,6 +17,7 @@ script = ExtResource("1_rclqq")
 boss_prefab = ExtResource("2_t8f2w")
 enemy_prefab = ExtResource("3_oh7uh")
 item_prefab = ExtResource("4_v8xi1")
+sword = ExtResource("5_pk4gp")
 inventory = NodePath("Control/Inventory")
 
 [node name="Build" parent="." unique_id=860968946 instance=ExtResource("4_os1lw")]

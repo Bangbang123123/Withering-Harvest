@@ -16,7 +16,6 @@ func _process(delta: float) -> void:
 		texture.frame = 2
 		time_planted = 0
 		state = FarmState.READY
-		print("ficou ready")
 
 func is_interactible(_item: ItemResource) -> bool:
 	return !(state == FarmState.WATERED)
@@ -29,7 +28,6 @@ func interact(item: ItemResource) -> bool:
 	elif state == FarmState.READY:
 		texture.frame = 0
 		state = FarmState.EMPTY
-		print("abababba")
 		return true
 	elif state == FarmState.PLANTED and item == watering_can.item_resource:
 		state = FarmState.WATERED
