@@ -4,16 +4,16 @@
 [ext_resource type="Texture2D" uid="uid://cnxtvopdjf048" path="res://_unused/new_tileset/door.png" id="1_k2d4b"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
-size = Vector2(64, 64)
+size = Vector2(64, 128)
 
 [node name="Door" type="Area2D" unique_id=1092170418]
 collision_mask = 2
 script = ExtResource("1_1o2xt")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1987706269]
+position = Vector2(0, -32)
 texture = ExtResource("1_k2d4b")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=631750424]
+position = Vector2(0, -32)
 shape = SubResource("RectangleShape2D_g4v7s")
-
-[connection signal="body_entered" from="." to="." method="_on_body_entered"]

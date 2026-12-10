@@ -70,7 +70,7 @@ func item_stopped() -> void:
 func _input(event: InputEvent) -> void:
 	if active:
 		for input in slot_list:
-			if input == &"interact" and slot_list[input].item_held == null:
+			if input == &"interact" and !slot_list[input].item_held:
 				interact(null)
 			if input != &"idle" and event.is_action_pressed(input) and selected_slot != slot_list[input] and slot_list[input].item_held:
 				change_state(input)

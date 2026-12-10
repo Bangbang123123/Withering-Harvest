@@ -3,7 +3,6 @@
 [ext_resource type="Texture2D" uid="uid://byasiq6ejiui" path="res://assets/farming/grid/tilesheet_complete_2X.png" id="1_quyht"]
 [ext_resource type="PackedScene" uid="uid://elq3g71t5i2n" path="res://assets/farming/blocks/farm_block/farm_block.tscn" id="2_13q3s"]
 [ext_resource type="PackedScene" uid="uid://pv0hdiyb4f1x" path="res://assets/farming/blocks/water/water.tscn" id="3_vjafp"]
-[ext_resource type="PackedScene" uid="uid://b3vy614cvlscq" path="res://assets/combat/entities/player/player.tscn" id="4_kipk7"]
 [ext_resource type="Texture2D" uid="uid://b5yei10057wak" path="res://_unused/new_tileset/grass_dirt.png" id="4_orpkk"]
 [ext_resource type="PackedScene" uid="uid://dlcgdtv83jxyb" path="res://assets/combat/entities/enemies/area_1/knight/knight.tscn" id="5_gd2av"]
 [ext_resource type="PackedScene" uid="uid://cjy8so6fidegf" path="res://_unused/new_tileset/door.tscn" id="6_orpkk"]
@@ -1006,7 +1005,6 @@ texture_region_size = Vector2i(64, 64)
 [sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_8nwvy"]
 scenes/1/scene = ExtResource("2_13q3s")
 scenes/2/scene = ExtResource("3_vjafp")
-scenes/3/scene = ExtResource("4_kipk7")
 scenes/4/scene = ExtResource("5_gd2av")
 scenes/5/scene = ExtResource("6_orpkk")
 

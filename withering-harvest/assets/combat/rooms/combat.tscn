@@ -1,9 +1,0 @@
-[gd_scene format=3 uid="uid://23cr7w3268re"]
-
-[ext_resource type="Script" uid="uid://difyxfvu7y17f" path="res://assets/combat/rooms/combat.gd" id="1_e6aei"]
-[ext_resource type="PackedScene" uid="uid://b3vy614cvlscq" path="res://assets/combat/entities/player/player.tscn" id="1_n7crs"]
-
-[node name="Combat" type="Node2D" unique_id=341062700]
-script = ExtResource("1_e6aei")
-
-[node name="Player" parent="." unique_id=485751000 instance=ExtResource("1_n7crs")]
