@@ -20,13 +20,5 @@ func _init(item:Item = null,q:int = 1) -> void:
 
 func item_equals(item:Item) -> bool:
 	return (
-		self.item_resource == item.item_resource
-		and (
-			(self.item_logic == null and item.item_logic == null)
-			or (
-				self.item_logic != null 
-				and item.item_logic != null 
-				and self.item_logic.get_script() == item.item_logic.get_script()
-			)
-		)
+		self.item_resource.name == item.item_resource.name
 	)

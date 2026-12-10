@@ -1,4 +1,4 @@
-extends CharacterBody2D
+class_name Enemy extends CharacterBody2D
 
 @export var target:Node2D
 @export var animation_player:AnimationPlayer
@@ -6,11 +6,14 @@ extends CharacterBody2D
 @export var attack_cooldown:Timer
 @export var battle_stats:BattleStats
 
+@export var loot_table:Dictionary[Item,int]
+
 var target_direction:Vector2
 var target_distance:float
 var direction:Vector2
 var in_attack:bool = false
 var is_dead:bool = false
+signal drop_items
 
 func _ready() -> void:
 	# TEMPORARY
@@ -69,3 +72,5 @@ func death() -> void:
 		
 		animation_player.play(&"death")
 		await animation_player.animation_finished
+		drop_items.emit()
+		call_deferred("queue_free")

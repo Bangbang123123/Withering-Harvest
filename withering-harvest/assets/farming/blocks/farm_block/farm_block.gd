@@ -3,6 +3,8 @@ class_name FarmBlock
 
 enum FarmState {EMPTY, WATERED, PLANTED, READY}
 
+@export var world:World
+
 var watering_can:Item = load("res://assets/resources/items/tools/watering_can/watering_can.tscn").instantiate()
 @export var texture: Sprite2D
 var time_planted: float = 2
@@ -29,8 +31,16 @@ func interact(item: ItemResource) -> bool:
 	elif state == FarmState.READY:
 		texture.frame = 0
 		state = FarmState.EMPTY
+		world.create_item_drop(create_cultive(),global_position)
 		return true
 	elif state == FarmState.PLANTED and item == watering_can.item_resource:
 		state = FarmState.WATERED
 		return true
 	return false
+
+@export var everbloom:PackedScene
+func create_cultive() -> Item:
+	var new_item:Item = everbloom.instantiate()
+	
+	new_item.quantity = 5
+	return new_item

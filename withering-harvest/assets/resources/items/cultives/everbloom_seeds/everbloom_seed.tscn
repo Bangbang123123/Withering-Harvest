@@ -4,7 +4,7 @@
 [ext_resource type="Resource" uid="uid://bfb5vq5ewnnna" path="res://assets/resources/items/cultives/everbloom_seeds/everbloom_seed.tres" id="2_1ef0x"]
 [ext_resource type="Script" uid="uid://cw2mntja3eymr" path="res://assets/resources/items/cultives/cultive_item.gd" id="3_36mxf"]
 
-[node name="CultiveItem" type="Node2D" unique_id=1749282652 node_paths=PackedStringArray("item_logic")]
+[node name="EverbloomSeeds" type="Node2D" unique_id=1749282652 node_paths=PackedStringArray("item_logic")]
 script = ExtResource("1_36mxf")
 item_resource = ExtResource("2_1ef0x")
 item_logic = NodePath("CultiveItem")

@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dfucxipgxddwf"]
+
+[ext_resource type="Script" uid="uid://bwl6j8ceagvmw" path="res://assets/components/inventory/item.gd" id="1_gpxu5"]
+[ext_resource type="Resource" uid="uid://b6sqnp7d57c6w" path="res://assets/resources/items/materials/soul_crystal/soul_crystal.tres" id="2_iedp1"]
+
+[node name="SoulCrystal" type="Node2D" unique_id=2117085860]
+script = ExtResource("1_gpxu5")
+item_resource = ExtResource("2_iedp1")
+metadata/_custom_type_script = "uid://bwl6j8ceagvmw"

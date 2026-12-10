@@ -2,12 +2,13 @@
 
 [ext_resource type="Script" uid="uid://dk5aqk66b6mkt" path="res://assets/farming/grid/grid_test.gd" id="1_8nwvy"]
 [ext_resource type="PackedScene" uid="uid://b3vy614cvlscq" path="res://assets/combat/entities/player/player.tscn" id="1_q4q4r"]
-[ext_resource type="PackedScene" uid="uid://ciothk7psi748" path="res://assets/resources/items/cultives/cultive_item.tscn" id="2_4tisi"]
+[ext_resource type="PackedScene" uid="uid://ciothk7psi748" path="res://assets/resources/items/cultives/everbloom_seeds/everbloom_seed.tscn" id="2_4tisi"]
 [ext_resource type="PackedScene" uid="uid://1ru26dudy8fn" path="res://assets/combat/entities/item_drop/item_drop.tscn" id="2_7k714"]
 [ext_resource type="PackedScene" uid="uid://bww26nqebidwb" path="res://assets/resources/items/tools/watering_can/watering_can.tscn" id="3_uwstm"]
 [ext_resource type="PackedScene" uid="uid://de4bpldox4ns2" path="res://assets/combat/rooms/room1.tscn" id="4_7k714"]
 [ext_resource type="PackedScene" uid="uid://sg80adddvb10" path="res://assets/resources/items/weapons/sword/sword.tscn" id="5_s1gee"]
 [ext_resource type="TileSet" uid="uid://o63bl84njr2b" path="res://_unused/new_tileset/new_tile_set.tres" id="6_pth8r"]
+[ext_resource type="PackedScene" uid="uid://dfucxipgxddwf" path="res://assets/resources/items/materials/soul_crystal/soul_crystal.tscn" id="6_r648n"]
 
 [node name="Farming" type="Node2D" unique_id=676931373 node_paths=PackedStringArray("player")]
 script = ExtResource("1_8nwvy")
@@ -15,6 +16,8 @@ seeds = ExtResource("2_4tisi")
 watering_can = ExtResource("3_uwstm")
 room1 = ExtResource("4_7k714")
 item_prefab = ExtResource("2_7k714")
+soul_crystal_item = ExtResource("6_r648n")
+seeds_item = ExtResource("2_4tisi")
 sword = ExtResource("5_s1gee")
 player = NodePath("Player")
 

@@ -16,7 +16,6 @@ func _ready() -> void:
 			assert(false,"All childs of Inventory must be Slots")
 
 func _process(_delta: float) -> void:
-	item_held.update_view()
 	item_held.global_position = get_global_mouse_position() - item_held.size/2
 
 func slot_pressed(slot:Slot) -> void:
@@ -37,11 +36,13 @@ func add_item(item: Item, quantity: int) -> int:
 		if slot.input_locked: continue
 		
 		# Check if slot holds the exact same item and has room
-		if slot.item_held == item and slot.item_held.quantity < item.item_resource.max_stack:
+		if slot.item_held and slot.item_held.item_equals(item) and slot.item_held.quantity < item.item_resource.max_stack:
 			var stack_space: int = item.item_resource.max_stack - slot.item_held.quantity
 			var transfer_amount: int = min(quantity, stack_space)
 			
 			quantity -= transfer_amount
+			slot.item_held.quantity += transfer_amount
+			slot.update_item(slot.item_held)
 	
 	# Fill empty spaces with whatever quantity is left
 	for slot in item_slots:
@@ -59,7 +60,8 @@ func add_item(item: Item, quantity: int) -> int:
 	return quantity_base - quantity
 
 func activate_item(item:Item) -> void:
-	player.add_child(item)
+	if item.item_logic:
+		player.add_child(item)
 
 func count_item(item: Item) -> int:
 	var total:int = 0
