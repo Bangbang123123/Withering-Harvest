@@ -4,22 +4,12 @@
 [ext_resource type="Resource" uid="uid://bfb5vq5ewnnna" path="res://assets/resources/items/cultives/everbloom_seeds/everbloom_seed.tres" id="2_1ef0x"]
 [ext_resource type="Script" uid="uid://cw2mntja3eymr" path="res://assets/resources/items/cultives/cultive_item.gd" id="3_36mxf"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_eur3w"]
-radius = 110.29053
-
 [node name="CultiveItem" type="Node2D" unique_id=1749282652 node_paths=PackedStringArray("item_logic")]
 script = ExtResource("1_36mxf")
 item_resource = ExtResource("2_1ef0x")
 item_logic = NodePath("CultiveItem")
 metadata/_custom_type_script = "uid://bwl6j8ceagvmw"
 
-[node name="CultiveItem" type="Node2D" parent="." unique_id=85372807 node_paths=PackedStringArray("interact_box")]
+[node name="CultiveItem" type="Node2D" parent="." unique_id=85372807]
 script = ExtResource("3_36mxf")
-interact_box = NodePath("../InteractBox")
 metadata/_custom_type_script = "uid://cw2mntja3eymr"
-
-[node name="InteractBox" type="Area2D" parent="." unique_id=370073231]
-monitorable = false
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractBox" unique_id=461971548]
-shape = SubResource("CircleShape2D_eur3w")

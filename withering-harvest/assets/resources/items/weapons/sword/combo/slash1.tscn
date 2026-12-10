@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bxdlwfa8px74r"]
 
-[ext_resource type="Script" uid="uid://djbtasweyfhkd" path="res://assets/resources/items/weapons/weapon_base/attack_instance/attack_instance.gd" id="1_hoalr"]
+[ext_resource type="Script" uid="uid://djbtasweyfhkd" path="res://assets/resources/items/_bases/weapon_base/attack_instance/attack_instance.gd" id="1_hoalr"]
 [ext_resource type="Texture2D" uid="uid://dmp2aj684s7nb" path="res://assets/resources/items/weapons/sword/combo/slash1.png" id="2_oxbif"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]

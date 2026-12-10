@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://di8d82sexurhg"]
 
-[ext_resource type="Script" uid="uid://cf8ma8866y5v6" path="res://assets/resources/items/cultives/interact_item.gd" id="1_oc2eu"]
+[ext_resource type="Script" uid="uid://cf8ma8866y5v6" path="res://assets/resources/items/_bases/interact_item.gd" id="1_oc2eu"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_oc2eu"]
 radius = 110.29053

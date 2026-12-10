@@ -2,6 +2,7 @@ class_name HotbarComponent extends Node2D
 
 # Connections
 @export var player:Player
+@export var interact_box:Area2D
 @export var player_state_machine:AnimatedStateMachine
 var active:bool = true
 
@@ -62,7 +63,6 @@ func exit() -> void:
 
 func item_activated() -> void:
 	player_state_machine.change_state(&"usingitem")
-
 func item_stopped() -> void:
 	player_state_machine.change_state(&"idle")
 	change_state(&"idle")
@@ -70,12 +70,39 @@ func item_stopped() -> void:
 func _input(event: InputEvent) -> void:
 	if active:
 		for input in slot_list:
+			if input == &"interact" and slot_list[input].item_held == null:
+				interact(null)
 			if input != &"idle" and event.is_action_pressed(input) and selected_slot != slot_list[input] and slot_list[input].item_held:
 				change_state(input)
 				return
 		if selected_slot and selected_slot.item_held:
 			var item_logic:UsableItem = selected_slot.item_held.item_logic
 			if item_logic: item_logic.input(event)
+
+func interact(item:ItemResource) -> void:
+	var closest_body:Interactible = get_interactible(item)
+	if closest_body: closest_body.interact(item)
+
+func get_interactible(item:ItemResource) -> Interactible:
+	var bodies:Array[Area2D] = interact_box.get_overlapping_areas()
+	var closest_body:Interactible = null
+	var distance: float = 0
+	var lowest_distance: float = INF
+	
+	if (bodies.size() != 0):
+		for body in bodies:
+			if (body is Interactible && body != self):
+				if (!body.is_interactible(item)):
+					continue
+				
+				distance = body.global_position.distance_squared_to(self.global_position)
+				
+				if (lowest_distance > distance):
+					closest_body = body
+					lowest_distance = distance
+	
+	return closest_body
+
 
 func change_state(state_name:StringName) -> void:
 	if selected_category == state_name: return

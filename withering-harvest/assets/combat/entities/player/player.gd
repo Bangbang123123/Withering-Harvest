@@ -57,13 +57,12 @@ func _physics_process(delta: float) -> void:
 			inventory.visible = !inventory.visible
 			$CanvasLayer/ItemHeld.visible = !$CanvasLayer/ItemHeld.visible
 		
-		"""
-		if (Input.is_action_just_pressed("interact")):
+		
+		if hotbar.selected_slot == null and Input.is_action_just_pressed("interact"):
 			var target_body: Node2D = get_closest_body()
 			
 			if (target_body is Interactible):
-				target_body.interact(hotbar.selected_slot)
-		"""
+				target_body.interact(null)
 
 # Attack and defense
 func hit(source:Projectile) -> void:

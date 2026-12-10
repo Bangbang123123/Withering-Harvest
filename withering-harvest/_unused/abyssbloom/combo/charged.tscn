@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bd8p0vc4sgcfx"]
 
-[ext_resource type="Script" uid="uid://djbtasweyfhkd" path="res://assets/resources/items/weapons/weapon_base/attack_instance/attack_instance.gd" id="1_vgcy1"]
+[ext_resource type="Script" uid="uid://djbtasweyfhkd" path="res://assets/resources/items/_bases/weapon_base/attack_instance/attack_instance.gd" id="1_vgcy1"]
 [ext_resource type="Texture2D" uid="uid://kcgait3fsbd" path="res://_unused/abyssbloom/combo/charged.png" id="2_2d0bo"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]

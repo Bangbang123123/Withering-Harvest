@@ -7,7 +7,7 @@ var charges:int = 0
 @export var halved_png: Texture2D
 
 func activate() -> void:
-	var closest_body:Interactible = get_interactible()
+	var closest_body:Interactible = hotbar.get_interactible(hotbar.selected_slot.item_held.item_resource)
 	if closest_body:
 		if closest_body is FarmBlock and closest_body.state == FarmBlock.FarmState.PLANTED and charges > 0:
 			if closest_body.interact(hotbar.selected_slot.item_held.item_resource):

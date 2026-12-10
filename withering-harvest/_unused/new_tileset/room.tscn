@@ -16,6 +16,6 @@ tile_map_data = PackedByteArray("AAD//wAAAQAAAAAAAwD4//7/AQAAAAAABAAFAP7/AQAAAAA
 tile_set = ExtResource("1_mut5i")
 
 [connection signal="body_entered" from="Entities/Door" to="Entities/Door" method="_on_body_entered"]
-[connection signal="body_entered" from="Entities/@Area2D@135018" to="Entities/@Area2D@135018" method="_on_body_entered"]
-[connection signal="body_entered" from="Entities/@Area2D@135019" to="Entities/@Area2D@135019" method="_on_body_entered"]
-[connection signal="body_entered" from="Entities/@Area2D@135020" to="Entities/@Area2D@135020" method="_on_body_entered"]
+[connection signal="body_entered" from="Entities/@Area2D@23576" to="Entities/@Area2D@23576" method="_on_body_entered"]
+[connection signal="body_entered" from="Entities/@Area2D@23577" to="Entities/@Area2D@23577" method="_on_body_entered"]
+[connection signal="body_entered" from="Entities/@Area2D@23578" to="Entities/@Area2D@23578" method="_on_body_entered"]

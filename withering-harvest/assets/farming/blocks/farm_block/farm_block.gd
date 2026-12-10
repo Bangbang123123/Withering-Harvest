@@ -5,23 +5,24 @@ enum FarmState {EMPTY, WATERED, PLANTED, READY}
 
 var watering_can:Item = load("res://assets/resources/items/tools/watering_can/watering_can.tscn").instantiate()
 @export var texture: Sprite2D
-var time_planted: float
+var time_planted: float = 2
 var state: FarmState = FarmState.EMPTY
 
 func _process(delta: float) -> void:
 	if (state == FarmState.WATERED):
 		time_planted += delta
+		texture.frame = floor(time_planted)
 	
-	if (time_planted > 2):
-		texture.frame = 2
-		time_planted = 0
+	if time_planted >= 5:
+		texture.frame = 5
+		time_planted = 2
 		state = FarmState.READY
 
 func is_interactible(_item: ItemResource) -> bool:
 	return !(state == FarmState.WATERED)
 
 func interact(item: ItemResource) -> bool:
-	if state == FarmState.EMPTY and item.category == ItemResource.Category.CULTIVE:
+	if state == FarmState.EMPTY and item and item.category == ItemResource.Category.CULTIVE:
 		texture.frame = 1
 		state = FarmState.PLANTED
 		return true
