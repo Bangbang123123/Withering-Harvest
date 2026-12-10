@@ -8,9 +8,8 @@ extends World
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	$Control/exit.pressed.connect(exit);
-	spawn_item(sword,1,Vector2.ZERO)
-	spawn_item(seeds,10,Vector2.ZERO)
-	spawn_item(watering_can,1,Vector2.ZERO)
+	create_item_drop(&"Sword",1,Vector2.ZERO)
+	create_item_drop(&"WateringCan",1,Vector2.ZERO)
 	
 	spawn_new_room(Vector2(2496,704))
 	
@@ -24,8 +23,6 @@ func spawn_new_room(pos:Vector2) -> Room:
 	var new_room:Room = room1.instantiate()
 	new_room.world = self
 	new_room.position = pos
-	new_room.soul_crystal_item = soul_crystal_item
-	new_room.seeds_item = seeds_item
 	new_room.door_entered.connect(spawn_new_room)
 	$Rooms.add_child(new_room)
 	

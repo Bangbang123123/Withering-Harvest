@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://sg80adddvb10" path="res://assets/resources/items/weapons/sword/sword.tscn" id="5_s1gee"]
 [ext_resource type="TileSet" uid="uid://o63bl84njr2b" path="res://_unused/new_tileset/new_tile_set.tres" id="6_pth8r"]
 [ext_resource type="PackedScene" uid="uid://dfucxipgxddwf" path="res://assets/resources/items/materials/soul_crystal/soul_crystal.tscn" id="6_r648n"]
+[ext_resource type="PackedScene" uid="uid://d0k5pamcvy48" path="res://assets/resources/items/materials/everbloom/everbloom.tscn" id="7_r648n"]
 
 [node name="Farming" type="Node2D" unique_id=676931373 node_paths=PackedStringArray("player")]
 script = ExtResource("1_8nwvy")
@@ -16,9 +17,13 @@ seeds = ExtResource("2_4tisi")
 watering_can = ExtResource("3_uwstm")
 room1 = ExtResource("4_7k714")
 item_prefab = ExtResource("2_7k714")
-soul_crystal_item = ExtResource("6_r648n")
-seeds_item = ExtResource("2_4tisi")
-sword = ExtResource("5_s1gee")
+items = Dictionary[String, PackedScene]({
+"Everbloom": ExtResource("7_r648n"),
+"EverbloomSeeds": ExtResource("2_4tisi"),
+"SoulCrystal": ExtResource("6_r648n"),
+"Sword": ExtResource("5_s1gee"),
+"WateringCan": ExtResource("3_uwstm")
+})
 player = NodePath("Player")
 
 [node name="Systems" type="Node2D" parent="." unique_id=1418130380]

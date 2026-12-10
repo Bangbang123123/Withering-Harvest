@@ -3,18 +3,26 @@ class_name World extends Node2D
 @export var boss_prefab:PackedScene
 @export var enemy_prefab:PackedScene
 @export var item_prefab:PackedScene
-@export var soul_crystal_item:PackedScene
-@export var seeds_item:PackedScene
 
-@export var sword:PackedScene
+@export var items:Dictionary[String,PackedScene] = {
+	"EverbloomSeeds" = null,
+	"SoulCrystal" = null,
+	"Everbloom" = null
+}
+
 @export var player:Player
 
-func create_item_drop(item:Item,pos:Vector2) -> void:
+func create_item_drop(item_name:StringName,quantity:int,pos:Vector2) -> void:
 	var new_item:ItemDrop = item_prefab.instantiate()
 	
-	new_item.item = item
+	assert(items.has(item_name),"No item "+ item_name +" configured")
+	new_item.item = generate_item_from_name(item_name)
+	new_item.item.quantity = quantity
 	new_item.global_position = pos
 	add_child(new_item)
+
+func generate_item_from_name(item_name:StringName) -> Item:
+	return items[item_name].instantiate()
 
 func collect_item(item:Item) -> int:
 	var i:int = player.collect_item(item)
@@ -24,11 +32,10 @@ func collect_item(item:Item) -> int:
 func _ready() -> void:
 	$Control/spawn_boss.pressed.connect(spawn_boss)
 	$Control/spawn_enemy.pressed.connect(spawn_enemy)
-	$Control/spawn_item.pressed.connect(spawn_item.bind(sword))
 	$Control/restart.pressed.connect(restart)
 	$Control/exit.pressed.connect(exit)
 	
-	spawn_item(sword,1,Vector2.ZERO)
+	create_item_drop(&"Sword",1,Vector2.ZERO)
 func spawn_boss() -> void:
 	var new_boss:FirstBoss = boss_prefab.instantiate()
 	
@@ -41,14 +48,5 @@ func spawn_enemy() -> void:
 	new_enemy.target = $Player
 	
 	add_child(new_enemy)
-func spawn_item(item_base:PackedScene,quantity:int,pos:Vector2) -> void:
-	var item:Item = item_base.instantiate()
-	
-	var new_item:ItemDrop = item_prefab.instantiate()
-	
-	new_item.item = item
-	new_item.item.quantity = quantity
-	new_item.global_position = pos
-	add_child(new_item)
 func restart() -> void: get_tree().reload_current_scene()
 func exit() -> void: get_tree().quit()

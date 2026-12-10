@@ -6,7 +6,10 @@ class_name Enemy extends CharacterBody2D
 @export var attack_cooldown:Timer
 @export var battle_stats:BattleStats
 
-@export var loot_table:Dictionary[Item,int]
+@export var loot_table: Array[Dictionary] = [
+	{ "name": &"SoulCrystal", "chance": 0.9, "min": 2, "max": 4 },
+	{ "name": &"EverbloomSeeds", "chance": 0.2, "min": 1, "max": 2 },
+]
 
 var target_direction:Vector2
 var target_distance:float
