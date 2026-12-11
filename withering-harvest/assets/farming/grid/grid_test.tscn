@@ -10,13 +10,14 @@
 [ext_resource type="TileSet" uid="uid://o63bl84njr2b" path="res://_unused/new_tileset/new_tile_set.tres" id="6_pth8r"]
 [ext_resource type="PackedScene" uid="uid://dfucxipgxddwf" path="res://assets/resources/items/materials/soul_crystal/soul_crystal.tscn" id="6_r648n"]
 [ext_resource type="PackedScene" uid="uid://d0k5pamcvy48" path="res://assets/resources/items/materials/everbloom/everbloom.tscn" id="7_r648n"]
+[ext_resource type="PackedScene" uid="uid://dghoe6hi2u223" path="res://assets/farming/blocks/chest/chest.tscn" id="11_4tisi"]
+[ext_resource type="PackedScene" uid="uid://cagm8krl38f62" path="res://assets/components/inventory/slot.tscn" id="11_uwstm"]
 
-[node name="Farming" type="Node2D" unique_id=676931373 node_paths=PackedStringArray("player")]
+[node name="Farming" type="Node2D" unique_id=676931373 node_paths=PackedStringArray("item_held", "player")]
 script = ExtResource("1_8nwvy")
-seeds = ExtResource("2_4tisi")
-watering_can = ExtResource("3_uwstm")
 room1 = ExtResource("4_7k714")
 item_prefab = ExtResource("2_7k714")
+item_held = NodePath("Control/ItemHeld")
 items = Dictionary[String, PackedScene]({
 "Everbloom": ExtResource("7_r648n"),
 "EverbloomSeeds": ExtResource("2_4tisi"),
@@ -37,6 +38,17 @@ tile_set = ExtResource("6_pth8r")
 [node name="Player" parent="." unique_id=485751000 instance=ExtResource("1_q4q4r")]
 position = Vector2(960, 539)
 
+[node name="HotbarComponent" parent="Player" index="10" unique_id=1420428878 node_paths=PackedStringArray("slot_list")]
+slot_list = {
+"artifact": NodePath("../CanvasLayer/Inventory/HotbarSlot3"),
+"attack": NodePath("../CanvasLayer/Inventory/HotbarSlot"),
+"idle": null,
+"interact": NodePath("../CanvasLayer/Inventory/HotbarSlot2")
+}
+
+[node name="Inventory" parent="Player/CanvasLayer" parent_id_path=PackedInt32Array(485751000, 1121739613) index="0" unique_id=1123465473 node_paths=PackedStringArray("item_held")]
+item_held = NodePath("../../../Control/ItemHeld")
+
 [node name="Control" type="CanvasLayer" parent="." unique_id=1846472355]
 
 [node name="exit" type="Button" parent="Control" unique_id=742906358]
@@ -46,3 +58,12 @@ offset_right = 1896.0
 offset_bottom = 58.0
 focus_mode = 0
 text = "Exit"
+
+[node name="ItemHeld" parent="Control" unique_id=1026105040 instance=ExtResource("11_uwstm")]
+mouse_filter = 2
+
+[node name="Chest" parent="." unique_id=395166272 node_paths=PackedStringArray("world") instance=ExtResource("11_4tisi")]
+world = NodePath("..")
+
+[editable path="Player"]
+[editable path="Player/CanvasLayer/Inventory"]

@@ -14,7 +14,6 @@
 [ext_resource type="Script" uid="uid://0c8swbsygqtv" path="res://assets/combat/entities/player/states/defense_state.gd" id="13_x24e2"]
 [ext_resource type="PackedScene" uid="uid://cuji2aqtjym4m" path="res://assets/components/inventory/inventory.tscn" id="14_iaai1"]
 [ext_resource type="Script" uid="uid://byq1qtrv8756" path="res://assets/combat/entities/player/states/move_state.gd" id="14_x2i0v"]
-[ext_resource type="PackedScene" uid="uid://cagm8krl38f62" path="res://assets/components/inventory/slot.tscn" id="15_x2i0v"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_orpkk"]
 size = Vector2(33, 36)
@@ -308,12 +307,10 @@ offset_right = -56.0
 offset_bottom = -501.0
 player = NodePath("../..")
 hotbar = NodePath("../../HotbarComponent")
-item_held = NodePath("../ItemHeld")
-
-[node name="ItemHeld" parent="CanvasLayer" unique_id=1026105040 instance=ExtResource("15_x2i0v")]
-mouse_filter = 2
+item_held = NodePath("")
 
 [node name="InteractBox" type="Area2D" parent="." unique_id=429634285]
+collision_layer = 2
 monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractBox" unique_id=1524991163]

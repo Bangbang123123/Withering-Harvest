@@ -3,6 +3,7 @@ class_name World extends Node2D
 @export var boss_prefab:PackedScene
 @export var enemy_prefab:PackedScene
 @export var item_prefab:PackedScene
+@export var item_held:Slot
 
 @export var items:Dictionary[String,PackedScene] = {
 	"EverbloomSeeds" = null,

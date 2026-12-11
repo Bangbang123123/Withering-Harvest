@@ -1,11 +1,7 @@
 extends World
 
-@export var seeds:PackedScene
-@export var watering_can:PackedScene
-
 @export var room1:PackedScene
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	$Control/exit.pressed.connect(exit);
 	create_item_drop(&"Sword",1,Vector2.ZERO)
