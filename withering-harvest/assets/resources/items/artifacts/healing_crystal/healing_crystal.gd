@@ -1,6 +1,6 @@
 class_name HealingCrystal extends UsableItem
 
-@export var battle_stats:BattleStats
+@export var player:Player
 var charges:int = 3
 var is_healing:bool = false
 var heal_time:Timer
@@ -16,14 +16,14 @@ func _ready():
 func stop() -> void:
 	if is_healing:
 		# Return to initial state
-		battle_stats.move_speed *= 2
+		player.battle_stats.move_speed *= 2
 		heal_time.stop()
 		is_healing = false
 		stopped_use.emit()
 
 func activate() -> void:
 	if charges > 0:
-		battle_stats.move_speed *= 0.5
+		player.battle_stats.move_speed *= 0.5
 		heal_time.start()
 		is_healing = true
 
@@ -35,9 +35,9 @@ func input(event: InputEvent) -> void:
 
 func heal() -> void:
 	# Heal
-	battle_stats.health += battle_stats.max_health * 0.5
+	player.battle_stats.health += player.battle_stats.max_health * 0.5
 	charges -= 1
 	
 	# Return to initial state
-	battle_stats.move_speed *= 2
+	player.battle_stats.move_speed *= 2
 	is_healing = false

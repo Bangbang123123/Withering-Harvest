@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dtwea5vt6me2a"]
+
+[ext_resource type="Script" uid="uid://bwl6j8ceagvmw" path="res://assets/components/inventory/item.gd" id="1_yoago"]
+[ext_resource type="Resource" uid="uid://h3eafkfrh7h7" path="res://assets/resources/items/artifacts/healing_crystal/healing_crystal.tres" id="2_bx5ky"]
+[ext_resource type="Script" uid="uid://bp7jngqjbhyrf" path="res://assets/resources/items/artifacts/healing_crystal/healing_crystal.gd" id="3_m4o7k"]
+
+[node name="HealingCrystal" type="Node2D" unique_id=1451573453 node_paths=PackedStringArray("item_logic")]
+script = ExtResource("1_yoago")
+item_resource = ExtResource("2_bx5ky")
+item_logic = NodePath("HealingCrystal")
+metadata/_custom_type_script = "uid://bwl6j8ceagvmw"
+
+[node name="HealingCrystal" type="Node2D" parent="." unique_id=1593099615]
+script = ExtResource("3_m4o7k")
+metadata/_custom_type_script = "uid://bp7jngqjbhyrf"
