@@ -4,6 +4,9 @@
 [ext_resource type="PackedScene" uid="uid://cagm8krl38f62" path="res://assets/components/inventory/slot.tscn" id="1_n0wbs"]
 [ext_resource type="PackedScene" uid="uid://dei8fh1qtlj7p" path="res://assets/components/inventory/hotbar_slot.tscn" id="3_tlpi5"]
 [ext_resource type="Script" uid="uid://b3apwqqpqjr4t" path="res://assets/components/inventory/trash_slot.gd" id="4_3o8k0"]
+[ext_resource type="Script" uid="uid://cmqqyfbx8nrjh" path="res://assets/components/inventory/item_resource.gd" id="5_jbdbe"]
+[ext_resource type="Resource" uid="uid://df6impthcr11w" path="res://assets/resources/items/weapons/sword/sword.tres" id="6_5vphg"]
+[ext_resource type="Resource" uid="uid://dj5gdoyy0ylvm" path="res://assets/resources/items/tools/watering_can/watering_can.tres" id="7_2lx68"]
 
 [node name="Inventory" type="GridContainer" unique_id=1123465473]
 anchors_preset = 15
@@ -49,3 +52,4 @@ slot_category = 1
 [node name="TrashSlot" parent="." unique_id=1057675006 instance=ExtResource("1_n0wbs")]
 layout_mode = 2
 script = ExtResource("4_3o8k0")
+blocked_items = Array[ExtResource("5_jbdbe")]([ExtResource("6_5vphg"), ExtResource("7_2lx68")])

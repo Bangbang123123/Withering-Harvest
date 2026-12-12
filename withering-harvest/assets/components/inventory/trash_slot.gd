@@ -1,6 +1,7 @@
 class_name TrashSlot extends Slot
 
 @export var hand: Slot
+@export var blocked_items: Array[ItemResource] = []
 
 func _ready() -> void:
 	super()
@@ -12,6 +13,11 @@ func _ready() -> void:
 func test_change(_item: Item) -> bool:
 	return false
 
+func accepts(item: Item) -> bool:
+	for blocked in blocked_items:
+		if blocked and item.item_resource.name == blocked.name:
+			return false
+	return true
 
 func _on_pressed() -> void:
 	var incoming: Item = hand.item_held
@@ -23,6 +29,8 @@ func _on_pressed() -> void:
 		update_item(null)
 		hand.update_item(old)
 	else:
+		if !accepts(incoming): return
+		
 		hand.update_item(null)
 		update_item(incoming)
 		if old: old.queue_free()
