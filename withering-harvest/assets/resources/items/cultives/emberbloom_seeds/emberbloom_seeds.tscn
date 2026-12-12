@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://cud2v2m3rtj61"]
+
+[ext_resource type="Script" uid="uid://bwl6j8ceagvmw" path="res://assets/components/inventory/item.gd" id="1_q28qa"]
+[ext_resource type="Resource" uid="uid://dd3jtfyecxgf7" path="res://assets/resources/items/cultives/emberbloom_seeds/emberbloom_seeds.tres" id="2_vrlr2"]
+[ext_resource type="Script" uid="uid://cw2mntja3eymr" path="res://assets/resources/items/cultives/cultive_item.gd" id="3_h8ktp"]
+
+[node name="EmberbloomSeeds" type="Node2D" unique_id=1188238116 node_paths=PackedStringArray("item_logic")]
+script = ExtResource("1_q28qa")
+item_resource = ExtResource("2_vrlr2")
+item_logic = NodePath("CultiveItem")
+metadata/_custom_type_script = "uid://bwl6j8ceagvmw"
+
+[node name="CultiveItem" type="Node2D" parent="." unique_id=976181892]
+script = ExtResource("3_h8ktp")
+metadata/_custom_type_script = "uid://cw2mntja3eymr"

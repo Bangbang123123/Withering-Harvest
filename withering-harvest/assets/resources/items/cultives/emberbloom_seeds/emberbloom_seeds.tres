@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemResource" format=3 uid="uid://dd3jtfyecxgf7"]
+
+[ext_resource type="Texture2D" uid="uid://dc7tb64fqh2gb" path="res://assets/resources/items/cultives/emberbloom_seeds/emberbloom_seed.png" id="1_au4tp"]
+[ext_resource type="Script" uid="uid://cmqqyfbx8nrjh" path="res://assets/components/inventory/item_resource.gd" id="2_3vhgs"]
+
+[resource]
+script = ExtResource("2_3vhgs")
+name = "Emberbloom Seeds"
+category = 3
+icon = ExtResource("1_au4tp")
+metadata/_custom_type_script = "uid://cmqqyfbx8nrjh"

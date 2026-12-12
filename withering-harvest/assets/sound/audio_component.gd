@@ -1,16 +1,16 @@
 class_name AudioComponent extends Node
 
-@onready var audio_player: AudioStreamPlayer = $AudioStreamPlayer
-@onready var playback: AudioStreamPlaybackPolyphonic
+var audio_player: AudioStreamPlayer
+var playback: AudioStreamPlaybackPolyphonic
 
-@export var audios:Dictionary[AudioStream,AudioStream] = {
+@export var audios:Dictionary[String,AudioStream] = {
 	# SFX
 	# Enemies
 	"CrystalBossSpawn" = load("res://assets/sound/sfx/enemies/sfx_crystal_boss_spawn.mp3"),
 	"GolemBossGroundPunch" = load("res://assets/sound/sfx/enemies/sfx_golem_boss_ground_punch.mp3"),
 
 	# Items
-	"WateringCanFilling" = load("res://assets/sound/sfx/items/sfx_wateringcan_filling.mp3"),
+	"WateringcanFilling" = load("res://assets/sound/sfx/items/sfx_wateringcan_filling.mp3"),
 	"WateringcanWatering" = load("res://assets/sound/sfx/items/sfx_wateringcan_watering.mp3"),
 
 	# Player
@@ -31,12 +31,17 @@ class_name AudioComponent extends Node
 }
 
 func _ready() -> void:
-	audio_player.stream = AudioStreamPolyphonic.new()
-	audio_player.stream.polyphony = 16
+	audio_player = AudioStreamPlayer.new()
+	add_child(audio_player)
+	
+	var stream := AudioStreamPolyphonic.new()
+	stream.polyphony = 16
+	audio_player.stream = stream
 	audio_player.play()
+	
 	playback = audio_player.get_stream_playback()
 
-func play_sound(audio:AudioStream) -> void:
+func play_sound(audio:String) -> void:
 	playback.play_stream(audios[audio])
 
 func stop_sound() -> void:

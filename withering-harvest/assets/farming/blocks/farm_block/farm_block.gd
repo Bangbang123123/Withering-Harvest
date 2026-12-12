@@ -9,6 +9,7 @@ var watering_can:Item = load("res://assets/resources/items/tools/watering_can/wa
 @export var texture: Sprite2D
 var time_planted: float = 2
 var state: FarmState = FarmState.EMPTY
+var seed_planted:String
 
 func _process(delta: float) -> void:
 	if (state == FarmState.WATERED):
@@ -27,12 +28,20 @@ func interact(item: ItemResource) -> bool:
 	if state == FarmState.EMPTY and item and item.category == ItemResource.Category.CULTIVE:
 		texture.frame = 1
 		state = FarmState.PLANTED
+		GlobalAudioComponent.play_sound("Planting")
+		seed_planted = item.name
 		return true
 	elif state == FarmState.READY:
 		texture.frame = 0
 		state = FarmState.EMPTY
-		world.create_item_drop("Everbloom",5,global_position)
-		world.create_item_drop("EverbloomSeeds",1,global_position)
+		match seed_planted:
+			"Everbloom Seeds":
+				world.create_item_drop("Everbloom",5,global_position)
+				world.create_item_drop("EverbloomSeeds",1,global_position)
+			"Emberbloom Seeds":
+				world.create_item_drop("Emberbloom",5,global_position)
+				world.create_item_drop("EmberbloomSeeds",1,global_position)
+		GlobalAudioComponent.play_sound("Harvest")
 		return true
 	elif state == FarmState.PLANTED and item == watering_can.item_resource:
 		state = FarmState.WATERED

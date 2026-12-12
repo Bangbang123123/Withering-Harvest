@@ -13,6 +13,9 @@ var connections: Dictionary[String,Room] = {
 	"west" = null
 }
 
+func _ready() -> void:
+	initialize()
+
 func initialize() -> void:
 	if !loaded:
 		add_target_to_enemies.call_deferred()

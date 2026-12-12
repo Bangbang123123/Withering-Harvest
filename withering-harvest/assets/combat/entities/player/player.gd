@@ -24,12 +24,6 @@ var direction:Vector2 = Vector2(0,0)
 const acceleration:float = 2000
 const friction:float = 2000
 
-# Sounds
-@export var audio:AudioComponent
-@export var death_sound:AudioStream = preload("res://assets/sound/sfx/player/sfx_player_death.mp3")
-@export var parry_sound:AudioStream = preload("res://assets/sound/sfx/player/sfx_player_parry.mp3")
-@export var attack_sound:AudioStream = preload("res://assets/sound/sfx/player/sfx_player_normal_attack.mp3")
-
 # Stats
 @export var battle_stats:BattleStats
 
@@ -68,6 +62,7 @@ func hit(source:Projectile) -> void:
 	if !state_machine.test_state(states.DEATH):
 		if state_machine.current_state is DefenseState and state_machine.current_state.defense_current_time <= parry_window:
 			source.hit()
+			GlobalAudioComponent.play_sound("Parry")
 			state_machine.change_state(states.IDLE)
 		elif !state_machine.test_state(states.DASH):
 			battle_stats.health -= source.damage
@@ -76,7 +71,7 @@ func death() -> void:
 	if !state_machine.test_state(states.DEATH):
 		state_machine.change_state(states.DEATH)
 		$ProgressBar.visible = false
-		audio.play_sound(death_sound)
+		GlobalAudioComponent.play_sound("Death")
 
 func update_item_hotbar(slot:StringName) -> void:
 	hotbar.update_item(slot)

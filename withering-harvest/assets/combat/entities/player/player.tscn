@@ -4,7 +4,6 @@
 [ext_resource type="Texture2D" uid="uid://dpygj0rlqcsh7" path="res://assets/combat/entities/player/player.png" id="2_i5t25"]
 [ext_resource type="PackedScene" uid="uid://cyq3dwje0pld3" path="res://assets/components/hitbox/hitbox_component.tscn" id="3_v1oti"]
 [ext_resource type="Script" uid="uid://btfeomlxwplmc" path="res://assets/components/state_machine/animated_state_machine.gd" id="6_pty2c"]
-[ext_resource type="Script" uid="uid://bvrq8h4uy5n0j" path="res://assets/components/sound/audio_component.gd" id="9_6im6k"]
 [ext_resource type="Script" uid="uid://b7dim26fsiywx" path="res://assets/components/battle_stats.gd" id="9_x24e2"]
 [ext_resource type="Script" uid="uid://c07227875tauu" path="res://assets/combat/entities/player/states/idle_state.gd" id="11_x2i0v"]
 [ext_resource type="Script" uid="uid://esgtq3cfyxly" path="res://assets/combat/entities/player/states/item_state.gd" id="12_cci1a"]
@@ -190,14 +189,13 @@ _data = {
 [sub_resource type="CircleShape2D" id="CircleShape2D_hmomf"]
 radius = 110.29053
 
-[node name="Player" type="CharacterBody2D" unique_id=485751000 node_paths=PackedStringArray("hotbar", "inventory", "state_machine", "interact_box", "audio", "battle_stats")]
+[node name="Player" type="CharacterBody2D" unique_id=485751000 node_paths=PackedStringArray("hotbar", "inventory", "state_machine", "interact_box", "battle_stats")]
 collision_layer = 2
 script = ExtResource("1_o82ep")
 hotbar = NodePath("HotbarComponent")
 inventory = NodePath("CanvasLayer/Inventory")
 state_machine = NodePath("StateMachine")
 interact_box = NodePath("HitboxComponent")
-audio = NodePath("AudioComponent")
 battle_stats = NodePath("BattleStats")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=984508428]
@@ -239,12 +237,6 @@ one_shot = true
 
 [node name="DefenseCooldown" type="Timer" parent="Cooldowns" unique_id=754928694]
 one_shot = true
-
-[node name="AudioComponent" type="Node" parent="." unique_id=1162760224]
-script = ExtResource("9_6im6k")
-metadata/_custom_type_script = "uid://bvrq8h4uy5n0j"
-
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="AudioComponent" unique_id=1241772487]
 
 [node name="BattleStats" type="Node" parent="." unique_id=2081224177]
 script = ExtResource("9_x24e2")
@@ -299,7 +291,7 @@ metadata/_custom_type_script = "uid://coa48vvs3r1h8"
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1121739613]
 
-[node name="Inventory" parent="CanvasLayer" unique_id=1123465473 node_paths=PackedStringArray("player", "hotbar", "item_held") instance=ExtResource("14_iaai1")]
+[node name="Inventory" parent="CanvasLayer" unique_id=1123465473 node_paths=PackedStringArray("player", "hotbar") instance=ExtResource("14_iaai1")]
 visible = false
 offset_left = 1107.0
 offset_top = 55.0
@@ -307,7 +299,6 @@ offset_right = -56.0
 offset_bottom = -501.0
 player = NodePath("../..")
 hotbar = NodePath("../../HotbarComponent")
-item_held = NodePath("")
 
 [node name="InteractBox" type="Area2D" parent="." unique_id=429634285]
 collision_layer = 2

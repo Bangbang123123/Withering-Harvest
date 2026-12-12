@@ -14,11 +14,6 @@ var direction:Vector2
 var in_attack:bool = false
 var is_dead:bool = false
 
-# Sounds
-@export var audio:AudioComponent
-@export var death_sound:AudioStream = preload("res://assets/sound/sfx/enemies/sfx_crystal_boss_spawn.mp3")
-@export var attack_1_sound:AudioStream = preload("res://assets/sound/sfx/enemies/sfx_golem_boss_ground_punch.mp3")
-
 func _ready() -> void:
 	# TEMPORARY
 	$ProgressBar.max_value = battle_stats.max_health
@@ -59,7 +54,7 @@ func attack_1() -> void:
 	await animation_player.animation_finished
 	attack_cooldown.start(2.0)
 	in_attack = false
-func play_attack_1_sound() -> void: audio.play_sound(attack_1_sound)
+func play_attack_1_sound() -> void: GlobalAudioComponent.play_sound("GolemBossGroundPunch")
 
 
 func attack_1_action() -> void:
@@ -137,5 +132,5 @@ func death() -> void:
 		
 		animation_player.play(&"death")
 		await get_tree().create_timer(1.0).timeout
-		audio.play_sound(death_sound)
+		GlobalAudioComponent.play_sound("Death")
 		await animation_player.animation_finished
