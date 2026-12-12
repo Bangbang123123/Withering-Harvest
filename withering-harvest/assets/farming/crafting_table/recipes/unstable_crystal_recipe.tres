@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Recipe" format=3 uid="uid://cmq6vsmjrky06"]
+
+[ext_resource type="Script" uid="uid://bv41ymg4656d5" path="res://assets/farming/crafting_table/recipes/recipe.gd" id="1_balkh"]
+[ext_resource type="Resource" uid="uid://b6sqnp7d57c6w" path="res://assets/resources/items/materials/soul_crystal/soul_crystal.tres" id="1_st6bd"]
+[ext_resource type="Resource" uid="uid://dgxxrjrs8vk2b" path="res://assets/resources/items/materials/emberbloom/emberbloom.tres" id="2_bqodn"]
+[ext_resource type="PackedScene" uid="uid://ibbdmr0qmq0y" path="res://assets/resources/items/artifacts/unstable_crystal/unstable_crystal.tscn" id="3_6au7a"]
+
+[resource]
+script = ExtResource("1_balkh")
+ingredient_a = ExtResource("1_st6bd")
+ingredient_b = ExtResource("2_bqodn")
+result = ExtResource("3_6au7a")
+metadata/_custom_type_script = "uid://bv41ymg4656d5"

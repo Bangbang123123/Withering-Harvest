@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://uly58vmrtdd3" path="res://mouse.png" id="2_gcrud"]
 [ext_resource type="Resource" uid="uid://cwkrsqmaq2mkj" path="res://assets/farming/crafting_table/recipes/healing_crystal_recipe.tres" id="3_2lbr4"]
 [ext_resource type="PackedScene" uid="uid://cagm8krl38f62" path="res://assets/components/inventory/slot.tscn" id="4_2lbr4"]
+[ext_resource type="Resource" uid="uid://cmq6vsmjrky06" path="res://assets/farming/crafting_table/recipes/unstable_crystal_recipe.tres" id="4_666fw"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6sctv"]
 size = Vector2(84, 34)
@@ -15,7 +16,7 @@ slot_a = NodePath("UI/slot_a")
 slot_b = NodePath("UI/slot_b")
 slot_result = NodePath("UI/slot_result")
 ui = NodePath("UI")
-recipes = Array[ExtResource("2_7ckye")]([ExtResource("3_2lbr4")])
+recipes = Array[ExtResource("2_7ckye")]([ExtResource("3_2lbr4"), ExtResource("4_666fw")])
 
 [node name="UI" type="HBoxContainer" parent="." unique_id=1210549043]
 offset_left = -42.0

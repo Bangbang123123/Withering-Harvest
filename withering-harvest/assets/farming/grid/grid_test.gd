@@ -6,9 +6,9 @@ func _ready() -> void:
 	$Control/exit.pressed.connect(exit);
 	create_item_drop(&"Sword",1,Vector2.ZERO)
 	create_item_drop(&"WateringCan",1,Vector2.ZERO)
-	create_item_drop(&"HealingCrystal",1,Vector2.ZERO)
 	create_item_drop(&"Everbloom", 2, Vector2.ZERO)
 	create_item_drop(&"SoulCrystal", 2, Vector2.ZERO)
+	create_item_drop(&"Emberbloom", 2, Vector2.ZERO)
 	
 	spawn_new_room(Vector2(2496,704))
 	
