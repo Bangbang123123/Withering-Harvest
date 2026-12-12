@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://kpq7shofhatr"
+path="res://.godot/imported/Cruel World.mp3-f41296c03ec70b26e5696b05776d4d68.mp3str"
+
+[deps]
+
+source_file="res://assets/sound/musics/Cruel World.mp3"
+dest_files=["res://.godot/imported/Cruel World.mp3-f41296c03ec70b26e5696b05776d4d68.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://lkfo1ywjq8do"
+path="res://.godot/imported/Quiet Place.mp3-7181ee43f799c31c193b486d05507a2f.mp3str"
+
+[deps]
+
+source_file="res://assets/sound/musics/Quiet Place.mp3"
+dest_files=["res://.godot/imported/Quiet Place.mp3-7181ee43f799c31c193b486d05507a2f.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
