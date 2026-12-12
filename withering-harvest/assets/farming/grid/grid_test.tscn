@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://ciothk7psi748" path="res://assets/resources/items/cultives/everbloom_seeds/everbloom_seed.tscn" id="2_4tisi"]
 [ext_resource type="PackedScene" uid="uid://1ru26dudy8fn" path="res://assets/combat/entities/item_drop/item_drop.tscn" id="2_7k714"]
 [ext_resource type="PackedScene" uid="uid://bww26nqebidwb" path="res://assets/resources/items/tools/watering_can/watering_can.tscn" id="3_uwstm"]
-[ext_resource type="PackedScene" uid="uid://de4bpldox4ns2" path="res://assets/combat/rooms/room1.tscn" id="4_7k714"]
+[ext_resource type="PackedScene" uid="uid://de4bpldox4ns2" path="res://assets/combat/rooms/start_room.tscn" id="4_7k714"]
 [ext_resource type="PackedScene" uid="uid://sg80adddvb10" path="res://assets/resources/items/weapons/sword/sword.tscn" id="5_s1gee"]
 [ext_resource type="TileSet" uid="uid://o63bl84njr2b" path="res://_unused/new_tileset/new_tile_set.tres" id="6_pth8r"]
 [ext_resource type="PackedScene" uid="uid://dfucxipgxddwf" path="res://assets/resources/items/materials/soul_crystal/soul_crystal.tscn" id="6_r648n"]
@@ -49,8 +49,9 @@ tile_set = ExtResource("6_pth8r")
 
 [node name="Rooms" type="Node2D" parent="." unique_id=1115315848]
 
-[node name="Player" parent="." unique_id=485751000 instance=ExtResource("1_q4q4r")]
+[node name="Player" parent="." unique_id=485751000 node_paths=PackedStringArray("world") instance=ExtResource("1_q4q4r")]
 position = Vector2(960, 539)
+world = NodePath("..")
 
 [node name="HotbarComponent" parent="Player" index="9" unique_id=1420428878 node_paths=PackedStringArray("slot_list")]
 slot_list = {

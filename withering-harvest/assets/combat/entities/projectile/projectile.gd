@@ -8,10 +8,11 @@ var source:Node2D
 var time:float
 
 func _process(delta: float) -> void:
-	time += delta
-	position += direction * delta * speed
-	if source.global_position.distance_squared_to(global_position) >= 10000000 or time >= life_time:
-		queue_free()
+	if source:
+		time += delta
+		position += direction * delta * speed
+		if source.global_position.distance_squared_to(global_position) >= 10000000 or time >= life_time:
+			call_deferred("queue_free")
 
 func hit() -> void:
-	queue_free()
+	call_deferred("queue_free")

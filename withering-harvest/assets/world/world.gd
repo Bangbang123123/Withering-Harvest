@@ -31,12 +31,8 @@ func collect_item(item:Item) -> int:
 
 # Debug Buttons
 func _ready() -> void:
-	$Control/spawn_boss.pressed.connect(spawn_boss)
-	$Control/spawn_enemy.pressed.connect(spawn_enemy)
-	$Control/restart.pressed.connect(restart)
-	$Control/exit.pressed.connect(exit)
-	
-	create_item_drop(&"Sword",1,Vector2.ZERO)
+	var item:Item = generate_item_from_name("Sword")
+	player.collect_item(item)
 func spawn_boss() -> void:
 	var new_boss:FirstBoss = boss_prefab.instantiate()
 	

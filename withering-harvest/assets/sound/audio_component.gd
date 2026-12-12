@@ -16,6 +16,7 @@ enum AudiosEnum {
 	Parry
 }
 
+
 @export var audios:Dictionary[AudiosEnum,AudioStream] = {
 	# SFX
 	# Enemies
@@ -58,6 +59,7 @@ func play_sound(audio: AudiosEnum) -> int:
 	playing[audio] = playing[audio].filter(playback.is_stream_playing)
 	playing[audio].append(id)
 	return id
+
 
 func stop_specific_sound(audio: AudiosEnum) -> void:
 	if !playing.has(audio): return

@@ -12,6 +12,7 @@ const states := {
 }
 @export var hotbar:HotbarComponent
 @export var inventory:Inventory
+@export var world:World
 @export var state_machine:AnimatedStateMachine
 
 ##criar uma interact box de verdade
@@ -74,8 +75,11 @@ func death() -> void:
 		GlobalAudioComponent.play_sound(GlobalAudioComponent.AudiosEnum.Death)
 		GlobalAudioComponent.musics.play_event(GlobalAudioComponent.musics.EventEnum.Death)
 
+# Connection functions
 func update_item_hotbar(slot:StringName) -> void:
 	hotbar.update_item(slot)
+func get_item_held() -> Slot:
+	return world.item_held
 
 func collect_item(item:Item) -> int:
 	return inventory.add_item(item,item.quantity)

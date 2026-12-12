@@ -5,7 +5,6 @@
 [ext_resource type="PackedScene" uid="uid://pv0hdiyb4f1x" path="res://assets/farming/blocks/water/water.tscn" id="3_vjafp"]
 [ext_resource type="Texture2D" uid="uid://b5yei10057wak" path="res://_unused/new_tileset/grass_dirt.png" id="4_orpkk"]
 [ext_resource type="PackedScene" uid="uid://dlcgdtv83jxyb" path="res://assets/combat/entities/enemies/area_1/knight/knight.tscn" id="5_gd2av"]
-[ext_resource type="PackedScene" uid="uid://cjy8so6fidegf" path="res://_unused/new_tileset/door.tscn" id="6_orpkk"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_q4q4r"]
 resource_name = "atlas_test"
@@ -1006,7 +1005,6 @@ texture_region_size = Vector2i(64, 64)
 scenes/1/scene = ExtResource("2_13q3s")
 scenes/2/scene = ExtResource("3_vjafp")
 scenes/4/scene = ExtResource("5_gd2av")
-scenes/5/scene = ExtResource("6_orpkk")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_s1gee"]
 texture = ExtResource("4_orpkk")

@@ -14,6 +14,8 @@ func _ready() -> void:
 			slot_count += 1
 		else:
 			assert(false,"All childs of Inventory must be Slots")
+	
+	item_held = player.get_item_held()
 
 func _process(_delta: float) -> void:
 	item_held.global_position = get_global_mouse_position() - item_held.size/2
@@ -23,6 +25,8 @@ func slot_pressed(slot:Slot) -> void:
 		var slot_item:Item = slot.item_held
 		slot.update_item(item_held.item_held)
 		item_held.update_item(slot_item)
+		
+		activate_item(slot.item_held)
 
 func add_item(item: Item, quantity: int) -> int:
 	var quantity_base:int = quantity
@@ -50,7 +54,7 @@ func add_item(item: Item, quantity: int) -> int:
 		if slot.input_locked: continue
 		
 		# Check if slot is completely empty
-		if slot.item_held == null:
+		if slot.item_held == null and slot.test_change(item):
 			var transfer_amount: int = min(quantity, item.item_resource.max_stack)
 			
 			slot.item_held = item.duplicate()
@@ -60,8 +64,11 @@ func add_item(item: Item, quantity: int) -> int:
 	return quantity_base - quantity
 
 func activate_item(item:Item) -> void:
-	if item.item_logic:
+	if item and item.item_logic and !item.is_inside_tree():
 		player.add_child(item)
+func deactivate_item(item:Item) -> void:
+	if item and item.item_logic and !item.is_inside_tree():
+		player.remove_child(item)
 
 func count_item(item: Item) -> int:
 	var total:int = 0

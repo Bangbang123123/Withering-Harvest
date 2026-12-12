@@ -3,102 +3,30 @@
 [ext_resource type="Script" uid="uid://cbu77utw3x51t" path="res://assets/world/world.gd" id="1_rclqq"]
 [ext_resource type="PackedScene" uid="uid://dhq3bc73bgtgr" path="res://assets/combat/entities/enemies/area_1/first_boss/boss.tscn" id="2_t8f2w"]
 [ext_resource type="PackedScene" uid="uid://dlcgdtv83jxyb" path="res://assets/combat/entities/enemies/area_1/knight/knight.tscn" id="3_oh7uh"]
-[ext_resource type="PackedScene" uid="uid://ci8dtt6l810q3" path="res://assets/farming/blocks/build/build.tscn" id="4_os1lw"]
 [ext_resource type="PackedScene" uid="uid://1ru26dudy8fn" path="res://assets/combat/entities/item_drop/item_drop.tscn" id="4_v8xi1"]
+[ext_resource type="PackedScene" uid="uid://ciothk7psi748" path="res://assets/resources/items/cultives/everbloom_seeds/everbloom_seed.tscn" id="5_moqa0"]
 [ext_resource type="PackedScene" uid="uid://b3vy614cvlscq" path="res://assets/combat/entities/player/player.tscn" id="5_nkyww"]
 [ext_resource type="PackedScene" uid="uid://sg80adddvb10" path="res://assets/resources/items/weapons/sword/sword.tscn" id="5_pk4gp"]
-[ext_resource type="PackedScene" uid="uid://elq3g71t5i2n" path="res://assets/farming/blocks/farm_block/farm_block.tscn" id="6_htvba"]
-[ext_resource type="AudioStream" uid="uid://bgrick00k4gbk" path="res://assets/components/sound/game_theme_6.mp3" id="7_838te"]
-[ext_resource type="PackedScene" uid="uid://cuji2aqtjym4m" path="res://assets/components/inventory/inventory.tscn" id="8_oh7uh"]
+[ext_resource type="PackedScene" uid="uid://dfucxipgxddwf" path="res://assets/resources/items/materials/soul_crystal/soul_crystal.tscn" id="6_v8xi1"]
+[ext_resource type="PackedScene" uid="uid://d0k5pamcvy48" path="res://assets/resources/items/materials/everbloom/everbloom.tscn" id="7_pk4gp"]
 [ext_resource type="PackedScene" uid="uid://cagm8krl38f62" path="res://assets/components/inventory/slot.tscn" id="9_os1lw"]
+[ext_resource type="PackedScene" uid="uid://bqfawrkgcrhjv" path="res://assets/combat/rooms/room_logic/room_manager.tscn" id="10_v8xi1"]
 
-[node name="Node2D" type="Node2D" unique_id=381991578 node_paths=PackedStringArray("inventory")]
+[node name="World" type="Node2D" unique_id=381991578 node_paths=PackedStringArray("item_held", "player")]
 script = ExtResource("1_rclqq")
 boss_prefab = ExtResource("2_t8f2w")
 enemy_prefab = ExtResource("3_oh7uh")
 item_prefab = ExtResource("4_v8xi1")
-sword = ExtResource("5_pk4gp")
-inventory = NodePath("Control/Inventory")
-
-[node name="Build" parent="." unique_id=860968946 instance=ExtResource("4_os1lw")]
-visible = false
-position = Vector2(617, 801)
-rotation = -1.5707964
-collision_layer = 0
-collision_mask = 0
-
-[node name="Player" parent="." unique_id=485751000 instance=ExtResource("5_nkyww")]
-position = Vector2(606, 606)
-disable_mode = 1
-
-[node name="HotbarComponent" parent="Player" index="10" unique_id=1420428878 node_paths=PackedStringArray("slot_list")]
-slot_list = {
-"artifact": NodePath("../../Control/Inventory/HotbarSlot3"),
-"attack": NodePath("../../Control/Inventory/HotbarSlot"),
-"idle": null,
-"interact": NodePath("../../Control/Inventory/HotbarSlot2")
-}
-
-[node name="Farm Block" parent="." unique_id=46496588 instance=ExtResource("6_htvba")]
-position = Vector2(1323, 678)
-
-[node name="Farm Block2" parent="." unique_id=799917096 instance=ExtResource("6_htvba")]
-position = Vector2(1320, 443)
-
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=976512864]
-stream = ExtResource("7_838te")
-autoplay = true
+item_held = NodePath("Control/ItemHeld")
+items = Dictionary[String, PackedScene]({
+"Everbloom": ExtResource("7_pk4gp"),
+"EverbloomSeeds": ExtResource("5_moqa0"),
+"SoulCrystal": ExtResource("6_v8xi1"),
+"Sword": ExtResource("5_pk4gp")
+})
+player = NodePath("Player")
 
 [node name="Control" type="CanvasLayer" parent="." unique_id=52377802]
-
-[node name="spawn_boss" type="Button" parent="Control" unique_id=703846090]
-offset_left = 264.0
-offset_top = 46.0
-offset_right = 370.0
-offset_bottom = 81.0
-focus_mode = 0
-text = "Spawn Boss"
-
-[node name="spawn_item" type="Button" parent="Control" unique_id=1222768392]
-offset_left = 553.0
-offset_top = 48.0
-offset_right = 659.0
-offset_bottom = 83.0
-focus_mode = 0
-text = "Spawn Item"
-
-[node name="restart" type="Button" parent="Control" unique_id=1027447245]
-offset_left = 157.0
-offset_top = 48.0
-offset_right = 237.0
-offset_bottom = 83.0
-focus_mode = 0
-text = "Restart"
-
-[node name="exit" type="Button" parent="Control" unique_id=1258735545]
-offset_left = 65.0
-offset_top = 47.0
-offset_right = 123.0
-offset_bottom = 84.0
-focus_mode = 0
-text = "Exit"
-
-[node name="spawn_enemy" type="Button" parent="Control" unique_id=403252930]
-offset_left = 399.0
-offset_top = 46.0
-offset_right = 526.0
-offset_bottom = 83.0
-focus_mode = 0
-text = "Spawn Enemy"
-
-[node name="Inventory" parent="Control" unique_id=1123465473 node_paths=PackedStringArray("player", "item_held") instance=ExtResource("8_oh7uh")]
-visible = false
-offset_left = 1093.0
-offset_top = 77.0
-offset_right = -65.0
-offset_bottom = -249.0
-player = NodePath("../../Player")
-item_held = NodePath("../ItemHeld")
 
 [node name="ItemHeld" parent="Control" unique_id=1026105040 instance=ExtResource("9_os1lw")]
 offset_left = 838.0
@@ -107,5 +35,10 @@ offset_right = 902.0
 offset_bottom = 715.0
 mouse_filter = 2
 
-[editable path="Player"]
-[editable path="Control/Inventory"]
+[node name="RoomManager" parent="." unique_id=1938895781 node_paths=PackedStringArray("world") instance=ExtResource("10_v8xi1")]
+world = NodePath("..")
+
+[node name="Player" parent="." unique_id=485751000 node_paths=PackedStringArray("world") instance=ExtResource("5_nkyww")]
+position = Vector2(606, 606)
+disable_mode = 1
+world = NodePath("..")

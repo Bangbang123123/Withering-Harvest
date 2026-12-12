@@ -16,7 +16,7 @@ var target_distance:float
 var direction:Vector2
 var in_attack:bool = false
 var is_dead:bool = false
-signal drop_items
+signal died
 
 func _ready() -> void:
 	# TEMPORARY
@@ -69,11 +69,14 @@ func attack_1_action() -> void:
 func hit(damage:float) -> void:
 	battle_stats.health -= damage
 func death() -> void:
-	if !is_dead:
-		is_dead = true
-		$ProgressBar.visible = false
-		
-		animation_player.play(&"death")
-		await animation_player.animation_finished
-		drop_items.emit()
-		call_deferred("queue_free")
+	if is_dead: return
+	is_dead = true
+	set_physics_process(false)
+	set_process(false)
+	$ProgressBar.visible = false
+	
+	animation_player.play(&"death")
+	await animation_player.animation_finished
+	
+	died.emit()
+	queue_free()

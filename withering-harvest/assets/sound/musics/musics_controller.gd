@@ -20,7 +20,7 @@ var packs: Dictionary[AreaEnum, Array] = {
 		load("res://assets/sound/musics/Quiet Place.mp3"),
 	],
 	AreaEnum.Combat: [
-		load("res://assets/sound/musics/Sirens.mp3"),
+		#load("res://assets/sound/musics/Sirens.mp3"),
 		load("res://assets/sound/musics/Wild Feelings.mp3"),
 	],
 	AreaEnum.Boss: [
@@ -59,7 +59,7 @@ func _ready() -> void:
 func set_area(area: AreaEnum, fade: float = DEFAULT_FADE) -> void:
 	assert(packs.has(area), "No music pack for area ")
 	if area == current_area and !event_playing: return
-
+	
 	current_area = area
 	event_playing = false
 	playlist = packs[area]
