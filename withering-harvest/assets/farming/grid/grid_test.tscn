@@ -15,7 +15,8 @@
 [ext_resource type="PackedScene" uid="uid://dghoe6hi2u223" path="res://assets/farming/blocks/chest/chest.tscn" id="11_4tisi"]
 [ext_resource type="PackedScene" uid="uid://ws1hflsslo48" path="res://assets/resources/items/materials/emberbloom/emberbloom.tscn" id="11_mw7kj"]
 [ext_resource type="PackedScene" uid="uid://cagm8krl38f62" path="res://assets/components/inventory/slot.tscn" id="11_uwstm"]
-[ext_resource type="PackedScene" uid="uid://caacw7dsrhjys" path="res://assets/farming/crafting_table/crafting_table.tscn" id="14_wdx02"]
+[ext_resource type="PackedScene" uid="uid://ivkhd5awrl2c" path="res://assets/resources/items/materials/nightmare_fruit/nightmare_fruit.tscn" id="12_tvttv"]
+[ext_resource type="PackedScene" uid="uid://caacw7dsrhjys" path="res://assets/farming/blocks/crafting_table/crafting_table.tscn" id="14_wdx02"]
 
 [node name="Farming" type="Node2D" unique_id=676931373 node_paths=PackedStringArray("item_held", "player")]
 script = ExtResource("1_8nwvy")
@@ -27,6 +28,7 @@ items = Dictionary[String, PackedScene]({
 "Everbloom": ExtResource("7_r648n"),
 "EverbloomSeeds": ExtResource("2_4tisi"),
 "HealingCrystal": ExtResource("9_s1gee"),
+"NightmareFruit": ExtResource("12_tvttv"),
 "SoulCrystal": ExtResource("6_r648n"),
 "Sword": ExtResource("5_s1gee"),
 "UnstableCrystal": ExtResource("10_wdx02"),

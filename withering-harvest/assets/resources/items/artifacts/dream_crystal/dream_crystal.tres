@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemResource" format=3 uid="uid://cspdc5fk8b1wn"]
+
+[ext_resource type="Script" uid="uid://cmqqyfbx8nrjh" path="res://assets/components/inventory/item_resource.gd" id="1_umddn"]
+[ext_resource type="Texture2D" uid="uid://b2cdmvw6u0550" path="res://assets/resources/items/artifacts/dream_crystal/dream_crystal.png" id="1_y2vpj"]
+
+[resource]
+script = ExtResource("1_umddn")
+name = "Dream Crystal"
+category = 1
+icon = ExtResource("1_y2vpj")
+metadata/_custom_type_script = "uid://cmqqyfbx8nrjh"

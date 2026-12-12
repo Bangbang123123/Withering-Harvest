@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="Recipe" format=3 uid="uid://cwkrsqmaq2mkj"]
 
-[ext_resource type="Script" uid="uid://bv41ymg4656d5" path="res://assets/farming/crafting_table/recipes/recipe.gd" id="1_bjpyg"]
+[ext_resource type="Script" uid="uid://bv41ymg4656d5" path="res://assets/farming/blocks/crafting_table/recipes/recipe.gd" id="1_bjpyg"]
 [ext_resource type="Resource" uid="uid://b6sqnp7d57c6w" path="res://assets/resources/items/materials/soul_crystal/soul_crystal.tres" id="1_yxt2b"]
 [ext_resource type="Resource" uid="uid://b52mmbpgch0up" path="res://assets/resources/items/materials/everbloom/everbloom.tres" id="2_m1m8u"]
 [ext_resource type="PackedScene" uid="uid://dtwea5vt6me2a" path="res://assets/resources/items/artifacts/healing_crystal/healing_crystal.tscn" id="3_muuev"]

@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dxi1fo33h17w"]
+
+[ext_resource type="Script" uid="uid://bwl6j8ceagvmw" path="res://assets/components/inventory/item.gd" id="1_riopv"]
+[ext_resource type="Resource" uid="uid://cspdc5fk8b1wn" path="res://assets/resources/items/artifacts/dream_crystal/dream_crystal.tres" id="2_p51yk"]
+
+[node name="DreamCrystal" type="Node2D" unique_id=2011731672]
+script = ExtResource("1_riopv")
+item_resource = ExtResource("2_p51yk")
+metadata/_custom_type_script = "uid://bwl6j8ceagvmw"
