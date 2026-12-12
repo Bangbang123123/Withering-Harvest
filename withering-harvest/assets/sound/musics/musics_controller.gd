@@ -67,8 +67,6 @@ func set_area(area: AreaEnum, fade: float = DEFAULT_FADE) -> void:
 	play_next(fade)
 
 
-## Toca uma música de evento por cima do ambiente.
-## Se resume = true, ao terminar volta para a música da área.
 func play_event(event: EventEnum, resume: bool = true, fade: float = 4) -> void:
 	assert(events.has(event), "No music event ")
 	resume_area = current_area if resume else AreaEnum.Empty
@@ -100,13 +98,12 @@ func _get_index() -> int:
 	return (track_index + 1) % playlist.size()
 
 
-# Só reage ao fim natural da música que está valendo (a antiga, em fade-out, é ignorada)
 func on_finished(player: AudioStreamPlayer) -> void:
 	if player != current: return
 
 	if event_playing:
 		if resume_area != AreaEnum.Empty:
-			set_area(resume_area) # _event_playing ainda é true, então não retorna cedo
+			set_area(resume_area)
 		else:
 			event_playing = false
 		return
