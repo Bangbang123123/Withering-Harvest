@@ -18,10 +18,10 @@ func activate() -> void:
 				elif charges == 3:
 					self.hotbar.selected_slot.item_held.item_resource.icon = halved_png
 					self.hotbar.selected_slot.update_view()
-				GlobalAudioComponent.play_sound("WateringcanWatering")
+				GlobalAudioComponent.play_sound(GlobalAudioComponent.AudiosEnum.WateringcanWatering)
 		elif closest_body is Water:
 			if charges == max_charges: return
 			charges = max_charges
 			self.hotbar.selected_slot.item_held.item_resource.icon = full_png
 			self.hotbar.selected_slot.update_view()
-			GlobalAudioComponent.play_sound("WateringcanFilling")
+			GlobalAudioComponent.play_sound(GlobalAudioComponent.AudiosEnum.WateringcanFilling)

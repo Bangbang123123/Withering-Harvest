@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cnf5i70mlwsye"
-path="res://.godot/imported/farm_block.png-f7a2fbe1a20db9b5916eea684421a888.ctex"
+uid="uid://dycb5d1e50ru"
+path="res://.godot/imported/farming_block_emberbloom.png-3fdd575f782fadc3a99f4e2971725559.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/farming/blocks/farm_block/farm_block.png"
-dest_files=["res://.godot/imported/farm_block.png-f7a2fbe1a20db9b5916eea684421a888.ctex"]
+source_file="res://assets/farming/blocks/farm_block/farming_block_emberbloom.png"
+dest_files=["res://.godot/imported/farming_block_emberbloom.png-3fdd575f782fadc3a99f4e2971725559.ctex"]
 
 [params]
 

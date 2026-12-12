@@ -17,6 +17,9 @@ func _ready() -> void:
 	spawn_new_room(Vector2(2496,704))
 	
 	connect_farm_blocks.call_deferred()
+	
+	GlobalAudioComponent.musics.set_area(GlobalAudioComponent.musics.AreaEnum.Farm)
+	
 
 func connect_farm_blocks() -> void:
 	for i in $Systems/TileMapLayer.get_children():

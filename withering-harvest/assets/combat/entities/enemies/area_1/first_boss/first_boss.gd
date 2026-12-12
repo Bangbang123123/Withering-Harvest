@@ -54,7 +54,7 @@ func attack_1() -> void:
 	await animation_player.animation_finished
 	attack_cooldown.start(2.0)
 	in_attack = false
-func play_attack_1_sound() -> void: GlobalAudioComponent.play_sound("GolemBossGroundPunch")
+func play_attack_1_sound() -> void: GlobalAudioComponent.play_sound(GlobalAudioComponent.AudiosEnum.GolemBossGroundPunch)
 
 
 func attack_1_action() -> void:
@@ -132,5 +132,5 @@ func death() -> void:
 		
 		animation_player.play(&"death")
 		await get_tree().create_timer(1.0).timeout
-		GlobalAudioComponent.play_sound("Death")
+		GlobalAudioComponent.play_sound(GlobalAudioComponent.AudiosEnum.Death)
 		await animation_player.animation_finished

@@ -28,8 +28,14 @@ func interact(item: ItemResource) -> bool:
 	if state == FarmState.EMPTY and item and item.category == ItemResource.Category.CULTIVE:
 		texture.frame = 1
 		state = FarmState.PLANTED
-		GlobalAudioComponent.play_sound("Planting")
+		GlobalAudioComponent.play_sound(GlobalAudioComponent.AudiosEnum.Planting)
 		seed_planted = item.name
+		
+		match seed_planted:
+			"Everbloom Seeds":
+				texture.texture = load("res://assets/farming/blocks/farm_block/farming_block_everbloom.png")
+			"Emberbloom Seeds":
+				texture.texture = load("res://assets/farming/blocks/farm_block/farming_block_emberbloom.png")
 		return true
 	elif state == FarmState.READY:
 		texture.frame = 0
@@ -41,7 +47,7 @@ func interact(item: ItemResource) -> bool:
 			"Emberbloom Seeds":
 				world.create_item_drop("Emberbloom",5,global_position)
 				world.create_item_drop("EmberbloomSeeds",1,global_position)
-		GlobalAudioComponent.play_sound("Harvest")
+		GlobalAudioComponent.play_sound(GlobalAudioComponent.AudiosEnum.Harvest)
 		return true
 	elif state == FarmState.PLANTED and item == watering_can.item_resource:
 		state = FarmState.WATERED

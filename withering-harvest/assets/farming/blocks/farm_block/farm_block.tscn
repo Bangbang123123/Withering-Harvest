@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://elq3g71t5i2n"]
 
 [ext_resource type="Script" uid="uid://dg2j0i2c4agge" path="res://assets/farming/blocks/farm_block/farm_block.gd" id="1_0ue4d"]
-[ext_resource type="PackedScene" uid="uid://d0k5pamcvy48" path="res://assets/resources/items/materials/everbloom/everbloom.tscn" id="2_cukwt"]
 [ext_resource type="Texture2D" uid="uid://sgou3mcbgnvd" path="res://assets/farming/blocks/farm_block/farming_block_everbloom.png" id="2_xom4u"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pvnrs"]
@@ -10,7 +9,6 @@ size = Vector2(64, 64)
 [node name="Farm Block" type="Area2D" unique_id=46496588 node_paths=PackedStringArray("texture")]
 script = ExtResource("1_0ue4d")
 texture = NodePath("Sprite2D")
-everbloom = ExtResource("2_cukwt")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=959840323]
 position = Vector2(1.9073486e-06, -1.9073486e-06)

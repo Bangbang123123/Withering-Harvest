@@ -62,7 +62,7 @@ func hit(source:Projectile) -> void:
 	if !state_machine.test_state(states.DEATH):
 		if state_machine.current_state is DefenseState and state_machine.current_state.defense_current_time <= parry_window:
 			source.hit()
-			GlobalAudioComponent.play_sound("Parry")
+			GlobalAudioComponent.play_sound(GlobalAudioComponent.AudiosEnum.Parry)
 			state_machine.change_state(states.IDLE)
 		elif !state_machine.test_state(states.DASH):
 			battle_stats.health -= source.damage
@@ -71,7 +71,8 @@ func death() -> void:
 	if !state_machine.test_state(states.DEATH):
 		state_machine.change_state(states.DEATH)
 		$ProgressBar.visible = false
-		GlobalAudioComponent.play_sound("Death")
+		GlobalAudioComponent.play_sound(GlobalAudioComponent.AudiosEnum.Death)
+		GlobalAudioComponent.musics.play_event(GlobalAudioComponent.musics.EventEnum.Death)
 
 func update_item_hotbar(slot:StringName) -> void:
 	hotbar.update_item(slot)

@@ -7,7 +7,7 @@ class_name SwordWeapon extends NormalComboWeapon
 func normal_attack(combo:int) -> void:
 	hotbar.item_action.emit()
 	
-	GlobalAudioComponent.play_sound("NormalAttack")
+	GlobalAudioComponent.play_sound(GlobalAudioComponent.AudiosEnum.NormalAttack)
 	
 	# Combo stacks
 	var total_damage:float = player.battle_stats.attack_base
