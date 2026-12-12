@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cpnaphvre7kl3" path="res://assets/components/inventory/inventory.gd" id="1_cy8jd"]
 [ext_resource type="PackedScene" uid="uid://cagm8krl38f62" path="res://assets/components/inventory/slot.tscn" id="1_n0wbs"]
 [ext_resource type="PackedScene" uid="uid://dei8fh1qtlj7p" path="res://assets/components/inventory/hotbar_slot.tscn" id="3_tlpi5"]
+[ext_resource type="Script" uid="uid://b3apwqqpqjr4t" path="res://assets/components/inventory/trash_slot.gd" id="4_3o8k0"]
 
 [node name="Inventory" type="GridContainer" unique_id=1123465473]
 anchors_preset = 15
@@ -44,3 +45,7 @@ slot_category = 2
 layout_mode = 2
 focus_mode = 0
 slot_category = 1
+
+[node name="TrashSlot" parent="." unique_id=1057675006 instance=ExtResource("1_n0wbs")]
+layout_mode = 2
+script = ExtResource("4_3o8k0")
