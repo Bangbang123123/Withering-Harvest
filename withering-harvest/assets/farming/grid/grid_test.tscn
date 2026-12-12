@@ -68,6 +68,7 @@ text = "Exit"
 
 [node name="ItemHeld" parent="Control" unique_id=1026105040 instance=ExtResource("11_uwstm")]
 mouse_filter = 2
+empty_slot = null
 
 [node name="Chest" parent="." unique_id=395166272 node_paths=PackedStringArray("world") instance=ExtResource("11_4tisi")]
 position = Vector2(1414, 417)
