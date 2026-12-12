@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemResource" format=3 uid="uid://7drd8k4x2epw"]
+
+[ext_resource type="Script" uid="uid://cmqqyfbx8nrjh" path="res://assets/components/inventory/item_resource.gd" id="1_63rac"]
+[ext_resource type="Texture2D" uid="uid://bdxgpcl3hl3f2" path="res://assets/resources/items/materials/nightmare_fruit/nightmare_fruit.png" id="1_l653l"]
+
+[resource]
+script = ExtResource("1_63rac")
+name = "Nightmare Fruit"
+category = 2
+icon = ExtResource("1_l653l")
+metadata/_custom_type_script = "uid://cmqqyfbx8nrjh"

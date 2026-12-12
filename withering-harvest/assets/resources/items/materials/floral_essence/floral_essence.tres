@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemResource" format=3 uid="uid://dgh55gdyc08k2"]
+
+[ext_resource type="Texture2D" uid="uid://c4ian6oleesbf" path="res://assets/resources/items/materials/floral_essence/floral_essence.png" id="1_7nh2g"]
+[ext_resource type="Script" uid="uid://cmqqyfbx8nrjh" path="res://assets/components/inventory/item_resource.gd" id="1_djjlo"]
+
+[resource]
+script = ExtResource("1_djjlo")
+name = "Floral Essence"
+icon = ExtResource("1_7nh2g")
+metadata/_custom_type_script = "uid://cmqqyfbx8nrjh"

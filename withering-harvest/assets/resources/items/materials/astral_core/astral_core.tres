@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemResource" format=3 uid="uid://braxmijvvbeuq"]
+
+[ext_resource type="Script" uid="uid://cmqqyfbx8nrjh" path="res://assets/components/inventory/item_resource.gd" id="1_d08gj"]
+[ext_resource type="Texture2D" uid="uid://dr36kwrqdso3u" path="res://assets/resources/items/materials/astral_core/astral_core.png" id="1_nmbj0"]
+
+[resource]
+script = ExtResource("1_d08gj")
+name = "AstralCore"
+category = 2
+icon = ExtResource("1_nmbj0")
+metadata/_custom_type_script = "uid://cmqqyfbx8nrjh"

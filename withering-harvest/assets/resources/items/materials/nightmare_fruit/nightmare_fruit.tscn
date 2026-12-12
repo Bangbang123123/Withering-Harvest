@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://ivkhd5awrl2c"]
+
+[ext_resource type="Script" uid="uid://bwl6j8ceagvmw" path="res://assets/components/inventory/item.gd" id="1_rphvv"]
+[ext_resource type="Resource" uid="uid://7drd8k4x2epw" path="res://assets/resources/items/materials/nightmare_fruit/nightmare_fruit.tres" id="2_pr2wc"]
+
+[node name="NightmareFruit" type="Node2D" unique_id=38667099]
+script = ExtResource("1_rphvv")
+item_resource = ExtResource("2_pr2wc")
+metadata/_custom_type_script = "uid://bwl6j8ceagvmw"

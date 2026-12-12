@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://4s1mri7d47eo"]
+
+[ext_resource type="Script" uid="uid://bwl6j8ceagvmw" path="res://assets/components/inventory/item.gd" id="1_rfmgq"]
+[ext_resource type="Resource" uid="uid://braxmijvvbeuq" path="res://assets/resources/items/materials/astral_core/astral_core.tres" id="2_vnm80"]
+
+[node name="AstralCore" type="Node2D" unique_id=1297776039]
+script = ExtResource("1_rfmgq")
+item_resource = ExtResource("2_vnm80")
+metadata/_custom_type_script = "uid://bwl6j8ceagvmw"

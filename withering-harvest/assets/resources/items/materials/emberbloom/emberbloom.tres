@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemResource" format=3 uid="uid://dgxxrjrs8vk2b"]
+
+[ext_resource type="Texture2D" uid="uid://c6fksticivami" path="res://assets/resources/items/materials/emberbloom/emberbloom.png" id="1_gixja"]
+[ext_resource type="Script" uid="uid://cmqqyfbx8nrjh" path="res://assets/components/inventory/item_resource.gd" id="1_lg7v8"]
+
+[resource]
+script = ExtResource("1_lg7v8")
+name = "Emberbloom"
+category = 2
+icon = ExtResource("1_gixja")
+metadata/_custom_type_script = "uid://cmqqyfbx8nrjh"

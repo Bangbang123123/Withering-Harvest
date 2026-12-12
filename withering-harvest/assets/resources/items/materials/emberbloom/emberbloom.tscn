@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://ws1hflsslo48"]
+
+[ext_resource type="Script" uid="uid://bwl6j8ceagvmw" path="res://assets/components/inventory/item.gd" id="1_0qddg"]
+[ext_resource type="Resource" uid="uid://dgxxrjrs8vk2b" path="res://assets/resources/items/materials/emberbloom/emberbloom.tres" id="2_23akg"]
+
+[node name="Emberbloom" type="Node2D" unique_id=598296987]
+script = ExtResource("1_0qddg")
+item_resource = ExtResource("2_23akg")
+metadata/_custom_type_script = "uid://bwl6j8ceagvmw"
