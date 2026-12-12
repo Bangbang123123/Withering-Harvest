@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://chgb8thw74t0s"
-path="res://.godot/imported/item_3.png-fc628829baa8191bcccfa5151ba9621e.ctex"
+uid="uid://bdxgpcl3hl3f2"
+path="res://.godot/imported/nightmare_fruit.png-3520e819dec9a2e94f24950ca053f732.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://_unused/not_items_yet/item_3.png"
-dest_files=["res://.godot/imported/item_3.png-fc628829baa8191bcccfa5151ba9621e.ctex"]
+source_file="res://assets/resources/items/materials/nightmare_fruit/nightmare_fruit.png"
+dest_files=["res://.godot/imported/nightmare_fruit.png-3520e819dec9a2e94f24950ca053f732.ctex"]
 
 [params]
 

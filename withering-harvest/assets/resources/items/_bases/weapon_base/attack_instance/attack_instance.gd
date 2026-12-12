@@ -4,7 +4,7 @@ signal attack_hit(target:Node2D)
 
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 var damage:float
-var speed:float
+var speed:float = 1
 
 func _ready() -> void:
 	animation_player.play("slash")

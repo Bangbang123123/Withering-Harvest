@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://ibbdmr0qmq0y"]
+
+[ext_resource type="Script" uid="uid://bwl6j8ceagvmw" path="res://assets/components/inventory/item.gd" id="1_87pfk"]
+[ext_resource type="Resource" uid="uid://yclplugguxrn" path="res://assets/resources/items/artifacts/unstable_crystal/unstable_crystal.tres" id="2_nm7vm"]
+[ext_resource type="Script" uid="uid://lstfd1r2kgqn" path="res://assets/resources/items/artifacts/unstable_crystal/unstable_crystal.gd" id="3_sid81"]
+[ext_resource type="PackedScene" uid="uid://bb62758fad45k" path="res://assets/resources/items/artifacts/unstable_crystal/projectile/unstable_crystal_explosion.tscn" id="4_nm7vm"]
+
+[node name="UnstableCrystal" type="Node2D" unique_id=1587084147 node_paths=PackedStringArray("item_logic")]
+script = ExtResource("1_87pfk")
+item_resource = ExtResource("2_nm7vm")
+item_logic = NodePath("UnstableCrystal")
+metadata/_custom_type_script = "uid://bwl6j8ceagvmw"
+
+[node name="UnstableCrystal" type="Node2D" parent="." unique_id=1997217349 node_paths=PackedStringArray("boom_time", "cooldown")]
+script = ExtResource("3_sid81")
+explosion = ExtResource("4_nm7vm")
+boom_time = NodePath("BoomTime")
+cooldown = NodePath("Cooldown")
+metadata/_custom_type_script = "uid://lstfd1r2kgqn"
+
+[node name="BoomTime" type="Timer" parent="UnstableCrystal" unique_id=1275591741]
+wait_time = 10.0
+
+[node name="Cooldown" type="Timer" parent="UnstableCrystal" unique_id=1005870519]
+
+[connection signal="timeout" from="UnstableCrystal/BoomTime" to="UnstableCrystal" method="_on_boom_time_timeout"]

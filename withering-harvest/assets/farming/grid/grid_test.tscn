@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://dfucxipgxddwf" path="res://assets/resources/items/materials/soul_crystal/soul_crystal.tscn" id="6_r648n"]
 [ext_resource type="PackedScene" uid="uid://d0k5pamcvy48" path="res://assets/resources/items/materials/everbloom/everbloom.tscn" id="7_r648n"]
 [ext_resource type="PackedScene" uid="uid://dtwea5vt6me2a" path="res://assets/resources/items/artifacts/healing_crystal/healing_crystal.tscn" id="9_s1gee"]
+[ext_resource type="PackedScene" uid="uid://ibbdmr0qmq0y" path="res://assets/resources/items/artifacts/unstable_crystal/unstable_crystal.tscn" id="10_wdx02"]
 [ext_resource type="PackedScene" uid="uid://dghoe6hi2u223" path="res://assets/farming/blocks/chest/chest.tscn" id="11_4tisi"]
 [ext_resource type="PackedScene" uid="uid://cagm8krl38f62" path="res://assets/components/inventory/slot.tscn" id="11_uwstm"]
 [ext_resource type="PackedScene" uid="uid://caacw7dsrhjys" path="res://assets/farming/crafting_table/crafting_table.tscn" id="14_wdx02"]
@@ -26,6 +27,7 @@ items = Dictionary[String, PackedScene]({
 "HealingCrystal": ExtResource("9_s1gee"),
 "SoulCrystal": ExtResource("6_r648n"),
 "Sword": ExtResource("5_s1gee"),
+"UnstableCrystal": ExtResource("10_wdx02"),
 "WateringCan": ExtResource("3_uwstm")
 })
 player = NodePath("Player")

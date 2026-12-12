@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bqfawrkgcrhjv"]
+
+[ext_resource type="Script" uid="uid://djnyhiddkvi6t" path="res://assets/combat/rooms/room_logic/room_manager.gd" id="1_joolh"]
+
+[node name="RoomManager" type="Node2D" unique_id=1938895781]
+script = ExtResource("1_joolh")

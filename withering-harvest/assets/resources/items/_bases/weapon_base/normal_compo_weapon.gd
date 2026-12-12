@@ -1,5 +1,6 @@
 @abstract class_name NormalComboWeapon extends UsableItem
 
+@export var hotbar:HotbarComponent
 @export var max_combo:int
 var input_buffer:float = 0
 var current_combo:int = 0

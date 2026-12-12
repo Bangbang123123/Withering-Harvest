@@ -5,6 +5,7 @@ class_name HotbarComponent extends Node2D
 @export var interact_box:Area2D
 @export var player_state_machine:AnimatedStateMachine
 var active:bool = true
+@warning_ignore("unused_signal") signal item_action
 
 # List of all items stored
 @export var slot_list:Dictionary[String,HotbarSlot] = {

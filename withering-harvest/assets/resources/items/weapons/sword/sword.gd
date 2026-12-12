@@ -5,6 +5,8 @@ class_name SwordWeapon extends NormalComboWeapon
 @export var player:Player
 
 func normal_attack(combo:int) -> void:
+	hotbar.item_action.emit()
+	
 	# Combo stacks
 	var total_damage:float = player.battle_stats.attack_base
 	var speed:float = player.battle_stats.attack_speed

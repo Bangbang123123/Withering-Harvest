@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ch2kd4pfbk13c"
-path="res://.godot/imported/flamebloom.png-b796955311fc604706ecb0457eedbbd2.ctex"
+uid="uid://chgb8thw74t0s"
+path="res://.godot/imported/unstable_crystal.png-4b39da1c6bc57ef1a3ebb8530089e28b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://_unused/not_items_yet/flamebloom.png"
-dest_files=["res://.godot/imported/flamebloom.png-b796955311fc604706ecb0457eedbbd2.ctex"]
+source_file="res://assets/resources/items/artifacts/unstable_crystal/unstable_crystal.png"
+dest_files=["res://.godot/imported/unstable_crystal.png-4b39da1c6bc57ef1a3ebb8530089e28b.ctex"]
 
 [params]
 

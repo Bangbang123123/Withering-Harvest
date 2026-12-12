@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemResource" format=3 uid="uid://yclplugguxrn"]
+
+[ext_resource type="Texture2D" uid="uid://chgb8thw74t0s" path="res://assets/resources/items/artifacts/unstable_crystal/unstable_crystal.png" id="1_7hi5r"]
+[ext_resource type="Script" uid="uid://cmqqyfbx8nrjh" path="res://assets/components/inventory/item_resource.gd" id="1_r20l8"]
+
+[resource]
+script = ExtResource("1_r20l8")
+name = "Unstable Crystal"
+category = 1
+icon = ExtResource("1_7hi5r")
+metadata/_custom_type_script = "uid://cmqqyfbx8nrjh"
