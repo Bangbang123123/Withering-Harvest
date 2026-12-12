@@ -10,6 +10,7 @@ func _ready() -> void:
 	create_item_drop(&"SoulCrystal", 2, Vector2.ZERO)
 	create_item_drop(&"Emberbloom", 2, Vector2.ZERO)
 	create_item_drop(&"NightmareFruit", 2, Vector2.ZERO)
+	create_item_drop(&"AstralCore", 2, Vector2.ZERO)
 	
 	spawn_new_room(Vector2(2496,704))
 	

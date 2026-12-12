@@ -16,6 +16,7 @@
 [ext_resource type="PackedScene" uid="uid://ws1hflsslo48" path="res://assets/resources/items/materials/emberbloom/emberbloom.tscn" id="11_mw7kj"]
 [ext_resource type="PackedScene" uid="uid://cagm8krl38f62" path="res://assets/components/inventory/slot.tscn" id="11_uwstm"]
 [ext_resource type="PackedScene" uid="uid://ivkhd5awrl2c" path="res://assets/resources/items/materials/nightmare_fruit/nightmare_fruit.tscn" id="12_tvttv"]
+[ext_resource type="PackedScene" uid="uid://4s1mri7d47eo" path="res://assets/resources/items/materials/astral_core/astral_core.tscn" id="13_6ooml"]
 [ext_resource type="PackedScene" uid="uid://caacw7dsrhjys" path="res://assets/farming/blocks/crafting_table/crafting_table.tscn" id="14_wdx02"]
 [ext_resource type="PackedScene" uid="uid://ctr07dwqq78hv" path="res://assets/farming/blocks/alchemy_table/alchemy_table.tscn" id="18_s7agf"]
 
@@ -25,6 +26,7 @@ room1 = ExtResource("4_7k714")
 item_prefab = ExtResource("2_7k714")
 item_held = NodePath("Control/ItemHeld")
 items = Dictionary[String, PackedScene]({
+"AstralCore": ExtResource("13_6ooml"),
 "Emberbloom": ExtResource("11_mw7kj"),
 "Everbloom": ExtResource("7_r648n"),
 "EverbloomSeeds": ExtResource("2_4tisi"),
