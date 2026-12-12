@@ -17,6 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://cagm8krl38f62" path="res://assets/components/inventory/slot.tscn" id="11_uwstm"]
 [ext_resource type="PackedScene" uid="uid://ivkhd5awrl2c" path="res://assets/resources/items/materials/nightmare_fruit/nightmare_fruit.tscn" id="12_tvttv"]
 [ext_resource type="PackedScene" uid="uid://caacw7dsrhjys" path="res://assets/farming/blocks/crafting_table/crafting_table.tscn" id="14_wdx02"]
+[ext_resource type="PackedScene" uid="uid://ctr07dwqq78hv" path="res://assets/farming/blocks/alchemy_table/alchemy_table.tscn" id="18_s7agf"]
 
 [node name="Farming" type="Node2D" unique_id=676931373 node_paths=PackedStringArray("item_held", "player")]
 script = ExtResource("1_8nwvy")
@@ -78,6 +79,10 @@ world = NodePath("..")
 
 [node name="CraftingTable" parent="." unique_id=354743580 node_paths=PackedStringArray("world") instance=ExtResource("14_wdx02")]
 position = Vector2(622, 688)
+world = NodePath("..")
+
+[node name="AlchemyTable" parent="." unique_id=487206637 node_paths=PackedStringArray("world") instance=ExtResource("18_s7agf")]
+position = Vector2(1059, 774)
 world = NodePath("..")
 
 [editable path="Player"]

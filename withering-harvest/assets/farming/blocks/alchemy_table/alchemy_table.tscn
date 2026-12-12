@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://ctr07dwqq78hv"]
+
+[ext_resource type="Script" uid="uid://b5si1wlnkfcjo" path="res://assets/farming/blocks/alchemy_table/alchemy_table.gd" id="1_grnkk"]
+[ext_resource type="Script" uid="uid://b4hw8sg6tqvfr" path="res://assets/farming/blocks/alchemy_table/recipes/alchemy_recipes.gd" id="2_wpe25"]
+[ext_resource type="Resource" uid="uid://d137d8soy0kws" path="res://assets/farming/blocks/alchemy_table/recipes/floral_essence_recipe.tres" id="3_gf1w8"]
+[ext_resource type="PackedScene" uid="uid://cagm8krl38f62" path="res://assets/components/inventory/slot.tscn" id="4_wpe25"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q2kde"]
+
+[node name="AlchemyTable" type="Area2D" unique_id=487206637 node_paths=PackedStringArray("slot_a", "slot_b", "slot_c", "slot_d", "slot_result", "ui")]
+script = ExtResource("1_grnkk")
+slot_a = NodePath("UI/slot_a")
+slot_b = NodePath("UI/slot_b")
+slot_c = NodePath("UI/slot_c")
+slot_d = NodePath("UI/slot_d")
+slot_result = NodePath("UI/slot_result")
+ui = NodePath("UI")
+recipes = Array[ExtResource("2_wpe25")]([ExtResource("3_gf1w8")])
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=586999755]
+shape = SubResource("RectangleShape2D_q2kde")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=823565547]
+
+[node name="UI" type="HBoxContainer" parent="." unique_id=388005352]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="slot_a" parent="UI" unique_id=1026105040 instance=ExtResource("4_wpe25")]
+layout_mode = 2
+
+[node name="slot_b" parent="UI" unique_id=2066615370 instance=ExtResource("4_wpe25")]
+layout_mode = 2
+
+[node name="slot_c" parent="UI" unique_id=14658114 instance=ExtResource("4_wpe25")]
+layout_mode = 2
+
+[node name="slot_d" parent="UI" unique_id=1302899810 instance=ExtResource("4_wpe25")]
+layout_mode = 2
+
+[node name="slot_result" parent="UI" unique_id=2056586005 instance=ExtResource("4_wpe25")]
+layout_mode = 2

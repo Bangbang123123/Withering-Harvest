@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AlchemyRecipes" format=3 uid="uid://d137d8soy0kws"]
+
+[ext_resource type="Script" uid="uid://b4hw8sg6tqvfr" path="res://assets/farming/blocks/alchemy_table/recipes/alchemy_recipes.gd" id="1_8dmrt"]
+[ext_resource type="Resource" uid="uid://7drd8k4x2epw" path="res://assets/resources/items/materials/nightmare_fruit/nightmare_fruit.tres" id="1_c4cw5"]
+[ext_resource type="Resource" uid="uid://braxmijvvbeuq" path="res://assets/resources/items/materials/astral_core/astral_core.tres" id="1_lvtmu"]
+[ext_resource type="Resource" uid="uid://b52mmbpgch0up" path="res://assets/resources/items/materials/everbloom/everbloom.tres" id="2_haqeb"]
+[ext_resource type="Resource" uid="uid://dgxxrjrs8vk2b" path="res://assets/resources/items/materials/emberbloom/emberbloom.tres" id="3_2o1e2"]
+[ext_resource type="PackedScene" uid="uid://fvg51ibh4hp7" path="res://assets/resources/items/materials/floral_essence/floral_essence.tscn" id="5_hksnm"]
+
+[resource]
+script = ExtResource("1_8dmrt")
+ingredient_a = ExtResource("1_lvtmu")
+ingredient_b = ExtResource("2_haqeb")
+ingredient_c = ExtResource("3_2o1e2")
+ingredient_d = ExtResource("1_c4cw5")
+result = ExtResource("5_hksnm")
+metadata/_custom_type_script = "uid://b4hw8sg6tqvfr"
