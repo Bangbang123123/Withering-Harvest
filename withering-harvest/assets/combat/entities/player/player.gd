@@ -74,7 +74,8 @@ func death() -> void:
 		state_machine.change_state(states.DEATH)
 		$ProgressBar.visible = false
 		GlobalAudioComponent.play_sound(GlobalAudioComponent.AudiosEnum.Death)
-		GlobalAudioComponent.musics.play_event(GlobalAudioComponent.musics.EventEnum.Death)
+		GlobalAudioComponent.musics.set_scene(GlobalAudioComponent.musics.SceneEnum.Death)
+		$DeathFade.close(self)
 
 # Connection functions
 func update_item_hotbar(slot:StringName) -> void:

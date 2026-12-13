@@ -4,6 +4,7 @@ var audio_player: AudioStreamPlayer
 var playback: AudioStreamPlaybackPolyphonic
 var playing: Dictionary[AudiosEnum, Array] = {}
 var musics:MusicController
+
 enum AudiosEnum {
 	CrystalBossSpawn,
 	GolemBossGroundPunch,
@@ -15,7 +16,6 @@ enum AudiosEnum {
 	NormalAttack,
 	Parry
 }
-
 
 @export var audios:Dictionary[AudiosEnum,AudioStream] = {
 	# SFX

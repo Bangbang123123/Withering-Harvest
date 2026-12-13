@@ -18,7 +18,7 @@ func _ready() -> void:
 	
 	connect_farm_blocks.call_deferred()
 	
-	GlobalAudioComponent.musics.set_area(GlobalAudioComponent.musics.AreaEnum.Farm)
+	GlobalAudioComponent.musics.set_scene(GlobalAudioComponent.musics.SceneEnum.Farm)
 	
 
 func connect_farm_blocks() -> void:

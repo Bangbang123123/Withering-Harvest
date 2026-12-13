@@ -20,7 +20,7 @@ func _ready() -> void:
 			add_child(room)
 			room.activate_room(false)
 	activate_start_room(world.player)
-	GlobalAudioComponent.musics.set_area(MusicController.AreaEnum.Combat)
+	GlobalAudioComponent.musics.set_scene(MusicController.SceneEnum.Combat)
 
 # Activation of rooms
 func activate_start_room(player: Node2D) -> void:

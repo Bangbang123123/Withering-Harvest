@@ -11,8 +11,10 @@
 [ext_resource type="Script" uid="uid://coa48vvs3r1h8" path="res://assets/components/hotbar/hotbar_component.gd" id="12_sxrry"]
 [ext_resource type="Script" uid="uid://bh3j8k2yj44bg" path="res://assets/combat/entities/player/states/death_state.gd" id="12_x24e2"]
 [ext_resource type="Script" uid="uid://0c8swbsygqtv" path="res://assets/combat/entities/player/states/defense_state.gd" id="13_x24e2"]
+[ext_resource type="Script" uid="uid://clwbm2cr8op60" path="res://assets/combat/entities/player/death_fade/death_fade.gd" id="14_at11e"]
 [ext_resource type="PackedScene" uid="uid://cuji2aqtjym4m" path="res://assets/components/inventory/inventory.tscn" id="14_iaai1"]
 [ext_resource type="Script" uid="uid://byq1qtrv8756" path="res://assets/combat/entities/player/states/move_state.gd" id="14_x2i0v"]
+[ext_resource type="Shader" uid="uid://br28olct3541v" path="res://assets/combat/entities/player/death_fade/death_fade.gdshader" id="15_hmomf"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_orpkk"]
 size = Vector2(33, 36)
@@ -189,7 +191,15 @@ _data = {
 [sub_resource type="CircleShape2D" id="CircleShape2D_hmomf"]
 radius = 110.29053
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hmomf"]
+shader = ExtResource("15_hmomf")
+shader_parameter/center = Vector2(0.5, 0.5)
+shader_parameter/radius = 2.5
+shader_parameter/softness = 0.08
+shader_parameter/fade_color = Color(0, 0, 0, 1)
+
 [node name="Player" type="CharacterBody2D" unique_id=485751000 node_paths=PackedStringArray("hotbar", "inventory", "state_machine", "interact_box", "battle_stats")]
+z_index = 5
 collision_layer = 2
 script = ExtResource("1_o82ep")
 hotbar = NodePath("HotbarComponent")
@@ -307,7 +317,16 @@ monitorable = false
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractBox" unique_id=1524991163]
 shape = SubResource("CircleShape2D_hmomf")
 
-[node name="DeathFade" type="CanvasLayer" parent="." unique_id=958011832]
-layer = 6
+[node name="DeathFade" type="Node2D" parent="." unique_id=342565039 node_paths=PackedStringArray("rect")]
+z_as_relative = false
+script = ExtResource("14_at11e")
+rect = NodePath("ColorRect")
+max_radius = 1.2
+
+[node name="ColorRect" type="ColorRect" parent="DeathFade" unique_id=270049738]
+material = SubResource("ShaderMaterial_hmomf")
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
 
 [editable path="CanvasLayer/Inventory"]
