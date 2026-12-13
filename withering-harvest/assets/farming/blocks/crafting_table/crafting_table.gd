@@ -21,13 +21,48 @@ func _ready() -> void:
 	slot_a.item_changed.connect(load_result)
 	slot_b.item_changed.connect(load_result)
 	
+	if world.player:
+		world.player.hotbar.interact_box.area_exited.connect(on_area_exited)
+	
 	load_result()
+
+func on_area_exited(area: Area2D) -> void:
+	if area == self and ui.visible:
+		close_ui()
+
+func close_ui() -> void:
+	ui.visible = false
+	world.player.inventory.visible = false
+	return_items()
+
+func return_items() -> void:
+	for slot in [slot_a, slot_b]:
+		var item: Item = slot.item_held
+		if !item: continue
+		slot.update_item(null)
+		
+		var added: int = world.player.collect_item(item)
+		if added >= item.quantity:
+			item.queue_free()
+		else:
+			item.quantity -= added
+			drop_item(item)
+			
+func drop_item(item: Item) -> void:
+	var drop: ItemDrop = world.item_prefab.instantiate()
+	drop.item = item
+	drop.global_position = global_position
+	world.add_child(drop)
 
 func is_interactible(_item: ItemResource) -> bool:
 	return true
 
 func interact(_item: ItemResource) -> bool:
-	ui.visible = !ui.visible
+	if ui.visible:
+		close_ui()
+	else:
+		ui.visible = true
+		world.player.inventory.visible = true
 	return true
 
 func slot_exchange(origin:Slot,destiny:Slot) -> void:
