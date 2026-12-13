@@ -1,4 +1,4 @@
-class_name Floating3Flower extends Enemy
+extends Enemy
 
 @export var projectile_scene: PackedScene
 @export var attack_cooldown: Timer

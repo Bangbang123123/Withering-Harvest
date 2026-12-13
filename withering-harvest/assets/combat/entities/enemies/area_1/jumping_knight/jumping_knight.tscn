@@ -1,0 +1,137 @@
+[gd_scene format=3 uid="uid://b07wriv5i2vci"]
+
+[ext_resource type="Script" uid="uid://dcx4fet6byhc0" path="res://assets/combat/entities/enemies/area_1/jumping_knight/jumping_knight.gd" id="1_6arfd"]
+[ext_resource type="Texture2D" uid="uid://deoh1a60gktya" path="res://assets/combat/entities/enemies/area_1/jumping_knight/jumping_knight.png" id="2_6arfd"]
+[ext_resource type="Script" uid="uid://b7dim26fsiywx" path="res://assets/components/battle_stats.gd" id="3_2yw3j"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_lvjso"]
+radius = 26.0
+
+[sub_resource type="Animation" id="Animation_6arfd"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_wqba6"]
+resource_name = "death"
+length = 0.625
+step = 0.125
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.25, 0.375, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [10, 11, 12, 13, 14]
+}
+
+[sub_resource type="Animation" id="Animation_2yw3j"]
+resource_name = "idle"
+loop_mode = 1
+step = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="Animation" id="Animation_lvjso"]
+resource_name = "jump"
+length = 1.5
+step = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [4, 5, 6, 7]
+}
+
+[sub_resource type="Animation" id="Animation_gfwnn"]
+resource_name = "land"
+length = 0.375
+step = 0.125
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.25),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [8, 9, 10]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_lvjso"]
+_data = {
+&"RESET": SubResource("Animation_6arfd"),
+&"death": SubResource("Animation_wqba6"),
+&"idle": SubResource("Animation_2yw3j"),
+&"jump": SubResource("Animation_lvjso"),
+&"land": SubResource("Animation_gfwnn")
+}
+
+[node name="JumpingKnight" type="CharacterBody2D" unique_id=1866672967 node_paths=PackedStringArray("attack_cooldown", "animation_player", "battle_stats")]
+collision_layer = 4
+collision_mask = 9
+script = ExtResource("1_6arfd")
+attack_cooldown = NodePath("Timer")
+animation_player = NodePath("AnimationPlayer")
+battle_stats = NodePath("BattleStats")
+metadata/_custom_type_script = "uid://by0ke80lf4m6t"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1572756421]
+texture = ExtResource("2_6arfd")
+hframes = 4
+vframes = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=927146176]
+position = Vector2(0, 13)
+shape = SubResource("CircleShape2D_lvjso")
+
+[node name="BattleStats" type="Node" parent="." unique_id=88627594]
+script = ExtResource("3_2yw3j")
+max_health = 5.0
+health = 5.0
+attack_speed = 1.0
+metadata/_custom_type_script = "uid://b7dim26fsiywx"
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=1609444462]
+offset_left = -57.0
+offset_top = -62.0
+offset_right = 58.0
+offset_bottom = -35.0
+
+[node name="Timer" type="Timer" parent="." unique_id=1793575708]
+one_shot = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1901258647]
+libraries/ = SubResource("AnimationLibrary_lvjso")

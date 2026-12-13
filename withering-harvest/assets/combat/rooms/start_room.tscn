@@ -12,7 +12,7 @@ tile_map_data = PackedByteArray("AAAAAAAAAgAEAAUAAAAAAAEAAgAEAAUAAAAAAAIAAgAEAAU
 tile_set = ExtResource("2_2t8f6")
 
 [node name="Entities" type="TileMapLayer" parent="." unique_id=1486527846]
-tile_map_data = PackedByteArray("AAAFAAYAAQAAAAAAAwAFAAkAAQAAAAAAAwAJAAoAAQAAAAAABQAKAAQAAQAAAAAABQA=")
+tile_map_data = PackedByteArray("AAAKAAYAAQAAAAAABgA=")
 tile_set = ExtResource("2_2t8f6")
 
 [node name="Doors" type="Node2D" parent="." unique_id=1661011370]
