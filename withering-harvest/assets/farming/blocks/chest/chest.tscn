@@ -17,6 +17,7 @@ texture = ExtResource("2_dh4ce")
 
 [node name="Storage" parent="." unique_id=1453769232 instance=ExtResource("3_kmfxm")]
 visible = false
+z_as_relative = false
 offset_left = -100.0
 offset_top = -105.0
 offset_right = 100.0

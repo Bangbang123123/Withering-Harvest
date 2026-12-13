@@ -23,8 +23,14 @@ shape = SubResource("RectangleShape2D_q2kde")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=823565547]
 
 [node name="UI" type="HBoxContainer" parent="." unique_id=388005352]
-offset_right = 40.0
+visible = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
 offset_bottom = 40.0
+grow_horizontal = 2
 
 [node name="slot_a" parent="UI" unique_id=1026105040 instance=ExtResource("4_wpe25")]
 layout_mode = 2

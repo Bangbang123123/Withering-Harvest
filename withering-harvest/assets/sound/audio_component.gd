@@ -36,6 +36,8 @@ enum AudiosEnum {
 }
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	
 	audio_player = AudioStreamPlayer.new()
 	add_child(audio_player)
 	

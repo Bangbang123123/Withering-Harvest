@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://b4625pdcf4okk"]
+
+[ext_resource type="Script" uid="uid://bu6wfjeau7e8n" path="res://assets/components/menus/pause_menu/pause_menu.gd" id="1_audij"]
+[ext_resource type="FontFile" uid="uid://647tvbebrkq7" path="res://assets/Minecraft.ttf" id="2_f4c51"]
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=2091273517 node_paths=PackedStringArray("resume_button", "settings_button", "save_button", "menu_button")]
+script = ExtResource("1_audij")
+resume_button = NodePath("Control/CenterContainer/VBoxContainer/ResumeButton")
+settings_button = NodePath("Control/CenterContainer/VBoxContainer/SettingsButton")
+save_button = NodePath("Control/CenterContainer/VBoxContainer/SaveButton")
+menu_button = NodePath("Control/CenterContainer/VBoxContainer/MainMenuButton")
+pauses_game = true
+
+[node name="Control" type="Control" parent="." unique_id=826988345]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=1742298355]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.5686275)
+
+[node name="CenterContainer" type="CenterContainer" parent="Control" unique_id=2082803580]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/CenterContainer" unique_id=1803912783]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Control/CenterContainer/VBoxContainer" unique_id=2087517826]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_f4c51")
+theme_override_font_sizes/font_size = 32
+text = "Game Paused"
+
+[node name="ResumeButton" type="Button" parent="Control/CenterContainer/VBoxContainer" unique_id=1671914500]
+layout_mode = 2
+
+[node name="SettingsButton" type="Button" parent="Control/CenterContainer/VBoxContainer" unique_id=122040065]
+layout_mode = 2
+
+[node name="SaveButton" type="Button" parent="Control/CenterContainer/VBoxContainer" unique_id=1628409958]
+layout_mode = 2
+
+[node name="MainMenuButton" type="Button" parent="Control/CenterContainer/VBoxContainer" unique_id=1311442165]
+layout_mode = 2

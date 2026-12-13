@@ -52,6 +52,27 @@ tile_set = ExtResource("6_pth8r")
 position = Vector2(2761, 704)
 target = NodePath("../../Player")
 
+[node name="FloatingFlower2" parent="Systems" unique_id=386358595 node_paths=PackedStringArray("target") instance=ExtResource("16_tvvhv")]
+position = Vector2(2719, 696)
+target = NodePath("../../Player")
+
+[node name="FloatingFlower3" parent="Systems" unique_id=1232330032 node_paths=PackedStringArray("target") instance=ExtResource("16_tvvhv")]
+position = Vector2(2827, 674)
+target = NodePath("../../Player")
+
+[node name="FloatingFlower4" parent="Systems" unique_id=88984679 node_paths=PackedStringArray("target") instance=ExtResource("16_tvvhv")]
+position = Vector2(2642, 675)
+target = NodePath("../../Player")
+
+[node name="FloatingFlower5" parent="Systems" unique_id=720244727 node_paths=PackedStringArray("target") instance=ExtResource("16_tvvhv")]
+position = Vector2(2568, 675)
+target = NodePath("../../Player")
+
+[node name="Chest" parent="." unique_id=395166272 node_paths=PackedStringArray("world") instance=ExtResource("11_4tisi")]
+z_as_relative = false
+position = Vector2(1414, 417)
+world = NodePath("..")
+
 [node name="Rooms" type="Node2D" parent="." unique_id=1115315848]
 
 [node name="Player" parent="." unique_id=485751000 node_paths=PackedStringArray("world") instance=ExtResource("1_q4q4r")]
@@ -82,10 +103,6 @@ text = "Exit"
 [node name="ItemHeld" parent="Control" unique_id=1026105040 instance=ExtResource("11_uwstm")]
 mouse_filter = 2
 empty_slot = null
-
-[node name="Chest" parent="." unique_id=395166272 node_paths=PackedStringArray("world") instance=ExtResource("11_4tisi")]
-position = Vector2(1414, 417)
-world = NodePath("..")
 
 [node name="CraftingTable" parent="." unique_id=354743580 node_paths=PackedStringArray("world") instance=ExtResource("14_wdx02")]
 position = Vector2(622, 688)

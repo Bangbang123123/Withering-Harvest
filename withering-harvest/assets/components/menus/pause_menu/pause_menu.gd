@@ -1,0 +1,27 @@
+class_name PauseMenu extends Menu
+
+@export var resume_button: Button
+@export var settings_button: Button
+@export var save_button: Button
+@export var menu_button: Button
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	resume_button.pressed.connect(on_resume)
+	settings_button.pressed.connect(on_settings)
+	save_button.pressed.connect(on_save)
+	menu_button.pressed.connect(on_menu)
+	
+
+func on_resume() -> void:
+	GlobalMenuManager.back()
+
+func on_settings() -> void:
+	GlobalMenuManager.open(GlobalMenuManager.MenuEnum.Pause)
+	
+func on_save() -> void:
+	pass
+
+func on_menu() -> void:
+	pass

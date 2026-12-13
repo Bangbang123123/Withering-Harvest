@@ -30,6 +30,7 @@ const friction:float = 4000
 
 func _ready() -> void:
 	$ProgressBar.max_value = battle_stats.max_health
+	GlobalMenuManager.can_pause = true
 
 func _physics_process(delta: float) -> void:
 	
@@ -75,10 +76,11 @@ func death() -> void:
 		GlobalAudioComponent.musics.set_scene(GlobalAudioComponent.musics.SceneEnum.Death)
 		$DeathFade.closed.connect(show_death_menu, CONNECT_ONE_SHOT)
 		$DeathFade.close(self)
+		GlobalMenuManager.can_pause = false
 
 func show_death_menu() -> void:
 	var lost: Array = lose_items()
-	var menu := GlobalMenuManager.open(&"Death", {"lost_items": lost}) as DeathMenu
+	var menu := GlobalMenuManager.open(GlobalMenuManager.MenuEnum.Death, {"lost_items": lost}) as DeathMenu
 	menu.respawn_pressed.connect(respawn)
 	for item in lost: 
 		item.queue_free()
@@ -88,8 +90,9 @@ func lose_items() -> Array:
 	for slot in inventory.item_slots:
 		if !slot.item_held: continue
 		
-		if slot.item_held.item_resource.category == ItemResource.Category.WEAPON \
-		or slot.item_held.item_resource.category == ItemResource.Category.TOOL: continue
+		if (slot.item_held.item_resource.category == ItemResource.Category.WEAPON
+		or slot.item_held.item_resource.category == ItemResource.Category.TOOL
+		or slot.item_held.item_resource.category == ItemResource.Category.ARTIFACT): continue
 		
 		var quantity: int = randi_range(0, slot.item_held.quantity)
 		if quantity == 0: continue
@@ -99,11 +102,7 @@ func lose_items() -> Array:
 		copy.quantity = quantity
 		lost.append(copy)
 		
-		if quantity == slot.item_held.quantity:
-			slot.update_item(null)
-		else:
-			slot.item_held.quantity -= quantity
-			slot.update_item(slot.item_held)
+		inventory.remove_item(slot.item_held, quantity)
 	return lost
 
 func respawn() -> void:

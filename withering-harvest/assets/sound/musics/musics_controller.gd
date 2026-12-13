@@ -50,9 +50,9 @@ func _ready() -> void:
 		var player := AudioStreamPlayer.new()
 		add_child(player)
 		player.finished.connect(on_finished.bind(player))
+		player.bus = &"Music"
 		players.append(player)
 	current = players[0]
-
 
 func set_scene(area: SceneEnum, fade: float = DEFAULT_FADE) -> void:
 	assert(packs.has(area), "No music pack for area ")
@@ -128,3 +128,8 @@ func _fade(player: AudioStreamPlayer, target_db: float, duration: float, stop_af
 	tweens[player] = tween
 	tween.tween_property(player, "volume_db", target_db, duration)
 	if stop_after: tween.tween_callback(player.stop)
+
+
+func set_music_volume(linear: float) -> void:
+	var index: int = AudioServer.get_bus_index(&"Music")
+	AudioServer.set_bus_volume_db(index, linear_to_db(linear))

@@ -1,7 +1,17 @@
 class_name MenuManager extends Node
 
-var menus: Dictionary[StringName, PackedScene] = {
-	&"Death": load("res://assets/components/menus/death_menu/death_menu.tscn"),
+var can_pause: bool = false
+
+enum MenuEnum {
+	Death,
+	Pause,
+	Options,
+	MainMenu
+}
+
+var menus: Dictionary[MenuEnum, PackedScene] = {
+	MenuEnum.Death: load("res://assets/components/menus/death_menu/death_menu.tscn"),
+	MenuEnum.Pause: load("res://assets/components/menus/pause_menu/pause_menu.tscn")
 }
 var stack: Array[Menu] = []
 
@@ -9,13 +19,20 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_cancel") and !stack.is_empty() and stack.back().can_go_back:
+	if !event.is_action_pressed("pause"): return
+	
+	if stack.is_empty():
+		if !can_pause:
+			return
+		open(MenuEnum.Pause)
+	elif stack.back().can_go_back:
 		back()
-		get_viewport().set_input_as_handled()
+	else:
+		return
+	
+	get_viewport().set_input_as_handled()
 
-func open(menu_name: StringName, data: Dictionary = {}) -> Menu:
-	assert(menus.has(menu_name), "No menu " + menu_name)
-
+func open(menu_name: MenuEnum, data: Dictionary = {}) -> Menu:
 	if !stack.is_empty():
 		stack.back().visible = false
 
@@ -26,6 +43,9 @@ func open(menu_name: StringName, data: Dictionary = {}) -> Menu:
 
 	stack.append(menu)
 	update_pause()
+	
+	GlobalAudioComponent.musics.set_music_volume(0.3)
+	
 	return menu
 
 func back() -> void:
@@ -35,6 +55,8 @@ func back() -> void:
 	if !stack.is_empty():
 		stack.back().visible = true
 	update_pause()
+	
+	GlobalAudioComponent.musics.set_music_volume(1.0)
 
 func close_all() -> void:
 	while !stack.is_empty():
