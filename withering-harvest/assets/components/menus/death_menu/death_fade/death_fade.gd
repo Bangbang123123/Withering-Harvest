@@ -4,7 +4,7 @@ signal closed
 
 @export var rect: ColorRect
 @export var duration: float = 1.5
-@export var max_radius: float = 2.5
+@export var max_radius: float = 1.2
 
 var fade_material: ShaderMaterial
 var tween: Tween

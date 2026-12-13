@@ -39,7 +39,6 @@ mouse_filter = 2
 
 [node name="RoomManager" parent="." unique_id=1938895781 node_paths=PackedStringArray("world") instance=ExtResource("10_v8xi1")]
 world = NodePath("..")
-door_cooldown_msec = null
 
 [node name="Player" parent="." unique_id=485751000 node_paths=PackedStringArray("world") instance=ExtResource("5_nkyww")]
 position = Vector2(606, 606)

@@ -75,7 +75,39 @@ func death() -> void:
 		$ProgressBar.visible = false
 		GlobalAudioComponent.play_sound(GlobalAudioComponent.AudiosEnum.Death)
 		GlobalAudioComponent.musics.set_scene(GlobalAudioComponent.musics.SceneEnum.Death)
+		$DeathFade.closed.connect(show_death_menu, CONNECT_ONE_SHOT)
 		$DeathFade.close(self)
+
+func show_death_menu() -> void:
+	var menu := GlobalMenuManager.open(&"Death", {"lost_items": lose_items()}) as DeathMenu
+	menu.respawn_pressed.connect(respawn)
+
+func lose_items() -> Array:
+	var lost: Array = []
+	for slot in inventory.item_slots:
+		if !slot.item_held: continue
+		
+		if slot.item_held.item_resource.category == ItemResource.Category.WEAPON \
+		or slot.item_held.item_resource.category == ItemResource.Category.TOOL: continue
+		
+		var quantity: int = randi_range(0, slot.item_held.quantity)
+		if quantity == 0: continue
+		
+		var copy := Item.new()
+		copy.item_resource = slot.item_held.item_resource
+		copy.quantity = quantity
+		lost.append(copy)
+		
+		if quantity == slot.item_held.quantity:
+			slot.update_item(null)
+		else:
+			slot.item_held.quantity -= quantity
+			slot.update_item(slot.item_held)
+	return lost
+
+func respawn() -> void:
+	$DeathFade.open()
+	get_tree().reload_current_scene()
 
 # Connection functions
 func update_item_hotbar(slot:StringName) -> void:

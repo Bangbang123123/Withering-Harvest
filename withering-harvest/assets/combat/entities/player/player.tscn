@@ -11,10 +11,10 @@
 [ext_resource type="Script" uid="uid://coa48vvs3r1h8" path="res://assets/components/hotbar/hotbar_component.gd" id="12_sxrry"]
 [ext_resource type="Script" uid="uid://bh3j8k2yj44bg" path="res://assets/combat/entities/player/states/death_state.gd" id="12_x24e2"]
 [ext_resource type="Script" uid="uid://0c8swbsygqtv" path="res://assets/combat/entities/player/states/defense_state.gd" id="13_x24e2"]
-[ext_resource type="Script" uid="uid://clwbm2cr8op60" path="res://assets/combat/entities/player/death_fade/death_fade.gd" id="14_at11e"]
+[ext_resource type="Script" uid="uid://clwbm2cr8op60" path="res://assets/components/menus/death_menu/death_fade/death_fade.gd" id="14_at11e"]
 [ext_resource type="PackedScene" uid="uid://cuji2aqtjym4m" path="res://assets/components/inventory/inventory.tscn" id="14_iaai1"]
 [ext_resource type="Script" uid="uid://byq1qtrv8756" path="res://assets/combat/entities/player/states/move_state.gd" id="14_x2i0v"]
-[ext_resource type="Shader" uid="uid://br28olct3541v" path="res://assets/combat/entities/player/death_fade/death_fade.gdshader" id="15_hmomf"]
+[ext_resource type="Shader" uid="uid://br28olct3541v" path="res://assets/components/menus/death_menu/death_fade/death_fade.gdshader" id="15_hmomf"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_orpkk"]
 size = Vector2(33, 36)
@@ -321,7 +321,6 @@ shape = SubResource("CircleShape2D_hmomf")
 z_as_relative = false
 script = ExtResource("14_at11e")
 rect = NodePath("ColorRect")
-max_radius = 1.2
 
 [node name="ColorRect" type="ColorRect" parent="DeathFade" unique_id=270049738]
 material = SubResource("ShaderMaterial_hmomf")
