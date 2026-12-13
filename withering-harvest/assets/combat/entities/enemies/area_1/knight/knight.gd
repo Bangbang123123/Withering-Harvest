@@ -1,26 +1,19 @@
-class_name Enemy extends CharacterBody2D
+extends Enemy
 
-@export var target:Node2D
-@export var animation_player:AnimationPlayer
 @export var attack_1_projectile:PackedScene
 @export var attack_cooldown:Timer
-@export var battle_stats:BattleStats
-
-@export var loot_table: Array[Dictionary] = [
-	{ "name": &"SoulCrystal", "chance": 0.9, "min": 2, "max": 4 },
-	{ "name": &"EverbloomSeeds", "chance": 0.2, "min": 1, "max": 2 },
-]
 
 var target_direction:Vector2
 var target_distance:float
 var direction:Vector2
-var in_attack:bool = false
-var is_dead:bool = false
-signal died
 
 func _ready() -> void:
 	# TEMPORARY
 	$ProgressBar.max_value = battle_stats.max_health
+	loot_table = [
+		{ "name": &"SoulCrystal", "chance": 0.9, "min": 2, "max": 4 },
+		{ "name": &"EverbloomSeeds", "chance": 0.2, "min": 1, "max": 2 },
+	]
 
 func _process(_delta: float) -> void:
 	# TEMPORARY
@@ -64,19 +57,3 @@ func attack_1_action() -> void:
 	
 	await get_tree().create_timer(0.2).timeout
 	velocity = Vector2.ZERO
-
-# Health
-func hit(damage:float) -> void:
-	battle_stats.health -= damage
-func death() -> void:
-	if is_dead: return
-	is_dead = true
-	set_physics_process(false)
-	set_process(false)
-	$ProgressBar.visible = false
-	
-	animation_player.play(&"death")
-	await animation_player.animation_finished
-	
-	died.emit()
-	queue_free()

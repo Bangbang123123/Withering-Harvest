@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://sg80adddvb10" path="res://assets/resources/items/weapons/sword/sword.tscn" id="5_pk4gp"]
 [ext_resource type="PackedScene" uid="uid://dfucxipgxddwf" path="res://assets/resources/items/materials/soul_crystal/soul_crystal.tscn" id="6_v8xi1"]
 [ext_resource type="PackedScene" uid="uid://d0k5pamcvy48" path="res://assets/resources/items/materials/everbloom/everbloom.tscn" id="7_pk4gp"]
+[ext_resource type="PackedScene" uid="uid://ws1hflsslo48" path="res://assets/resources/items/materials/emberbloom/emberbloom.tscn" id="9_1xmt0"]
 [ext_resource type="PackedScene" uid="uid://cagm8krl38f62" path="res://assets/components/inventory/slot.tscn" id="9_os1lw"]
 [ext_resource type="PackedScene" uid="uid://bqfawrkgcrhjv" path="res://assets/combat/rooms/room_logic/room_manager.tscn" id="10_v8xi1"]
 
@@ -19,6 +20,7 @@ enemy_prefab = ExtResource("3_oh7uh")
 item_prefab = ExtResource("4_v8xi1")
 item_held = NodePath("Control/ItemHeld")
 items = Dictionary[String, PackedScene]({
+"EmberbloomSeeds": ExtResource("9_1xmt0"),
 "Everbloom": ExtResource("7_pk4gp"),
 "EverbloomSeeds": ExtResource("5_moqa0"),
 "SoulCrystal": ExtResource("6_v8xi1"),

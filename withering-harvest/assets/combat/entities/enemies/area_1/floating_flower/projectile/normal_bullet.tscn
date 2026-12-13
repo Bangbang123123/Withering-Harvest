@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://brd2dbw85dykd"]
+
+[ext_resource type="Script" uid="uid://bnc30qmnsk5r" path="res://assets/combat/entities/enemies/area_1/floating_flower/projectile/normal_bullet.gd" id="1_ov3bs"]
+[ext_resource type="Texture2D" uid="uid://b317lpx10ahpf" path="res://assets/combat/entities/enemies/area_1/floating_flower/projectile/normal_bullet.png" id="2_1mm26"]
+
+[sub_resource type="Animation" id="Animation_f3tf2"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_02g5p"]
+resource_name = "default"
+length = 0.25
+loop_mode = 1
+step = 0.0625
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.0625, 0.125, 0.1875),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_40dkr"]
+_data = {
+&"RESET": SubResource("Animation_f3tf2"),
+&"default": SubResource("Animation_02g5p")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hydh0"]
+radius = 11.18034
+
+[node name="NormalBullet" type="Area2D" unique_id=1303313748 node_paths=PackedStringArray("animation")]
+collision_layer = 16
+collision_mask = 3
+script = ExtResource("1_ov3bs")
+animation = NodePath("AnimationPlayer")
+metadata/_custom_type_script = "uid://bnc30qmnsk5r"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=876475002]
+libraries/ = SubResource("AnimationLibrary_40dkr")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=386967558]
+texture = ExtResource("2_1mm26")
+hframes = 2
+vframes = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1812322609]
+shape = SubResource("CircleShape2D_hydh0")

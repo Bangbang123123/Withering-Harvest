@@ -1,0 +1,135 @@
+[gd_scene format=3 uid="uid://cadllbdq2ouq0"]
+
+[ext_resource type="Script" uid="uid://6a4otyns2yk3" path="res://assets/combat/entities/enemies/area_1/floating_flower/floating_flower.gd" id="1_2dy88"]
+[ext_resource type="PackedScene" uid="uid://brd2dbw85dykd" path="res://assets/combat/entities/enemies/area_1/floating_flower/projectile/normal_bullet.tscn" id="2_gbm02"]
+[ext_resource type="Texture2D" uid="uid://c0mqtdjynlo14" path="res://assets/combat/entities/enemies/area_1/floating_flower/floating_flower.png" id="2_igpua"]
+[ext_resource type="Script" uid="uid://b7dim26fsiywx" path="res://assets/components/battle_stats.gd" id="3_gbm02"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_drksx"]
+radius = 26.0
+
+[sub_resource type="Animation" id="Animation_sa7kc"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_odpda"]
+resource_name = "attack_1"
+length = 0.5
+step = 0.125
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.25, 0.375),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [5, 6, 7, 8]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.25),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"spawn_projectile"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_igpua"]
+resource_name = "death"
+length = 0.375
+step = 0.125
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.25),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [8, 9, 10]
+}
+
+[sub_resource type="Animation" id="Animation_0m8gr"]
+resource_name = "idle"
+loop_mode = 1
+step = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_v26g3"]
+_data = {
+&"RESET": SubResource("Animation_sa7kc"),
+&"attack_1": SubResource("Animation_odpda"),
+&"death": SubResource("Animation_igpua"),
+&"idle": SubResource("Animation_0m8gr")
+}
+
+[node name="FloatingFlower" type="CharacterBody2D" unique_id=530304105 node_paths=PackedStringArray("attack_cooldown", "animation_player", "battle_stats")]
+collision_layer = 4
+collision_mask = 9
+script = ExtResource("1_2dy88")
+projectile_scene = ExtResource("2_gbm02")
+attack_cooldown = NodePath("Timer")
+animation_player = NodePath("AnimationPlayer")
+battle_stats = NodePath("BattleStats")
+metadata/_custom_type_script = "uid://6a4otyns2yk3"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1501870173]
+texture = ExtResource("2_igpua")
+hframes = 3
+vframes = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2140051507]
+shape = SubResource("CircleShape2D_drksx")
+
+[node name="BattleStats" type="Node" parent="." unique_id=1089701869]
+script = ExtResource("3_gbm02")
+max_health = 5.0
+health = 5.0
+attack_speed = 1.0
+metadata/_custom_type_script = "uid://b7dim26fsiywx"
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=1858595412]
+offset_left = -57.0
+offset_top = -62.0
+offset_right = 58.0
+offset_bottom = -35.0
+
+[node name="Timer" type="Timer" parent="." unique_id=376945636]
+wait_time = 0.5
+one_shot = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2012931119]
+libraries/ = SubResource("AnimationLibrary_v26g3")
