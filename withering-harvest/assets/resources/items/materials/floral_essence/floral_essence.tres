@@ -5,7 +5,7 @@
 
 [resource]
 script = ExtResource("1_djjlo")
-name = "Floral Essence"
+name = "FloralEssence"
 category = 2
 icon = ExtResource("1_7nh2g")
 metadata/_custom_type_script = "uid://cmqqyfbx8nrjh"

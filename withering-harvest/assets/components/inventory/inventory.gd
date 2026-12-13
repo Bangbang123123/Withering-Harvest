@@ -1,21 +1,20 @@
-class_name Inventory extends Control
+class_name Inventory extends SaveableStorage
 
 @export var player:Player
 @export var hotbar:HotbarComponent
 @export var item_held:Slot
-var item_slots:Array[Slot] = []
-var slot_count:int = 0
 
 func _ready() -> void:
 	for i in get_children():
 		if i is Slot:
 			item_slots.append(i)
 			i.pressed.connect(slot_pressed.bind(i))
-			slot_count += 1
 		else:
 			assert(false,"All childs of Inventory must be Slots")
 	
+	world = player.world
 	item_held = player.get_item_held()
+	
 
 func _process(_delta: float) -> void:
 	item_held.global_position = get_global_mouse_position() - item_held.size/2
@@ -95,3 +94,9 @@ func remove_item(item: Item, quantity: int) -> bool:
 			quantity -= transfer_amount
 	
 	return true
+func remove_item_from_slot(slot: Slot) -> void:
+	slot.item_held.queue_free.call_deferred()
+	slot.update_item(null)
+func add_item_to_slot(slot:Slot,item:Item) -> void:
+	slot.update_item(item)
+	call_deferred(&"activate_item",slot.item_held)

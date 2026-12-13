@@ -5,7 +5,7 @@
 
 [resource]
 script = ExtResource("1_63rac")
-name = "Nightmare Fruit"
+name = "NightmareFruit"
 category = 2
 icon = ExtResource("1_l653l")
 metadata/_custom_type_script = "uid://cmqqyfbx8nrjh"

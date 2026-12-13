@@ -5,7 +5,7 @@
 
 [resource]
 script = ExtResource("3_ximk4")
-name = "Everbloom Seeds"
+name = "EverbloomSeeds"
 category = 3
 icon = ExtResource("1_hlkb1")
 metadata/_custom_type_script = "uid://cmqqyfbx8nrjh"

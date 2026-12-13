@@ -5,7 +5,7 @@
 
 [resource]
 script = ExtResource("1_r20l8")
-name = "Unstable Crystal"
+name = "UnstableCrystal"
 category = 1
 icon = ExtResource("1_7hi5r")
 metadata/_custom_type_script = "uid://cmqqyfbx8nrjh"

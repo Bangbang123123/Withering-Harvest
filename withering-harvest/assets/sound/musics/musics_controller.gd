@@ -17,7 +17,7 @@ var packs: Dictionary[SceneEnum, Array] = {
 		load("res://assets/sound/musics/Quiet Place.mp3"),
 	],
 	SceneEnum.Combat: [
-		load("res://assets/sound/musics/Sirens.mp3"),
+		#load("res://assets/sound/musics/Sirens.mp3"),
 		load("res://assets/sound/musics/Wild Feelings.mp3"),
 	],
 	SceneEnum.Boss: [

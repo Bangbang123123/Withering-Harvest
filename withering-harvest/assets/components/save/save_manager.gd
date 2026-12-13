@@ -1,0 +1,68 @@
+extends Node
+
+const SAVE_PATH := "user://save_game.tres"
+
+var _registered_storages: Dictionary[String,SaveableStorage] = {}
+var _pending_storages: Dictionary[String,StorageSaveData] = {}
+
+func register_storage(storage_id: String, storage_node: SaveableStorage) -> void:
+	assert(not storage_id.is_empty(), "Storage must have a non-empty storage_id")
+	assert(not _registered_storages.has(storage_id), "Storage id must be unique")
+	_registered_storages[storage_id] = storage_node
+	
+	if _pending_storages.has(storage_id):
+		_apply_to_storage(storage_node, _pending_storages[storage_id])
+		_pending_storages.erase(storage_id)
+
+func unregister_storage(storage_id: String) -> void:
+	_registered_storages.erase(storage_id)
+
+func save_game() -> Error:
+	var save_data := GameSaveData.new()
+	
+	for storage_id: String in _registered_storages:
+		var storage: SaveableStorage = _registered_storages[storage_id]
+		save_data.storages[storage_id] = storage.serialize_storage()
+	
+	var err := ResourceSaver.save(save_data, SAVE_PATH)
+	_log_result("SAVE", err)
+	return err
+
+func load_game() -> Error:
+	if not ResourceLoader.exists(SAVE_PATH): return ERR_FILE_NOT_FOUND
+	
+	var loaded := ResourceLoader.load(SAVE_PATH, "", ResourceLoader.CACHE_MODE_IGNORE)
+	if not (loaded is GameSaveData): return ERR_INVALID_DATA
+	
+	var save_data: GameSaveData = loaded
+	_pending_storages = save_data.storages.duplicate()
+	
+	for storage_id: String in save_data.storages:
+		if _registered_storages.has(storage_id):
+			var node: Node = _registered_storages[storage_id]
+			if is_instance_valid(node):
+				_apply_to_storage(node, save_data.storages[storage_id])
+				_pending_storages.erase(storage_id)
+	
+	_log_result("LOAD", OK)
+	return OK
+
+func _log_result(action: String, err: Error) -> void:
+	var full_path := ProjectSettings.globalize_path(SAVE_PATH)
+	var status := "SUCCESS" if err == OK else "FAILED"
+	var line := "[SaveManager][%s][%s] path=\"%s\" (%s) | error=%s (%d)" % [
+		action,
+		status,
+		full_path,
+		SAVE_PATH,
+		error_string(err),
+		err
+	]
+	
+	if err == OK:
+		print(line)
+	else:
+		push_warning(line)
+
+func _apply_to_storage(storage: SaveableStorage, storage_data: StorageSaveData) -> void:
+	storage.apply_storage_data(storage_data)

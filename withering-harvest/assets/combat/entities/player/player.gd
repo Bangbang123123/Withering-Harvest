@@ -22,8 +22,8 @@ const states := {
 var parry_window:float = 0.5
 var current_speed:float = 0
 var direction:Vector2 = Vector2(0,0)
-const acceleration:float = 2000
-const friction:float = 2000
+const acceleration:float = 4000
+const friction:float = 4000
 
 # Stats
 @export var battle_stats:BattleStats
@@ -39,14 +39,12 @@ func _physics_process(delta: float) -> void:
 			velocity = velocity.move_toward(Vector2.ZERO, friction * delta)
 		move_and_slide()
 		
-		
 		# TEMPORARY
 		$ProgressBar.value = battle_stats.health
 		$Sprite2D.flip_h = direction.x < 0
 		
 		if battle_stats.health <= 0:
 			death()
-			
 		
 		if (Input.is_action_just_pressed("inventory")):
 			inventory.visible = !inventory.visible

@@ -40,7 +40,7 @@ var neighbors: Dictionary[Dir, Room] = {
 var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 var grid_pos: Vector2i = Vector2i.ZERO
 var depth: int = 0
-var room_type: RoomType = RoomType.START
+@export var room_type: RoomType = RoomType.START
 var active_enemies: Array[Enemy] = []
 
 func get_neighbor(dir: Dir) -> Room:
@@ -55,10 +55,10 @@ func get_door(dir: Dir) -> Door:
 func activate_room(active: bool) -> void:
 	if active:
 		set_deferred("process_mode",Node.PROCESS_MODE_INHERIT)
-		visible = true
 	else:
 		set_deferred("process_mode",Node.PROCESS_MODE_DISABLED)
-		visible = false
+	visible = active
+	$Blocks.set_deferred("enabled", active)
 
 func _ready() -> void:
 	initiate_all_objects.call_deferred()

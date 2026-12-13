@@ -1,7 +1,4 @@
-class_name Storage extends GridContainer
-
-@export var world:World
-var item_slots:Array[Slot] = []
+class_name Storage extends SaveableStorage
 
 func _ready() -> void:
 	world = get_parent().world
@@ -77,3 +74,8 @@ func remove_item(item: Item, quantity: int) -> bool:
 			quantity -= transfer_amount
 	
 	return true
+func remove_item_from_slot(slot: Slot) -> void:
+	slot.item_held.queue_free.call_deferred()
+	slot.update_item(null)
+func add_item_to_slot(slot:Slot,item:Item) -> void:
+	slot.update_item(item.duplicate())

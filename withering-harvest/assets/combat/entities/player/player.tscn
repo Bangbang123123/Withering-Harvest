@@ -17,7 +17,10 @@
 [ext_resource type="Shader" uid="uid://br28olct3541v" path="res://assets/components/menus/death_menu/death_fade/death_fade.gdshader" id="15_hmomf"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_orpkk"]
-size = Vector2(33, 36)
+size = Vector2(32.75, 56.25)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_e12f5"]
+radius = 18.749998
 
 [sub_resource type="Animation" id="Animation_trvqc"]
 length = 0.001
@@ -200,6 +203,7 @@ shader_parameter/fade_color = Color(0, 0, 0, 1)
 
 [node name="Player" type="CharacterBody2D" unique_id=485751000 node_paths=PackedStringArray("hotbar", "inventory", "state_machine", "interact_box", "battle_stats")]
 z_index = 5
+scale = Vector2(0.8, 0.8)
 collision_layer = 2
 script = ExtResource("1_o82ep")
 hotbar = NodePath("HotbarComponent")
@@ -209,12 +213,14 @@ interact_box = NodePath("HitboxComponent")
 battle_stats = NodePath("BattleStats")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=984508428]
+position = Vector2(0, -14.999998)
 texture = ExtResource("2_i5t25")
 hframes = 6
 vframes = 6
 
 [node name="Collision" type="CollisionShape2D" parent="." unique_id=98441109]
-position = Vector2(-5, 46)
+position = Vector2(-5.124997, 20.624987)
+scale = Vector2(0.9999997, 0.9999997)
 shape = SubResource("RectangleShape2D_orpkk")
 
 [node name="HitboxComponent" parent="." unique_id=2065939896 node_paths=PackedStringArray("parent") instance=ExtResource("3_v1oti")]
@@ -223,8 +229,8 @@ collision_mask = 16
 parent = NodePath("..")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitboxComponent" unique_id=162077585]
-position = Vector2(-4.5, 46)
-shape = SubResource("RectangleShape2D_orpkk")
+position = Vector2(0, -3.5762787e-07)
+shape = SubResource("CircleShape2D_e12f5")
 
 [node name="ProgressBar" type="ProgressBar" parent="." unique_id=1884467417]
 offset_left = -75.0
@@ -251,7 +257,7 @@ one_shot = true
 [node name="BattleStats" type="Node" parent="." unique_id=2081224177]
 script = ExtResource("9_x24e2")
 attack_speed = 2.0
-move_speed = 300.0
+move_speed = 500.0
 
 [node name="StateMachine" type="Node" parent="." unique_id=736632219 node_paths=PackedStringArray("animation", "initial_state")]
 script = ExtResource("6_pty2c")

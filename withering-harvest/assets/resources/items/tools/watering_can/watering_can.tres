@@ -5,7 +5,7 @@
 
 [resource]
 script = ExtResource("1_yjnqb")
-name = "Watering Can"
+name = "WateringCan"
 category = 4
 icon = ExtResource("1_3lds7")
 max_stack = 1

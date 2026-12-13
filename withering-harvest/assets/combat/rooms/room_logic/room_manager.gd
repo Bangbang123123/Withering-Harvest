@@ -149,7 +149,7 @@ func get_open_dirs(room: Room) -> Array[Room.Dir]:
 	for dir in Room.DIR_VECTORS.keys():
 		if room.get_neighbor(dir) != null: continue
 		var target_pos: Vector2i = room.grid_pos + Room.DIR_VECTORS[dir]
-		if is_blocked_connection(dir, target_pos): continue
+		if is_blocked_connection(room, dir, target_pos): continue
 		if !room_grid.has(target_pos):
 			result.append(dir)
 	return result
@@ -200,6 +200,9 @@ func clear_rooms() -> void:
 			room.queue_free()
 	rooms.clear()
 	room_grid.clear()
-func is_blocked_connection(dir: Room.Dir, target_pos: Vector2i) -> bool:
+func is_blocked_connection(room: Room, dir: Room.Dir, target_pos: Vector2i) -> bool:
 	# Prevent any room from connecting into the start room's WEST door
-	return target_pos == Vector2i(-1, 0) or target_pos == Vector2i.ZERO and Room.OPPOSITE_DIR[dir] == Room.Dir.WEST
+	return (
+		target_pos == Vector2i(-1, 0)
+		or room.doors[dir] == null
+	)

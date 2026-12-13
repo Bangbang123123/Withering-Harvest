@@ -5,7 +5,7 @@
 
 [resource]
 script = ExtResource("1_umddn")
-name = "Dream Crystal"
+name = "DreamCrystal"
 category = 1
 icon = ExtResource("1_y2vpj")
 metadata/_custom_type_script = "uid://cmqqyfbx8nrjh"

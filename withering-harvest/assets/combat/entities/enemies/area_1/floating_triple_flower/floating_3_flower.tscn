@@ -97,6 +97,8 @@ _data = {
 }
 
 [node name="Floating3Flower" type="CharacterBody2D" unique_id=1862158686 node_paths=PackedStringArray("attack_cooldown", "animation_player", "battle_stats")]
+collision_layer = 4
+collision_mask = 9
 script = ExtResource("1_j8ifn")
 projectile_scene = ExtResource("2_5qkjp")
 attack_cooldown = NodePath("Timer2")

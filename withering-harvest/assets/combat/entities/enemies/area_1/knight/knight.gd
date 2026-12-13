@@ -44,15 +44,13 @@ func attack_1() -> void:
 	attack_cooldown.start(0.5)
 	in_attack = false
 func attack_1_action() -> void:
-	var attack:Projectile = attack_1_projectile.instantiate()
-	attack.global_position = global_position
+	var attack:AnimatedProjectile = attack_1_projectile.instantiate()
 	attack.damage *= battle_stats.attack_base
 	velocity = direction * battle_stats.move_speed * 7
 	
 	attack.source = self
-	get_tree().current_scene.add_child(attack)
-	attack.direction = direction
-	attack.speed = battle_stats.move_speed * 7
+	add_child(attack)
+	attack.activate()
 	
 	await get_tree().create_timer(0.2).timeout
 	velocity = Vector2.ZERO
