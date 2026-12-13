@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://b8gc381kuruyp"]
+
+[ext_resource type="Script" uid="uid://bnm0xhkv58gsa" path="res://assets/combat/entities/enemies/area_1/first_boss/attack_1/animated_attack.gd" id="1_0enu8"]
+[ext_resource type="Texture2D" uid="uid://bb3f12tb8lwwr" path="res://assets/combat/entities/enemies/area_1/boom_bug/explosion/unstable_crystal_explosion.png" id="2_me5wp"]
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_17hn5"]
+points = PackedVector2Array(-1, -75, 97, -47, 100, 42, -1, 71, -105, 42, -107, -44)
+
+[sub_resource type="Animation" id="Animation_wus71"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_rbnqe"]
+resource_name = "default"
+length = 1.4375
+step = 0.0625
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(-0.015248239, 0.1875, 0.375, 0.5625, 0.75, 1.1875, 1.25, 1.3125, 1.375),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1.1875),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"activate"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_blpws"]
+_data = {
+&"RESET": SubResource("Animation_wus71"),
+&"default": SubResource("Animation_rbnqe")
+}
+
+[node name="Explosion" type="Area2D" unique_id=99630890 node_paths=PackedStringArray("animation")]
+collision_layer = 16
+collision_mask = 3
+script = ExtResource("1_0enu8")
+animation = NodePath("AnimationPlayer")
+metadata/_custom_type_script = "uid://bnm0xhkv58gsa"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1428961061]
+texture = ExtResource("2_me5wp")
+hframes = 3
+vframes = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=485428398]
+shape = SubResource("ConvexPolygonShape2D_17hn5")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1575214691]
+libraries/ = SubResource("AnimationLibrary_blpws")

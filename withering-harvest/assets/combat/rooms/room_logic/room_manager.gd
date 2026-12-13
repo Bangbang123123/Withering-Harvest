@@ -53,6 +53,7 @@ func enter_room(target_room: Room, arrival_door_dir: Room.Dir, player: Node2D) -
 		current_room.door_entered.connect(_on_room_door_entered.bind(player))
 	
 	last_entered_msec = Time.get_ticks_msec()
+	$CanvasLayer/Minimap.update_state(room_grid, current_room)
 func _on_room_door_entered(dir: Room.Dir, player: Node2D) -> void:
 	if !current_room: return
 	
@@ -73,7 +74,6 @@ func _on_room_door_entered(dir: Room.Dir, player: Node2D) -> void:
 	)
 	
 	enter_room(next_room, incoming_dir, player)
-
 
 
 # Generation of rooms

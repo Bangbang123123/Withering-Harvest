@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://cxtolchekj0ob"]
+
+[ext_resource type="Script" uid="uid://ba6yp18atsbao" path="res://assets/combat/entities/enemies/area_1/boom_bug/boom_bug.gd" id="1_dsx1x"]
+[ext_resource type="PackedScene" uid="uid://b8gc381kuruyp" path="res://assets/combat/entities/enemies/area_1/boom_bug/explosion/explosion.tscn" id="2_afepx"]
+[ext_resource type="Texture2D" uid="uid://tggiou28l4h6" path="res://assets/combat/entities/enemies/area_1/boom_bug/boom_bug.png" id="2_vhvdk"]
+[ext_resource type="Script" uid="uid://b7dim26fsiywx" path="res://assets/components/battle_stats.gd" id="3_afepx"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pys40"]
+radius = 39.20459
+
+[sub_resource type="Animation" id="Animation_jodlv"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_vhvdk"]
+resource_name = "death"
+length = 0.375
+step = 0.125
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.25),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [1, 2, 3]
+}
+
+[sub_resource type="Animation" id="Animation_7ru85"]
+resource_name = "idle"
+length = 0.125
+step = 0.125
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ld02m"]
+_data = {
+&"RESET": SubResource("Animation_jodlv"),
+&"death": SubResource("Animation_vhvdk"),
+&"idle": SubResource("Animation_7ru85")
+}
+
+[node name="BoomBug" type="CharacterBody2D" unique_id=130225343 node_paths=PackedStringArray("mine_timer", "animation_player", "battle_stats")]
+collision_layer = 4
+script = ExtResource("1_dsx1x")
+mine_scene = ExtResource("2_afepx")
+mine_timer = NodePath("Timer")
+animation_player = NodePath("AnimationPlayer")
+battle_stats = NodePath("BattleStats")
+metadata/_custom_type_script = "uid://by0ke80lf4m6t"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=897119172]
+texture = ExtResource("2_vhvdk")
+hframes = 2
+vframes = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=181519596]
+position = Vector2(0, 13)
+shape = SubResource("CircleShape2D_pys40")
+
+[node name="BattleStats" type="Node" parent="." unique_id=1224597717]
+script = ExtResource("3_afepx")
+max_health = 5.0
+health = 5.0
+attack_speed = 1.0
+metadata/_custom_type_script = "uid://b7dim26fsiywx"
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=1909034894]
+offset_left = -57.0
+offset_top = -62.0
+offset_right = 58.0
+offset_bottom = -35.0
+
+[node name="Timer" type="Timer" parent="." unique_id=316741958]
+wait_time = 0.5
+one_shot = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1176015156]
+libraries/ = SubResource("AnimationLibrary_ld02m")

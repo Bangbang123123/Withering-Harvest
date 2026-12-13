@@ -1,6 +1,5 @@
 extends Enemy
 
-@export var stomp_scene: PackedScene
 @export var attack_cooldown: Timer
 @export var attack_range: float = 200.0
 @export var cooldown_duration: float = 1.5
@@ -89,16 +88,11 @@ func _on_landed() -> void:
 	animation_player.play(&"land")
 	
 	attack_cooldown.start(cooldown_duration)
+	var bodies:Array[Node2D] = $Hurtbox.get_overlapping_bodies()
+	
+	for body in bodies:
+		if body is Player:
+			body.direct_hit(battle_stats.attack_base)
+	
 	await get_tree().create_timer(1.0).timeout
 	in_attack = false
-
-func _spawn_projectile() -> void:
-	if !stomp_scene:
-		return
-	
-	var projectile: Projectile = stomp_scene.instantiate()
-	projectile.global_position = global_position
-	projectile.source = self
-	projectile.damage *= battle_stats.attack_base
-	
-	get_tree().current_scene.add_child(projectile)
