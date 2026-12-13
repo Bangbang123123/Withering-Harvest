@@ -79,8 +79,11 @@ func death() -> void:
 		$DeathFade.close(self)
 
 func show_death_menu() -> void:
-	var menu := GlobalMenuManager.open(&"Death", {"lost_items": lose_items()}) as DeathMenu
+	var lost: Array = lose_items()
+	var menu := GlobalMenuManager.open(&"Death", {"lost_items": lost}) as DeathMenu
 	menu.respawn_pressed.connect(respawn)
+	for item in lost: 
+		item.queue_free()
 
 func lose_items() -> Array:
 	var lost: Array = []
