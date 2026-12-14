@@ -39,6 +39,7 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	
 	audio_player = AudioStreamPlayer.new()
+	audio_player.bus = &"SFX"
 	add_child(audio_player)
 	
 	var stream := AudioStreamPolyphonic.new()
@@ -72,3 +73,7 @@ func stop_specific_sound(audio: AudiosEnum) -> void:
 
 func stop_all_sounds() -> void:
 	audio_player.stop()
+
+func set_SFX_volume(linear: float) -> void:
+	var index: int = AudioServer.get_bus_index(&"SFX")
+	AudioServer.set_bus_volume_db(index, linear_to_db(linear))

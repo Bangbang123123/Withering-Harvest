@@ -72,5 +72,5 @@ func update_pause() -> void:
 		if menu.pauses_game: should_pause = true
 	get_tree().paused = should_pause
 	GlobalAudioComponent.musics.set_music_volume(
-		0.3 if should_pause && GameSettings.music_volume < 0.3 
+		0.3 if should_pause && GameSettings.music_volume > 0.3 
 		else GameSettings.music_volume)
