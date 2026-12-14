@@ -19,11 +19,9 @@ scenes/4/scene = ExtResource("5_gd2av")
 scenes/5/scene = ExtResource("6_orpkk")
 scenes/6/scene = ExtResource("7_kipk7")
 scenes/7/scene = ExtResource("8_gd2av")
-<<<<<<< HEAD
-scenes/8/scene = ExtResource("8_0y3rl")
-=======
+
 scenes/8/scene = ExtResource("9_0y3rl")
->>>>>>> 719e8d07c3e29fa67f8d5771dfac79f4a8bc16f9
+
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_s1gee"]
 texture = ExtResource("4_orpkk")

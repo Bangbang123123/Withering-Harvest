@@ -1,6 +1,5 @@
 [gd_scene format=4 uid="uid://cyo16q4wsdx1f"]
 
-<<<<<<< HEAD:withering-harvest/assets/farming/farm.tscn
 [ext_resource type="Script" uid="uid://dk5aqk66b6mkt" path="res://assets/farming/farm.gd" id="1_rs7y1"]
 [ext_resource type="PackedScene" uid="uid://wybxah4u1wdp" path="res://assets/combat/rooms/area_1/start_room.tscn" id="2_afk8n"]
 [ext_resource type="PackedScene" uid="uid://1ru26dudy8fn" path="res://assets/combat/entities/item_drop/item_drop.tscn" id="3_rqak8"]
@@ -22,30 +21,6 @@
 [ext_resource type="PackedScene" uid="uid://cagm8krl38f62" path="res://assets/components/inventory/slot.tscn" id="19_bpiqm"]
 [ext_resource type="PackedScene" uid="uid://caacw7dsrhjys" path="res://assets/farming/blocks/crafting_table/crafting_table.tscn" id="20_ohocq"]
 [ext_resource type="PackedScene" uid="uid://ctr07dwqq78hv" path="res://assets/farming/blocks/alchemy_table/alchemy_table.tscn" id="21_0spli"]
-=======
-[ext_resource type="Script" uid="uid://dk5aqk66b6mkt" path="res://assets/farming/grid/grid_test.gd" id="1_8nwvy"]
-[ext_resource type="PackedScene" uid="uid://b3vy614cvlscq" path="res://assets/combat/entities/player/player.tscn" id="1_q4q4r"]
-[ext_resource type="PackedScene" uid="uid://ciothk7psi748" path="res://assets/resources/items/cultives/everbloom_seeds/everbloom_seed.tscn" id="2_4tisi"]
-[ext_resource type="PackedScene" uid="uid://1ru26dudy8fn" path="res://assets/combat/entities/item_drop/item_drop.tscn" id="2_7k714"]
-[ext_resource type="PackedScene" uid="uid://bww26nqebidwb" path="res://assets/resources/items/tools/watering_can/watering_can.tscn" id="3_uwstm"]
-[ext_resource type="PackedScene" uid="uid://wybxah4u1wdp" path="res://assets/combat/rooms/area_1/start_room.tscn" id="4_7k714"]
-[ext_resource type="PackedScene" uid="uid://sg80adddvb10" path="res://assets/resources/items/weapons/sword/sword.tscn" id="5_s1gee"]
-[ext_resource type="TileSet" uid="uid://o63bl84njr2b" path="res://_unused/new_tileset/new_tile_set.tres" id="6_pth8r"]
-[ext_resource type="PackedScene" uid="uid://dfucxipgxddwf" path="res://assets/resources/items/materials/soul_crystal/soul_crystal.tscn" id="6_r648n"]
-[ext_resource type="PackedScene" uid="uid://d0k5pamcvy48" path="res://assets/resources/items/materials/everbloom/everbloom.tscn" id="7_r648n"]
-[ext_resource type="PackedScene" uid="uid://dtwea5vt6me2a" path="res://assets/resources/items/artifacts/healing_crystal/healing_crystal.tscn" id="9_s1gee"]
-[ext_resource type="PackedScene" uid="uid://ibbdmr0qmq0y" path="res://assets/resources/items/artifacts/unstable_crystal/unstable_crystal.tscn" id="10_wdx02"]
-[ext_resource type="PackedScene" uid="uid://dghoe6hi2u223" path="res://assets/farming/blocks/chest/chest.tscn" id="11_4tisi"]
-[ext_resource type="PackedScene" uid="uid://ws1hflsslo48" path="res://assets/resources/items/materials/emberbloom/emberbloom.tscn" id="11_mw7kj"]
-[ext_resource type="PackedScene" uid="uid://cagm8krl38f62" path="res://assets/components/inventory/slot.tscn" id="11_uwstm"]
-[ext_resource type="PackedScene" uid="uid://ivkhd5awrl2c" path="res://assets/resources/items/materials/nightmare_fruit/nightmare_fruit.tscn" id="12_tvttv"]
-[ext_resource type="PackedScene" uid="uid://4s1mri7d47eo" path="res://assets/resources/items/materials/astral_core/astral_core.tscn" id="13_6ooml"]
-[ext_resource type="PackedScene" uid="uid://cud2v2m3rtj61" path="res://assets/resources/items/cultives/emberbloom_seeds/emberbloom_seeds.tscn" id="14_6uip2"]
-[ext_resource type="PackedScene" uid="uid://caacw7dsrhjys" path="res://assets/farming/blocks/crafting_table/crafting_table.tscn" id="14_wdx02"]
-[ext_resource type="PackedScene" uid="uid://cadllbdq2ouq0" path="res://assets/combat/entities/enemies/area_1/floating_flower/floating_flower.tscn" id="16_tvvhv"]
-[ext_resource type="PackedScene" uid="uid://ctr07dwqq78hv" path="res://assets/farming/blocks/alchemy_table/alchemy_table.tscn" id="18_s7agf"]
-[ext_resource type="PackedScene" uid="uid://dhq3bc73bgtgr" path="res://assets/combat/entities/enemies/area_1/boss/boss.tscn" id="21_tvvhv"]
->>>>>>> 719e8d07c3e29fa67f8d5771dfac79f4a8bc16f9:withering-harvest/assets/farming/grid/grid_test.tscn
 
 [node name="Farming" type="Node2D" unique_id=676931373 node_paths=PackedStringArray("item_held", "player")]
 script = ExtResource("1_rs7y1")
