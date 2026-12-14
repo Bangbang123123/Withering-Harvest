@@ -1,6 +1,8 @@
 class_name OvergrowthGolem extends Enemy
 
+@export var melee:PackedScene
 @export var simple_projectile:PackedScene
+@export var laser:PackedScene
 
 # Attack related
 var target_distance:float
@@ -16,21 +18,22 @@ var initial_sprite_y: float = 0.0
 # Attack cycle
 @export var close_range_threshold := 300.0
 var close_pattern: Array[String] = [
+	#"small_melee",
+	#"simple_shoot_spam",
+	#"circle_shoot",
 	"small_melee",
-	"simple_shoot_spam",
-	"circle_shoot",
-	"small_melee",
-	"simple_shoot_spam",
+	#"simple_shoot_spam",
 ]
 var far_pattern: Array[String] = [
-	"jump_attack",
-	"laser_beam",
-	"circle_shoot",
-	"jump_attack",
-	"laser_beam",
+	"small_melee",
+	#"jump_attack",
+	#"laser_beam",
+	#"circle_shoot",
+	#"jump_attack",
+	#"laser_beam",
 ]
 var cycle_index := 0
-var last_was_close := true
+var is_phase_2:bool = true
 
 func _ready() -> void:
 	$ProgressBar.max_value = battle_stats.max_health
@@ -38,12 +41,14 @@ func _process(delta: float) -> void:
 	if target:
 		$ProgressBar.value = battle_stats.health
 		$Sprite2D.flip_h = sign((target.global_position - global_position).x) < 0
+		#is_phase_2 = 2 * battle_stats.health <= battle_stats.max_health
 		
 		if battle_stats.health <= 0:
 			death()
 		else:
 			if !in_attack: execute_next_attack(target.global_position.distance_to(global_position))
 			elif is_jumping: _process_jump(delta)
+			move_and_slide()
 
 
 func execute_next_attack(player_distance: float) -> void:
@@ -70,16 +75,38 @@ func execute_next_attack(player_distance: float) -> void:
 
 # Small Melee
 func small_melee() -> void:
-	animation_player.play(&"small_melee")
-	await animation_player.animation_finished
-	if battle_stats.health <= 0 or !is_inside_tree(): return
+	if is_phase_2:
+		animation_player.play(&"dash_melee")
+		await animation_player.animation_finished
+		velocity = Vector2.ZERO
+		if battle_stats.health <= 0 or !is_inside_tree(): return
+	else:
+		animation_player.play(&"small_melee")
+		await animation_player.animation_finished
+		if battle_stats.health <= 0 or !is_inside_tree(): return
 	in_attack = false
-func melee_action() -> void:
-	var bodies:Array[Node2D] = $Hurtbox.get_overlapping_bodies()
+
+func start_dash() -> void:
+	velocity = direction * battle_stats.move_speed * 7
+func dash_melee_action() -> void:
+	var attack:AnimatedProjectile = melee.instantiate()
+	attack.damage = battle_stats.attack_base * 2
 	
-	for body in bodies:
-		if body is Player:
-			body.direct_hit(battle_stats.attack_base)
+	attack.source = self
+	attack.speed = 0.0
+	attack.global_position = global_position
+	get_parent().add_child(attack)
+	attack.activate()
+func melee_action() -> void:
+	var attack:AnimatedProjectile = melee.instantiate()
+	attack.damage = battle_stats.attack_base * 2
+	
+	attack.source = self
+	attack.speed = 0.0
+	add_child(attack)
+	attack.activate()
+	
+	velocity = Vector2.ZERO
 
 # Simple shoot spam
 func simple_shoot_spam() -> void:
@@ -87,6 +114,11 @@ func simple_shoot_spam() -> void:
 	await animation_player.animation_finished
 	if battle_stats.health <= 0 or !is_inside_tree(): return
 	animation_player.play(&"simple_shoot_spam_loop")
+	
+	if is_phase_2:
+		var start_angle:float = (target.global_position - global_position).angle()
+		spawn_laser_beam(start_angle + PI * 0.5)
+		spawn_laser_beam(start_angle - PI * 0.5)
 	
 	for i in range(7):
 		if i % 2 == 0:
@@ -100,6 +132,7 @@ func simple_shoot_spam() -> void:
 		if battle_stats.health <= 0 or !is_inside_tree(): return
 	
 	animation_player.stop()
+	await get_tree().create_timer(2).timeout
 	in_attack = false
 func spawn_bullet(angle:float) -> void:
 	if !simple_projectile: return
@@ -144,7 +177,6 @@ func _process_jump(delta: float) -> void:
 		is_jumping = false
 		velocity = Vector2.ZERO
 		_on_landed()
-	move_and_slide()
 func _on_landed() -> void:
 	animation_player.play(&"land")
 	
@@ -158,8 +190,31 @@ func _on_landed() -> void:
 	if battle_stats.health <= 0 or !is_inside_tree(): return
 	in_attack = false
 
+# Laser
 func laser_beam() -> void:
+	if !laser or !target:
+		in_attack = false
+		return
+	var start_angle:float = (target.global_position - global_position).angle()
+	animation_player.play("simple_shoot_spam")
+	await animation_player.animation_finished
+	if battle_stats.health <= 0 or !is_inside_tree(): return
+	animation_player.play("simple_shoot_spam_loop")
+	
+	var new_laser:LaserBeam = spawn_laser_beam(start_angle)
+	await new_laser.tree_exited
+	if battle_stats.health <= 0 or !is_inside_tree(): return
 	in_attack = false
+func spawn_laser_beam(start_angle:float,duration:float = 2.5) -> LaserBeam:
+	var new_laser:LaserBeam = laser.instantiate()
+	new_laser.global_position = global_position
+	new_laser.target_node = target
+	new_laser.rotation = start_angle
+	new_laser.source_node = self
+	new_laser.duration = duration
+	new_laser.damage = battle_stats.attack_base * 0.1
+	get_parent().add_child(new_laser)
+	return new_laser
 
 # Circle shoot
 var n_bullets:int = 32
@@ -169,7 +224,7 @@ func circle_shoot() -> void:
 	if battle_stats.health <= 0 or !is_inside_tree(): return
 	animation_player.play(&"simple_shoot_spam_loop")
 	
-	for i in range(24):
+	for i in range(12):
 		var random_angle:float = randf_range(0,2*PI)
 		for j in range(n_bullets):
 			spawn_bullet(random_angle + 2*j*PI/n_bullets)

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d27yvxpme084b"
-path="res://.godot/imported/attack_1.png-d9e2a2bda48e7eb1abad6ea8e5df6048.ctex"
+uid="uid://c7cdqmtgsvtc8"
+path="res://.godot/imported/laser_1.png-e2d156aa8bcc8f0f0747932bb2fc055a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/combat/entities/enemies/area_1/boss/attack_1/attack_1.png"
-dest_files=["res://.godot/imported/attack_1.png-d9e2a2bda48e7eb1abad6ea8e5df6048.ctex"]
+source_file="res://assets/combat/entities/enemies/area_1/boss/laser/laser_1.png"
+dest_files=["res://.godot/imported/laser_1.png-e2d156aa8bcc8f0f0747932bb2fc055a.ctex"]
 
 [params]
 

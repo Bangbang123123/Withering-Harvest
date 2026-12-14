@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://bqpchrxliwgm3"]
+
+[ext_resource type="Script" uid="uid://cfi3r6rcgfkit" path="res://assets/combat/entities/enemies/area_1/boss/laser/laser.gd" id="1_4o56u"]
+[ext_resource type="Texture2D" uid="uid://o6chewe2t7s7" path="res://assets/combat/entities/enemies/area_1/boss/laser/laser_0.png" id="2_gwdx8"]
+[ext_resource type="Texture2D" uid="uid://c7cdqmtgsvtc8" path="res://assets/combat/entities/enemies/area_1/boss/laser/laser_1.png" id="3_n3f60"]
+[ext_resource type="Texture2D" uid="uid://beivut8e2iuys" path="res://assets/combat/entities/enemies/area_1/boss/laser/laser_2.png" id="4_rbwkm"]
+[ext_resource type="Texture2D" uid="uid://rsu52bna6lgq" path="res://assets/combat/entities/enemies/area_1/boss/laser/laser_3.png" id="5_2qp8c"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_l6f1r"]
+radius = 0.01
+
+[sub_resource type="AnimatedTexture" id="AnimatedTexture_iais0"]
+frames = 4
+frame_0/texture = ExtResource("2_gwdx8")
+frame_0/duration = 0.13
+frame_1/texture = ExtResource("3_n3f60")
+frame_1/duration = 0.13
+frame_2/texture = ExtResource("4_rbwkm")
+frame_2/duration = 0.13
+frame_3/texture = ExtResource("5_2qp8c")
+frame_3/duration = 0.13
+
+[node name="LaserBeam" type="Area2D" unique_id=137239399]
+script = ExtResource("1_4o56u")
+metadata/_custom_type_script = "uid://cfi3r6rcgfkit"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=196562960]
+shape = SubResource("CircleShape2D_l6f1r")
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=1852034690]
+
+[node name="Line2D" type="Line2D" parent="." unique_id=1038500394]
+width = 50.0
+texture = SubResource("AnimatedTexture_iais0")
+texture_mode = 1
+
+[node name="HitTimer" type="Timer" parent="." unique_id=1814921929]
+wait_time = 0.02

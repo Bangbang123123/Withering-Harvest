@@ -62,7 +62,7 @@ func hit(source:Area2D) -> void:
 		else:
 			battle_stats.health -= source.damage
 			source.hit()
-func direct_hit(damage:int) -> void:
+func direct_hit(damage:float) -> void:
 	if !state_machine.test_state(states.DEATH):
 		if state_machine.current_state is DefenseState and state_machine.current_state.defense_current_time <= parry_window:
 			GlobalAudioComponent.play_sound(GlobalAudioComponent.AudiosEnum.Parry)

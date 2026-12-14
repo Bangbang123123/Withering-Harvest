@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c1mwtb3a6n4gh"
-path="res://.godot/imported/attack_2.png-fc12117a4b393fdb7ee1c09953bc0996.ctex"
+uid="uid://chqqufevugi3j"
+path="res://.godot/imported/melee.png-4a4f11ba2358cd13b35b0ea191d02026.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/combat/entities/enemies/area_1/boss/attack_2/attack_2.png"
-dest_files=["res://.godot/imported/attack_2.png-fc12117a4b393fdb7ee1c09953bc0996.ctex"]
+source_file="res://assets/combat/entities/enemies/area_1/boss/melee/melee.png"
+dest_files=["res://.godot/imported/melee.png-4a4f11ba2358cd13b35b0ea191d02026.ctex"]
 
 [params]
 

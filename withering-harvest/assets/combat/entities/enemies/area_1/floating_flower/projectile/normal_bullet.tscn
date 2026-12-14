@@ -62,3 +62,5 @@ vframes = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1812322609]
 shape = SubResource("CircleShape2D_hydh0")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

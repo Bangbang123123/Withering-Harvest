@@ -21,6 +21,7 @@
 [ext_resource type="PackedScene" uid="uid://cagm8krl38f62" path="res://assets/components/inventory/slot.tscn" id="19_bpiqm"]
 [ext_resource type="PackedScene" uid="uid://caacw7dsrhjys" path="res://assets/farming/blocks/crafting_table/crafting_table.tscn" id="20_ohocq"]
 [ext_resource type="PackedScene" uid="uid://ctr07dwqq78hv" path="res://assets/farming/blocks/alchemy_table/alchemy_table.tscn" id="21_0spli"]
+[ext_resource type="PackedScene" uid="uid://dhq3bc73bgtgr" path="res://assets/combat/entities/enemies/area_1/boss/boss.tscn" id="22_afk8n"]
 
 [node name="Farming" type="Node2D" unique_id=676931373 node_paths=PackedStringArray("item_held", "player")]
 script = ExtResource("1_rs7y1")
@@ -109,6 +110,10 @@ world = NodePath("..")
 [node name="AlchemyTable" parent="." unique_id=487206637 node_paths=PackedStringArray("world") instance=ExtResource("21_0spli")]
 position = Vector2(1059, 774)
 world = NodePath("..")
+
+[node name="Boss" parent="." unique_id=686078991 node_paths=PackedStringArray("target") instance=ExtResource("22_afk8n")]
+position = Vector2(1230, 939)
+target = NodePath("../Player")
 
 [connection signal="body_entered" from="Systems/TileMapLayer/FarmDoor" to="Systems/TileMapLayer/FarmDoor" method="_on_body_entered"]
 
