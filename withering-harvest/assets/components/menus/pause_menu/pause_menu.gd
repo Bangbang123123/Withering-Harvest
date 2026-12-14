@@ -27,4 +27,5 @@ func on_save() -> void:
 
 func on_menu() -> void:
 	GlobalMenuManager.close_all()
+	GlobalSaveManager.save_game()
 	get_tree().change_scene_to_file(main_menu_scene)

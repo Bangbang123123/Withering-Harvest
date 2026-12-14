@@ -68,3 +68,10 @@ func _log_result(action: String, err: Error) -> void:
 
 func _apply_to_storage(storage: SaveableStorage, storage_data: StorageSaveData) -> void:
 	storage.apply_storage_data(storage_data)
+
+func has_save() -> bool:
+	return ResourceLoader.exists(SAVE_PATH)
+
+func delete_save() -> void:
+	if has_save():
+		DirAccess.remove_absolute(SAVE_PATH)

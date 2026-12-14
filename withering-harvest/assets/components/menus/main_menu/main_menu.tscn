@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cu56cbgjgu1vv" path="res://assets/components/menus/main_menu/main_menu.gd" id="1_wxqi7"]
 
-[node name="MainMenu" type="Control" unique_id=17733809 node_paths=PackedStringArray("settings_button", "start_button", "quit_button", "load_button")]
+[node name="MainMenu" type="Control" unique_id=17733809 node_paths=PackedStringArray("settings_button", "new_game_button", "quit_button", "load_button")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -12,7 +12,7 @@ grow_vertical = 2
 script = ExtResource("1_wxqi7")
 main_menu_scene = "uid://cyo16q4wsdx1f"
 settings_button = NodePath("CenterContainer/VBoxContainer/SettingsButton")
-start_button = NodePath("CenterContainer/VBoxContainer/StartButton")
+new_game_button = NodePath("CenterContainer/VBoxContainer/NewGameButton")
 quit_button = NodePath("CenterContainer/VBoxContainer/QuitButton")
 load_button = NodePath("CenterContainer/VBoxContainer/LoadButton")
 
@@ -29,10 +29,10 @@ custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="StartButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=899101333]
+[node name="NewGameButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=899101333]
 layout_mode = 2
 theme_override_font_sizes/font_size = 30
-text = "Start"
+text = "New Game"
 
 [node name="LoadButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=802895344]
 layout_mode = 2
