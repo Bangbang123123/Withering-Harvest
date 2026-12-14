@@ -9,7 +9,7 @@ script = ExtResource("1_xml42")
 doors = {
 0: NodePath("Doors/Door"),
 1: NodePath("Doors/Door3"),
-2: null,
+2: NodePath("Doors/Door4"),
 3: NodePath("Doors/Door2"),
 4: null
 }
@@ -20,6 +20,11 @@ tile_map_data = PackedByteArray("AAAAAAAAAgAEAAUAAAAAAAEAAgAEAAUAAAAAAAIAAgAEAAU
 tile_set = ExtResource("2_5fpts")
 
 [node name="Entities" type="TileMapLayer" parent="." unique_id=1465352501]
+tile_map_data = PackedByteArray("AAAJAAMAAQAAAAAAAwAJAAkAAQAAAAAAAwADAAYAAQAAAAAAAwAPAAYAAQAAAAAAAwA=")
+tile_set = ExtResource("2_5fpts")
+
+[node name="Entities2" type="TileMapLayer" parent="." unique_id=1014492655]
+tile_map_data = PackedByteArray("AAAJAAkAAQAAAAAABQAJAAMAAQAAAAAABQADAAYAAQAAAAAABQAPAAYAAQAAAAAABQADAAkAAQAAAAAAAwADAAMAAQAAAAAAAwAPAAMAAQAAAAAAAwAPAAkAAQAAAAAAAwA=")
 tile_set = ExtResource("2_5fpts")
 
 [node name="Doors" type="Node2D" parent="." unique_id=666406166]
@@ -34,3 +39,7 @@ position = Vector2(652, 44)
 [node name="Door3" parent="Doors" unique_id=1521141755 instance=ExtResource("3_m7kqh")]
 position = Vector2(524, 790)
 orientation = 1
+
+[node name="Door4" parent="Doors" unique_id=160603218 instance=ExtResource("3_m7kqh")]
+position = Vector2(1175, 410)
+orientation = 2

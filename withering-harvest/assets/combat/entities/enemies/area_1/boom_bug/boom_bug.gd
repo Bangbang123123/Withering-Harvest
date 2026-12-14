@@ -9,6 +9,12 @@ var target_direction: Vector2
 var target_distance: float
 var is_dropping_mines: bool = false
 
+@export var wander_interval_min: float = 3.0
+@export var wander_interval_max: float = 5.0
+
+var wander_direction: Vector2 = Vector2.ZERO
+var wander_time_left: float = 0.0
+
 func _ready() -> void:
 	# TEMPORARY
 	$ProgressBar.max_value = battle_stats.max_health
@@ -23,7 +29,7 @@ func _ready() -> void:
 		if not mine_timer.timeout.is_connected(_on_mine_timer_timeout):
 			mine_timer.timeout.connect(_on_mine_timer_timeout)
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	# TEMPORARY
 	$ProgressBar.value = battle_stats.health
 	if battle_stats.health <= 0:
@@ -31,30 +37,36 @@ func _physics_process(_delta: float) -> void:
 		death()
 		return
 
-	if not target or is_dead:
+	if is_dead:
 		velocity = Vector2.ZERO
 		_stop_mine_clock()
 		move_and_slide()
 		return
 
-	var to_target: Vector2 = target.global_position - global_position
-	target_distance = to_target.length()
-	target_direction = to_target.normalized()
-
-	$Sprite2D.flip_h = sign(target_direction.x) < 0
-
-	# Always run toward the player while alive
-	velocity = target_direction * battle_stats.move_speed
+	_update_wander(delta)
+	velocity = wander_direction * battle_stats.move_speed
+	if wander_direction.x != 0.0:
+		$Sprite2D.flip_h = wander_direction.x < 0.0
 	if animation_player and not animation_player.is_playing():
 		animation_player.play(&"idle")
 
-	# Start/keep the clock running when within x distance, stop it if out of range
-	if target_distance <= trigger_distance:
-		_start_mine_clock()
+	# Minas só quando o jogador está perto
+	if target:
+		target_distance = global_position.distance_to(target.global_position)
+		if target_distance <= trigger_distance:
+			_start_mine_clock()
+		else:
+			_stop_mine_clock()
 	else:
 		_stop_mine_clock()
 
 	move_and_slide()
+
+func _update_wander(delta: float) -> void:
+	wander_time_left -= delta
+	if wander_time_left <= 0.0 or get_slide_collision_count() > 0:
+		wander_direction = Vector2.from_angle(randf_range(0.0, TAU))
+		wander_time_left = randf_range(wander_interval_min, wander_interval_max)
 
 func _start_mine_clock() -> void:
 	if not mine_timer or is_dropping_mines:

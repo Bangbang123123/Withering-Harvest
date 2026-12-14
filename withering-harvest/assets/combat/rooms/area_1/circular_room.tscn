@@ -4,8 +4,15 @@
 [ext_resource type="TileSet" uid="uid://o63bl84njr2b" path="res://_unused/new_tileset/new_tile_set.tres" id="2_ybrmk"]
 [ext_resource type="PackedScene" uid="uid://cjy8so6fidegf" path="res://assets/combat/rooms/room_logic/door.tscn" id="3_jejlo"]
 
-[node name="CircularRoom" type="Node2D" unique_id=1587376633]
+[node name="CircularRoom" type="Node2D" unique_id=1587376633 node_paths=PackedStringArray("doors")]
 script = ExtResource("1_40ab3")
+doors = {
+0: NodePath("Doors/Door4"),
+1: NodePath("Doors/Door3"),
+2: NodePath("Doors/Door"),
+3: NodePath("Doors/Door2"),
+4: null
+}
 metadata/_custom_type_script = "uid://cx8epq51813x2"
 
 [node name="Blocks" type="TileMapLayer" parent="." unique_id=1175484110]
@@ -13,6 +20,11 @@ tile_map_data = PackedByteArray("AAAAAAUAAgAEAAUAAAAAAAYAAgAEAAUAAAAAAAcAAgAEAAU
 tile_set = ExtResource("2_ybrmk")
 
 [node name="Entities" type="TileMapLayer" parent="." unique_id=51239136]
+tile_map_data = PackedByteArray("AAAFAAgAAQAAAAAABAAMAAQAAQAAAAAABAALAAYAAQAAAAAABwAHAAYAAQAAAAAABwAJAAYAAQAAAAAAAwA=")
+tile_set = ExtResource("2_ybrmk")
+
+[node name="Entities2" type="TileMapLayer" parent="." unique_id=1086472845]
+tile_map_data = PackedByteArray("AAAHAAYAAQAAAAAAAwALAAYAAQAAAAAAAwAJAAYAAQAAAAAABgAJAAgAAQAAAAAABwAJAAQAAQAAAAAABwA=")
 tile_set = ExtResource("2_ybrmk")
 
 [node name="Doors" type="Node2D" parent="." unique_id=1138566520]
@@ -28,3 +40,6 @@ orientation = 2
 [node name="Door3" parent="Doors" unique_id=2059638957 instance=ExtResource("3_jejlo")]
 position = Vector2(524, 790)
 orientation = 1
+
+[node name="Door4" parent="Doors" unique_id=1680291195 instance=ExtResource("3_jejlo")]
+position = Vector2(607, 39)
