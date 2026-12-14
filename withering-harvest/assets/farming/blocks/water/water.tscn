@@ -6,7 +6,7 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 size = Vector2(64, 64)
 
-[node name="Water" type="Area2D" unique_id=698247308]
+[node name="Water" type="Area2D" unique_id=1123500449]
 script = ExtResource("1_m0bcl")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1220174034]
@@ -14,3 +14,10 @@ texture = ExtResource("1_1ouij")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1422489332]
 shape = SubResource("RectangleShape2D_g4v7s")
+debug_color = Color(0.90665084, 0.00014323712, 0.7527062, 0.41960785)
+
+[node name="RigidBody2D" type="StaticBody2D" parent="." unique_id=1126190167]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D" unique_id=1355919385]
+shape = SubResource("RectangleShape2D_g4v7s")
+debug_color = Color(0.90665084, 0.00014323712, 0.7527062, 0.41960785)

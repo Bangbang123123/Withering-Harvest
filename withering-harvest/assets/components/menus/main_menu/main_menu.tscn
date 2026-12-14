@@ -1,3 +1,35 @@
 [gd_scene format=3 uid="uid://cnihhbpctlvhc"]
 
+[ext_resource type="Script" uid="uid://cu56cbgjgu1vv" path="res://assets/components/menus/main_menu/main_menu.gd" id="1_wxqi7"]
+
 [node name="MainMenu" type="Node2D" unique_id=371820446]
+script = ExtResource("1_wxqi7")
+
+[node name="SettingsButton" type="Button" parent="." unique_id=1769480616]
+offset_left = 522.0
+offset_top = 240.0
+offset_right = 605.0
+offset_bottom = 264.0
+text = "Settings
+"
+
+[node name="StartButton" type="Button" parent="." unique_id=899101333]
+offset_left = 533.0
+offset_top = 189.0
+offset_right = 596.0
+offset_bottom = 213.0
+text = "Start"
+
+[node name="QuitButton" type="Button" parent="." unique_id=33532846]
+offset_left = 537.0
+offset_top = 345.0
+offset_right = 586.0
+offset_bottom = 369.0
+text = "Quit"
+
+[node name="LoadButton" type="Button" parent="." unique_id=802895344]
+offset_left = 523.0
+offset_top = 289.0
+offset_right = 614.0
+offset_bottom = 313.0
+text = "Load Save"

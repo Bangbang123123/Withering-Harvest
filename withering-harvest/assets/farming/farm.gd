@@ -3,7 +3,6 @@ extends World
 @export var room1:PackedScene
 
 func _ready() -> void:
-	$Control/exit.pressed.connect(exit);
 	create_item_drop(&"Sword",1,Vector2.ZERO)
 	create_item_drop(&"WateringCan",1,Vector2.ZERO)
 	#create_item_drop(&"Everbloom", 2, Vector2.ZERO)

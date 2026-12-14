@@ -11,7 +11,8 @@ enum MenuEnum {
 
 var menus: Dictionary[MenuEnum, PackedScene] = {
 	MenuEnum.Death: load("res://assets/components/menus/death_menu/death_menu.tscn"),
-	MenuEnum.Pause: load("res://assets/components/menus/pause_menu/pause_menu.tscn")
+	MenuEnum.Pause: load("res://assets/components/menus/pause_menu/pause_menu.tscn"),
+	MenuEnum.MainMenu: load("res://assets/components/menus/main_menu/main_menu.tscn")
 }
 var stack: Array[Menu] = []
 
