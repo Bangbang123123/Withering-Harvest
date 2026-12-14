@@ -6,9 +6,11 @@
 [node name="DeathMenu" type="CanvasLayer" unique_id=372643554 node_paths=PackedStringArray("item_list", "respawn_button", "main_menu_button")]
 layer = 4
 script = ExtResource("1_fwqhq")
+main_menu_scene = "uid://cnihhbpctlvhc"
 item_list = NodePath("Control/ItemList")
 respawn_button = NodePath("Control/RespawnButton")
 main_menu_button = NodePath("Control/MainMenuButton")
+can_go_back = false
 
 [node name="Control" type="Control" parent="." unique_id=1492147318]
 layout_mode = 3

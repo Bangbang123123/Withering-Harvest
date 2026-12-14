@@ -1,7 +1,8 @@
 class_name DeathMenu extends Menu
 
 signal respawn_pressed
-signal main_menu_pressed
+
+@export_file("main_menu.tscn") var main_menu_scene: String
 
 @export var item_list: VBoxContainer
 @export var respawn_button: Button
@@ -39,5 +40,5 @@ func on_respawn() -> void:
 	respawn_pressed.emit()
 
 func on_main_menu() -> void:
-	GlobalMenuManager.back()
-	main_menu_pressed.emit()
+	GlobalMenuManager.close_all()
+	get_tree().change_scene_to_file(main_menu_scene)

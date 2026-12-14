@@ -5,19 +5,22 @@ var can_pause: bool = false
 enum MenuEnum {
 	Death,
 	Pause,
-	Options,
+	Settings,
 	MainMenu
 }
 
 var menus: Dictionary[MenuEnum, PackedScene] = {
 	MenuEnum.Death: load("res://assets/components/menus/death_menu/death_menu.tscn"),
 	MenuEnum.Pause: load("res://assets/components/menus/pause_menu/pause_menu.tscn"),
-	MenuEnum.MainMenu: load("res://assets/components/menus/main_menu/main_menu.tscn")
+	MenuEnum.MainMenu: load("res://assets/components/menus/main_menu/main_menu.tscn"),
+	MenuEnum.Settings: load("res://assets/components/menus/settings_menu/settings_menu.tscn")
 }
 var stack: Array[Menu] = []
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	GameSettings.load_settings()
+	GameSettings.apply()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if !event.is_action_pressed("pause"): return
@@ -68,4 +71,6 @@ func update_pause() -> void:
 	for menu in stack:
 		if menu.pauses_game: should_pause = true
 	get_tree().paused = should_pause
-	GlobalAudioComponent.musics.set_music_volume(0.3 if should_pause else 1.0)
+	GlobalAudioComponent.musics.set_music_volume(
+		0.3 if should_pause && GameSettings.music_volume < 0.3 
+		else GameSettings.music_volume)

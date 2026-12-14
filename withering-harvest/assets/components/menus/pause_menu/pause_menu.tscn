@@ -5,6 +5,7 @@
 
 [node name="PauseMenu" type="CanvasLayer" unique_id=2091273517 node_paths=PackedStringArray("resume_button", "settings_button", "save_button", "menu_button")]
 script = ExtResource("1_audij")
+main_menu_scene = "uid://cnihhbpctlvhc"
 resume_button = NodePath("Control/CenterContainer/VBoxContainer/ResumeButton")
 settings_button = NodePath("Control/CenterContainer/VBoxContainer/SettingsButton")
 save_button = NodePath("Control/CenterContainer/VBoxContainer/SaveButton")

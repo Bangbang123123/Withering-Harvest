@@ -1,0 +1,98 @@
+[gd_scene format=3 uid="uid://f8x8onlsvynh"]
+
+[ext_resource type="Script" uid="uid://co0ifmj6jupwk" path="res://assets/components/menus/settings_menu/settings_menu.gd" id="1_kbnaf"]
+
+[node name="SettingsMenu" type="CanvasLayer" unique_id=389977416 node_paths=PackedStringArray("master_slider", "music_slider", "sfx_slider", "fullscreen_check", "back_button")]
+layer = 10
+script = ExtResource("1_kbnaf")
+master_slider = NodePath("Control/CenterContainer/VBoxContainer/GridContainer/HSlider")
+music_slider = NodePath("Control/CenterContainer/VBoxContainer/GridContainer/HSlider2")
+sfx_slider = NodePath("Control/CenterContainer/VBoxContainer/GridContainer/HSlider3")
+fullscreen_check = NodePath("Control/CenterContainer/VBoxContainer/GridContainer/CheckBox")
+back_button = NodePath("Control/CenterContainer/VBoxContainer/BackButton")
+
+[node name="Control" type="Control" parent="." unique_id=1696863475]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=145723723]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.5686275)
+
+[node name="CenterContainer" type="CenterContainer" parent="Control" unique_id=504735306]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/CenterContainer" unique_id=198100078]
+layout_mode = 2
+theme_override_constants/separation = 40
+
+[node name="Settings" type="Label" parent="Control/CenterContainer/VBoxContainer" unique_id=318409999]
+custom_minimum_size = Vector2(300, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 60
+text = "Options"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GridContainer" type="GridContainer" parent="Control/CenterContainer/VBoxContainer" unique_id=59841498]
+layout_mode = 2
+theme_override_constants/h_separation = 40
+theme_override_constants/v_separation = 24
+columns = 2
+
+[node name="MasterSounds" type="Label" parent="Control/CenterContainer/VBoxContainer/GridContainer" unique_id=95626988]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Master Sounds"
+
+[node name="HSlider" type="HSlider" parent="Control/CenterContainer/VBoxContainer/GridContainer" unique_id=817572552]
+custom_minimum_size = Vector2(300, 48)
+layout_mode = 2
+
+[node name="MusicsVolume" type="Label" parent="Control/CenterContainer/VBoxContainer/GridContainer" unique_id=1502024961]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Musics"
+
+[node name="HSlider2" type="HSlider" parent="Control/CenterContainer/VBoxContainer/GridContainer" unique_id=1852334445]
+custom_minimum_size = Vector2(300, 48)
+layout_mode = 2
+
+[node name="SFXVolume" type="Label" parent="Control/CenterContainer/VBoxContainer/GridContainer" unique_id=367645863]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Sound Effects"
+
+[node name="HSlider3" type="HSlider" parent="Control/CenterContainer/VBoxContainer/GridContainer" unique_id=1782899123]
+custom_minimum_size = Vector2(300, 48)
+layout_mode = 2
+
+[node name="Fullscreen" type="Label" parent="Control/CenterContainer/VBoxContainer/GridContainer" unique_id=2094121033]
+custom_maximum_size = Vector2(-1, 35)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Fullscreen
+"
+
+[node name="CheckBox" type="CheckBox" parent="Control/CenterContainer/VBoxContainer/GridContainer" unique_id=32835484]
+layout_mode = 2
+
+[node name="BackButton" type="Button" parent="Control/CenterContainer/VBoxContainer" unique_id=17846118]
+custom_minimum_size = Vector2(300, 48)
+layout_mode = 2
+text = "Back"

@@ -1,4 +1,4 @@
-extends Node2D
+extends Control
 
 @export_file("farm.tscn") var main_menu_scene: String
 
@@ -12,9 +12,10 @@ func _ready() -> void:
 	start_button.pressed.connect(on_start)
 	quit_button.pressed.connect(on_quit)
 	load_button.pressed.connect(on_load)
+	GlobalAudioComponent.musics.set_scene(GlobalAudioComponent.musics.SceneEnum.MainMenu)
 
 func on_settings() -> void:
-	pass
+	GlobalMenuManager.open(GlobalMenuManager.MenuEnum.Settings)
 
 func on_start() -> void:
 	GlobalMenuManager.close_all()

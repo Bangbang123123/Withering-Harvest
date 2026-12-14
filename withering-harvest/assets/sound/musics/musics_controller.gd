@@ -8,7 +8,8 @@ enum SceneEnum {
 	Boss,
 	Empty,
 	Death,
-	Credits
+	Credits,
+	MainMenu
 }
 
 var packs: Dictionary[SceneEnum, Array] = {
@@ -17,7 +18,7 @@ var packs: Dictionary[SceneEnum, Array] = {
 		load("res://assets/sound/musics/Quiet Place.mp3"),
 	],
 	SceneEnum.Combat: [
-		#load("res://assets/sound/musics/Sirens.mp3"),
+		load("res://assets/sound/musics/Sirens.mp3"),
 		load("res://assets/sound/musics/Wild Feelings.mp3"),
 	],
 	SceneEnum.Boss: [
@@ -27,6 +28,9 @@ var packs: Dictionary[SceneEnum, Array] = {
 		load("res://assets/sound/musics/Cruel World.mp3")
 	],
 	SceneEnum.Credits: [
+		load("res://assets/sound/musics/Withering Harvest.mp3")
+	],
+	SceneEnum.MainMenu: [
 		load("res://assets/sound/musics/Withering Harvest.mp3")
 	]
 }

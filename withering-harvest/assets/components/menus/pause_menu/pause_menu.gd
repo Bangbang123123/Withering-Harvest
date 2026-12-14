@@ -1,5 +1,7 @@
 class_name PauseMenu extends Menu
 
+@export_file("main_menu.tscn") var main_menu_scene: String
+
 @export var resume_button: Button
 @export var settings_button: Button
 @export var save_button: Button
@@ -18,10 +20,11 @@ func on_resume() -> void:
 	GlobalMenuManager.back()
 
 func on_settings() -> void:
-	GlobalMenuManager.open(GlobalMenuManager.MenuEnum.Pause)
+	GlobalMenuManager.open(GlobalMenuManager.MenuEnum.Settings)
 	
 func on_save() -> void:
 	GlobalSaveManager.save_game()
 
 func on_menu() -> void:
-	pass
+	GlobalMenuManager.close_all()
+	get_tree().change_scene_to_file(main_menu_scene)

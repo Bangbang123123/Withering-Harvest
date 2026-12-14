@@ -12,11 +12,15 @@ func _ready() -> void:
 func activate() -> void:
 	var closest_body:Interactible = hotbar.get_interactible(hotbar.selected_slot.item_held.item_resource)
 	if closest_body:
-		if closest_body is FarmBlock and closest_body.state == FarmBlock.FarmState.PLANTED and charges > 0:
-			if closest_body.interact(hotbar.selected_slot.item_held.item_resource):
-				charges -= 1
-				update_view()
-				GlobalAudioComponent.play_sound(GlobalAudioComponent.AudiosEnum.WateringcanWatering)
+		if closest_body is FarmBlock:
+			if charges > 0 and closest_body.state == FarmBlock.FarmState.PLANTED:
+				if closest_body.interact(hotbar.selected_slot.item_held.item_resource):
+					charges -= 1
+					update_view()
+					GlobalAudioComponent.play_sound(GlobalAudioComponent.AudiosEnum.WateringcanWatering)
+					return
+			if closest_body.state == FarmBlock.FarmState.READY:
+				closest_body.interact(null)
 		elif closest_body is Water:
 			if charges == max_charges: return
 			charges = max_charges
