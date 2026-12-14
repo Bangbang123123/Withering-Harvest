@@ -39,5 +39,13 @@ func apply_storage_data(data: StorageSaveData) -> void:
 			new_item.item_logic.charges = slot_data.charges
 		add_item_to_slot(slot,new_item)
 
+func register() -> void:
+	assert(not storage_id.is_empty(), "%s precisa de storage_id no Inspector" % name)
+	GlobalSaveManager.register_storage(storage_id, self)
+
+func _exit_tree() -> void:
+	if !storage_id.is_empty():
+		GlobalSaveManager.unregister_storage(storage_id)
+
 @abstract func remove_item_from_slot(slot: Slot) -> void
 @abstract func add_item_to_slot(slot:Slot,item:Item) -> void

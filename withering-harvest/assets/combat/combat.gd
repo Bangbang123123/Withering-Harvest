@@ -31,8 +31,8 @@ func collect_item(item:Item) -> int:
 
 # Debug Buttons
 func _ready() -> void:
-	var item:Item = generate_item_from_name("Sword")
-	player.collect_item(item)
+	GlobalSaveManager.load_game()
+	
 func spawn_boss() -> void:
 	var new_boss:OvergrowthGolem = boss_prefab.instantiate()
 	

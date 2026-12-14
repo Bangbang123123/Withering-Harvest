@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://d10ptcdsx6c47"]
+
+[ext_resource type="Script" uid="uid://cx8epq51813x2" path="res://assets/combat/rooms/room_logic/room.gd" id="1_y7ora"]
+
+[node name="DoubleBoxRoom" type="Node2D" unique_id=544074776]
+script = ExtResource("1_y7ora")
+metadata/_custom_type_script = "uid://cx8epq51813x2"

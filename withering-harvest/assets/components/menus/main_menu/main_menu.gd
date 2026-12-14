@@ -19,6 +19,7 @@ func on_settings() -> void:
 
 func on_new_game() -> void:
 	GlobalSaveManager.delete_save()
+	GlobalSaveManager.save_game()
 	GlobalMenuManager.close_all()
 	get_tree().change_scene_to_file(main_menu_scene)
 

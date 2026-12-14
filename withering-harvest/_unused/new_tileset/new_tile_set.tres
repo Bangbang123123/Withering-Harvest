@@ -1,5 +1,6 @@
 [gd_resource type="TileSet" format=3 uid="uid://o63bl84njr2b"]
 
+[ext_resource type="PackedScene" uid="uid://dg8oaxu1hn50t" path="res://assets/combat/rooms/combat_to_farm_door.tscn" id="2_2mc31"]
 [ext_resource type="PackedScene" uid="uid://elq3g71t5i2n" path="res://assets/farming/blocks/farm_block/farm_block.tscn" id="2_13q3s"]
 [ext_resource type="PackedScene" uid="uid://pv0hdiyb4f1x" path="res://assets/farming/blocks/water/water.tscn" id="3_vjafp"]
 [ext_resource type="Texture2D" uid="uid://b5yei10057wak" path="res://_unused/new_tileset/grass_dirt.png" id="4_orpkk"]
@@ -21,6 +22,7 @@ scenes/6/scene = ExtResource("7_kipk7")
 scenes/7/scene = ExtResource("8_gd2av")
 scenes/8/scene = ExtResource("9_0y3rl")
 scenes/9/scene = ExtResource("8_0y3rl")
+scenes/10/scene = ExtResource("2_2mc31")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_s1gee"]
 texture = ExtResource("4_orpkk")

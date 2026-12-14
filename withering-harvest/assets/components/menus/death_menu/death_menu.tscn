@@ -7,6 +7,7 @@
 layer = 4
 script = ExtResource("1_fwqhq")
 main_menu_scene = "uid://cnihhbpctlvhc"
+farm_scene = "uid://cyo16q4wsdx1f"
 item_list = NodePath("Control/ItemList")
 respawn_button = NodePath("Control/RespawnButton")
 main_menu_button = NodePath("Control/MainMenuButton")

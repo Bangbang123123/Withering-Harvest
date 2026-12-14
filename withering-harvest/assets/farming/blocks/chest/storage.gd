@@ -8,6 +8,8 @@ func _ready() -> void:
 			i.pressed.connect(slot_exchange.bind(world.item_held,i))
 		else:
 			assert(false,"All childs of Inventory must be Slots")
+	storage_id = "chest_1"
+	register()
 
 func slot_exchange(origin:Slot,destiny:Slot) -> void:
 	if origin.test_change(destiny.item_held) and destiny.test_change(origin.item_held):

@@ -36,6 +36,7 @@ func enter_room(target_room: Room, arrival_door_dir: Room.Dir, player: Node2D) -
 		if current_room.door_entered.is_connected(door_callable):
 			current_room.door_entered.disconnect(door_callable)
 		current_room.activate_room(false)
+		get_tree().call_group("item_drops", "queue_free")
 	
 	# Activate new
 	current_room = target_room

@@ -81,8 +81,7 @@ func death() -> void:
 
 func show_death_menu() -> void:
 	var lost: Array = lose_items()
-	var menu := GlobalMenuManager.open(GlobalMenuManager.MenuEnum.Death, {"lost_items": lost}) as DeathMenu
-	menu.respawn_pressed.connect(respawn)
+	var _menu := GlobalMenuManager.open(GlobalMenuManager.MenuEnum.Death, {"lost_items": lost}) as DeathMenu
 	for item in lost: 
 		item.queue_free()
 

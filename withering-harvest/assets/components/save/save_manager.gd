@@ -22,6 +22,9 @@ func unregister_storage(storage_id: String) -> void:
 func save_game() -> Error:
 	var save_data := GameSaveData.new()
 	
+	var previous := read_save_data()
+	if previous: save_data.storages = previous.storages.duplicate()
+	
 	for storage_id: String in _registered_storages:
 		var storage: SaveableStorage = _registered_storages[storage_id]
 		save_data.storages[storage_id] = storage.serialize_storage()
@@ -29,6 +32,11 @@ func save_game() -> Error:
 	var err := ResourceSaver.save(save_data, SAVE_PATH)
 	_log_result("SAVE", err)
 	return err
+
+func read_save_data() -> GameSaveData:
+	if not ResourceLoader.exists(SAVE_PATH): return null
+	var loaded := ResourceLoader.load(SAVE_PATH, "", ResourceLoader.CACHE_MODE_IGNORE)
+	return loaded as GameSaveData
 
 func load_game() -> Error:
 	if not ResourceLoader.exists(SAVE_PATH): return ERR_FILE_NOT_FOUND
@@ -41,7 +49,7 @@ func load_game() -> Error:
 	
 	for storage_id: String in save_data.storages:
 		if _registered_storages.has(storage_id):
-			var node: Node = _registered_storages[storage_id]
+			var node: Variant = _registered_storages[storage_id]
 			if is_instance_valid(node):
 				_apply_to_storage(node, save_data.storages[storage_id])
 				_pending_storages.erase(storage_id)

@@ -1,8 +1,7 @@
 class_name DeathMenu extends Menu
 
-signal respawn_pressed
-
 @export_file("main_menu.tscn") var main_menu_scene: String
+@export_file("farm.tscn") var farm_scene: String
 
 @export var item_list: VBoxContainer
 @export var respawn_button: Button
@@ -36,9 +35,11 @@ func create_row(item: Item) -> HBoxContainer:
 	return row
 
 func on_respawn() -> void:
-	GlobalMenuManager.back()
-	respawn_pressed.emit()
+	GlobalSaveManager.save_game()
+	GlobalMenuManager.close_all()
+	get_tree().change_scene_to_file(farm_scene)
 
 func on_main_menu() -> void:
+	GlobalSaveManager.save_game()
 	GlobalMenuManager.close_all()
 	get_tree().change_scene_to_file(main_menu_scene)

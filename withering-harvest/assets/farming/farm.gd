@@ -18,8 +18,8 @@ func _ready() -> void:
 	connect_farm_blocks.call_deferred()
 	
 	GlobalAudioComponent.musics.set_scene(GlobalAudioComponent.musics.SceneEnum.Farm)
-	GlobalSaveManager.register_storage("player_inventory",$Player/CanvasLayer/Inventory)
-	GlobalSaveManager.register_storage("chest_1",$Chest/Storage)
+	
+	GlobalSaveManager.load_game()
 
 func connect_farm_blocks() -> void:
 	for i in $Systems/TileMapLayer.get_children():

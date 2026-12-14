@@ -14,6 +14,8 @@ func _ready() -> void:
 	
 	world = player.world
 	item_held = player.get_item_held()
+	storage_id = "player_inventory"
+	register()
 	
 
 func _process(_delta: float) -> void:

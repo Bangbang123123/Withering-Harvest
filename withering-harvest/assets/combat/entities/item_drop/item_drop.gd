@@ -6,8 +6,10 @@ var velocity:float
 var direction:Vector2
 var speed:float = 900
 var player:Player = null
+var retry_time:float = 0.0
 
 func _ready() -> void:
+	add_to_group("item_drops")
 	if item and item.item_resource: 
 		$Sprite2D.texture = item.item_resource.icon
 		velocity = randf_range(50.0,200.0)
@@ -22,12 +24,23 @@ func _process(delta: float) -> void:
 		position += direction * speed * delta
 		if global_position.distance_squared_to(player.global_position) < 2500:
 			collect_item()
+	else:
+		retry_time -= delta
+		if retry_time <= 0.0:
+			retry_time = 0.5
+			for body in get_overlapping_bodies():
+				if body is Player:
+					player = body
+					break
 
 func collect_item() -> void:
 	var quantity_left:int = player.collect_item(item)
 	item.quantity -= quantity_left
 	if item.quantity <= 0:
 		queue_free()
+	elif quantity_left == 0:
+		player = null
+		retry_time = 2
 
 func _on_body_entered(body: Node2D) -> void:
 	if body is Player:
