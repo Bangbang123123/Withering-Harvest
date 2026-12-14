@@ -35,14 +35,15 @@ var last_was_close := true
 func _ready() -> void:
 	$ProgressBar.max_value = battle_stats.max_health
 func _process(delta: float) -> void:
-	$ProgressBar.value = battle_stats.health
-	$Sprite2D.flip_h = sign((target.global_position - global_position).x) < 0
-	
-	if battle_stats.health <= 0:
-		death()
-	else:
-		if !in_attack: execute_next_attack(target.global_position.distance_to(global_position))
-		elif is_jumping: _process_jump(delta)
+	if target:
+		$ProgressBar.value = battle_stats.health
+		$Sprite2D.flip_h = sign((target.global_position - global_position).x) < 0
+		
+		if battle_stats.health <= 0:
+			death()
+		else:
+			if !in_attack: execute_next_attack(target.global_position.distance_to(global_position))
+			elif is_jumping: _process_jump(delta)
 
 
 func execute_next_attack(player_distance: float) -> void:

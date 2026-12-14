@@ -2,8 +2,13 @@
 
 [ext_resource type="Script" uid="uid://cu56cbgjgu1vv" path="res://assets/components/menus/main_menu/main_menu.gd" id="1_wxqi7"]
 
-[node name="MainMenu" type="Node2D" unique_id=371820446]
+[node name="MainMenu" type="Node2D" unique_id=371820446 node_paths=PackedStringArray("settings_button", "start_button", "quit_button", "load_button")]
 script = ExtResource("1_wxqi7")
+main_menu_scene = "uid://cyo16q4wsdx1f"
+settings_button = NodePath("SettingsButton")
+start_button = NodePath("StartButton")
+quit_button = NodePath("QuitButton")
+load_button = NodePath("LoadButton")
 
 [node name="SettingsButton" type="Button" parent="." unique_id=1769480616]
 offset_left = 522.0

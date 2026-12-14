@@ -1,6 +1,6 @@
 extends Node2D
 
-@export_file("grid_test.tscn") var main_menu_scene: String
+@export_file("farm.tscn") var main_menu_scene: String
 
 @export var settings_button: Button
 @export var start_button: Button
