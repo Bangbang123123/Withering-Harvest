@@ -75,11 +75,13 @@ func small_melee() -> void:
 		await animation_player.animation_finished
 		velocity = Vector2.ZERO
 		if battle_stats.health <= 0 or !is_inside_tree(): return
+		animation_player.play(&"idle")
 		await get_tree().create_timer(1).timeout
 	else:
 		animation_player.play(&"small_melee")
 		await animation_player.animation_finished
 		if battle_stats.health <= 0 or !is_inside_tree(): return
+		animation_player.play(&"idle")
 		await get_tree().create_timer(1.5).timeout
 	in_attack = false
 func start_dash() -> void:
@@ -127,6 +129,7 @@ func simple_shoot_spam() -> void:
 		if battle_stats.health <= 0 or !is_inside_tree(): return
 	
 	animation_player.stop()
+	animation_player.play(&"idle")
 	await get_tree().create_timer(2).timeout
 	in_attack = false
 func spawn_bullet(angle:float) -> void:
@@ -184,6 +187,7 @@ func _on_landed() -> void:
 	
 	await animation_player.animation_finished
 	if battle_stats.health <= 0 or !is_inside_tree(): return
+	animation_player.play(&"idle")
 	await get_tree().create_timer(1.0).timeout
 	in_attack = false
 
@@ -193,14 +197,15 @@ func laser_beam() -> void:
 		in_attack = false
 		return
 	var start_angle:float = (target.global_position - global_position).angle()
-	animation_player.play("simple_shoot_spam")
+	animation_player.play(&"simple_shoot_spam")
 	await animation_player.animation_finished
 	if battle_stats.health <= 0 or !is_inside_tree(): return
-	animation_player.play("simple_shoot_spam_loop")
+	animation_player.play(&"simple_shoot_spam_loop")
 	
 	var new_laser:LaserBeam = spawn_laser_beam(start_angle)
 	await new_laser.tree_exited
 	if battle_stats.health <= 0 or !is_inside_tree(): return
+	animation_player.play(&"idle")
 	await get_tree().create_timer(2.0).timeout
 	in_attack = false
 func spawn_laser_beam(start_angle:float,duration:float = 2.5) -> LaserBeam:
@@ -230,6 +235,7 @@ func circle_shoot() -> void:
 		if battle_stats.health <= 0 or !is_inside_tree(): return
 	
 	animation_player.stop()
+	animation_player.play(&"idle")
 	await get_tree().create_timer(3.0).timeout
 	if battle_stats.health <= 0 or !is_inside_tree(): return
 	in_attack = false
