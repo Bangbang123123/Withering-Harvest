@@ -6,6 +6,7 @@ func change_state(state_name:StringName) -> void:
 	state_name = state_name.to_lower()
 	
 	# Stop current state
+	if state_name == &"dash" and !states[&"dash"].dash_cooldown.is_stopped(): return
 	if current_state:
 		current_state.exit()
 	var current_animation:StringName = animation.current_animation

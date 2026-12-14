@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://gx8ot58rbics" path="res://assets/combat/entities/enemies/area_1/floating_triple_flower/floating_3_flower.tscn" id="6_orpkk"]
 [ext_resource type="PackedScene" uid="uid://b07wriv5i2vci" path="res://assets/combat/entities/enemies/area_1/jumping_knight/jumping_knight.tscn" id="7_kipk7"]
 [ext_resource type="PackedScene" uid="uid://cxtolchekj0ob" path="res://assets/combat/entities/enemies/area_1/boom_bug/boom_bug.tscn" id="8_gd2av"]
+[ext_resource type="PackedScene" uid="uid://dhq3bc73bgtgr" path="res://assets/combat/entities/enemies/area_1/boss/boss.tscn" id="9_0y3rl"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_q4q4r"]
 resource_name = "atlas_test"
@@ -1013,6 +1014,7 @@ scenes/4/scene = ExtResource("5_gd2av")
 scenes/5/scene = ExtResource("6_orpkk")
 scenes/6/scene = ExtResource("7_kipk7")
 scenes/7/scene = ExtResource("8_gd2av")
+scenes/8/scene = ExtResource("9_0y3rl")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_s1gee"]
 texture = ExtResource("4_orpkk")

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b8gc381kuruyp"]
 
-[ext_resource type="Script" uid="uid://bnm0xhkv58gsa" path="res://assets/combat/entities/enemies/area_1/first_boss/attack_1/animated_attack.gd" id="1_0enu8"]
+[ext_resource type="Script" uid="uid://bnm0xhkv58gsa" path="res://assets/combat/entities/enemies/area_1/boss/attack_1/animated_attack.gd" id="1_0enu8"]
 [ext_resource type="Texture2D" uid="uid://bb3f12tb8lwwr" path="res://assets/combat/entities/enemies/area_1/boom_bug/explosion/unstable_crystal_explosion.png" id="2_me5wp"]
 
 [sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_17hn5"]

@@ -52,13 +52,14 @@ func _physics_process(delta: float) -> void:
 		
 
 # Attack and defense
-func hit(source:Projectile) -> void:
+func hit(source:Area2D) -> void:
+	if !source is Projectile: return
 	if !state_machine.test_state(states.DEATH):
 		if state_machine.current_state is DefenseState and state_machine.current_state.defense_current_time <= parry_window:
 			source.hit()
 			GlobalAudioComponent.play_sound(GlobalAudioComponent.AudiosEnum.Parry)
 			state_machine.change_state(states.IDLE)
-		elif !state_machine.test_state(states.DASH):
+		else:
 			battle_stats.health -= source.damage
 			source.hit()
 func direct_hit(damage:int) -> void:
@@ -66,7 +67,7 @@ func direct_hit(damage:int) -> void:
 		if state_machine.current_state is DefenseState and state_machine.current_state.defense_current_time <= parry_window:
 			GlobalAudioComponent.play_sound(GlobalAudioComponent.AudiosEnum.Parry)
 			state_machine.change_state(states.IDLE)
-		elif !state_machine.test_state(states.DASH):
+		else:
 			battle_stats.health -= damage
 func death() -> void:
 	if !state_machine.test_state(states.DEATH):

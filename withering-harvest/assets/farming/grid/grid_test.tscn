@@ -21,6 +21,7 @@
 [ext_resource type="PackedScene" uid="uid://caacw7dsrhjys" path="res://assets/farming/blocks/crafting_table/crafting_table.tscn" id="14_wdx02"]
 [ext_resource type="PackedScene" uid="uid://cadllbdq2ouq0" path="res://assets/combat/entities/enemies/area_1/floating_flower/floating_flower.tscn" id="16_tvvhv"]
 [ext_resource type="PackedScene" uid="uid://ctr07dwqq78hv" path="res://assets/farming/blocks/alchemy_table/alchemy_table.tscn" id="18_s7agf"]
+[ext_resource type="PackedScene" uid="uid://dhq3bc73bgtgr" path="res://assets/combat/entities/enemies/area_1/boss/boss.tscn" id="21_tvvhv"]
 
 [node name="Farming" type="Node2D" unique_id=676931373 node_paths=PackedStringArray("item_held", "player")]
 script = ExtResource("1_8nwvy")
@@ -119,5 +120,10 @@ position = Vector2(1059, 774)
 world = NodePath("..")
 
 [editable path="Chest"]
+
+[node name="Boss" parent="." unique_id=686078991 node_paths=PackedStringArray("target") instance=ExtResource("21_tvvhv")]
+position = Vector2(1847, 942)
+target = NodePath("../Player")
+
 [editable path="Player"]
 [editable path="Player/CanvasLayer/Inventory"]

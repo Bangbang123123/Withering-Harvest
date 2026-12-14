@@ -34,7 +34,7 @@ func _ready() -> void:
 	var item:Item = generate_item_from_name("Sword")
 	player.collect_item(item)
 func spawn_boss() -> void:
-	var new_boss:FirstBoss = boss_prefab.instantiate()
+	var new_boss:OvergrowthGolem = boss_prefab.instantiate()
 	
 	new_boss.target = $Player
 	

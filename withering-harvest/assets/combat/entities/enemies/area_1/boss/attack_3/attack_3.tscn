@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://djoua50vostet"]
 
 [ext_resource type="Script" uid="uid://unmqyngk1y7b" path="res://assets/combat/entities/projectile/projectile.gd" id="1_ljuu6"]
-[ext_resource type="Texture2D" uid="uid://ba1gsiijqiup4" path="res://assets/combat/entities/enemies/area_1/first_boss/attack_3/attack_3.png" id="2_coitl"]
+[ext_resource type="Texture2D" uid="uid://ba1gsiijqiup4" path="res://assets/combat/entities/enemies/area_1/boss/attack_3/attack_3.png" id="2_coitl"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
 radius = 96.0

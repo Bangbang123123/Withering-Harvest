@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dmm73iob8nj2k"]
 
 [ext_resource type="Script" uid="uid://cbu77utw3x51t" path="res://assets/world/world.gd" id="1_rclqq"]
-[ext_resource type="PackedScene" uid="uid://dhq3bc73bgtgr" path="res://assets/combat/entities/enemies/area_1/first_boss/boss.tscn" id="2_t8f2w"]
+[ext_resource type="PackedScene" uid="uid://dhq3bc73bgtgr" path="res://assets/combat/entities/enemies/area_1/boss/boss.tscn" id="2_t8f2w"]
 [ext_resource type="PackedScene" uid="uid://dlcgdtv83jxyb" path="res://assets/combat/entities/enemies/area_1/knight/knight.tscn" id="3_oh7uh"]
 [ext_resource type="PackedScene" uid="uid://1ru26dudy8fn" path="res://assets/combat/entities/item_drop/item_drop.tscn" id="4_v8xi1"]
 [ext_resource type="PackedScene" uid="uid://cud2v2m3rtj61" path="res://assets/resources/items/cultives/emberbloom_seeds/emberbloom_seeds.tscn" id="5_1xmt0"]
