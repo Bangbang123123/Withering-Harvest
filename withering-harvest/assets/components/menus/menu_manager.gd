@@ -44,8 +44,6 @@ func open(menu_name: MenuEnum, data: Dictionary = {}) -> Menu:
 	stack.append(menu)
 	update_pause()
 	
-	GlobalAudioComponent.musics.set_music_volume(0.3)
-	
 	return menu
 
 func back() -> void:
@@ -55,8 +53,6 @@ func back() -> void:
 	if !stack.is_empty():
 		stack.back().visible = true
 	update_pause()
-	
-	GlobalAudioComponent.musics.set_music_volume(1.0)
 
 func close_all() -> void:
 	while !stack.is_empty():
@@ -71,3 +67,4 @@ func update_pause() -> void:
 	for menu in stack:
 		if menu.pauses_game: should_pause = true
 	get_tree().paused = should_pause
+	GlobalAudioComponent.musics.set_music_volume(0.3 if should_pause else 1.0)

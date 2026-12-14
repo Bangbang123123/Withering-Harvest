@@ -97,12 +97,15 @@ func load_result() -> void:
 			current_recipe = recipe
 			current_quantity = quantity
 			break
-		
+	
+	var old_preview: Item = slot_result.item_held
+	
 	if current_recipe:
 		slot_result.update_item(craft(current_recipe))
 	else:
 		slot_result.update_item(null)
 		
+	if old_preview: old_preview.queue_free()
 func get_craft() -> void:
 	if !current_recipe or !slot_result.item_held: return
 	

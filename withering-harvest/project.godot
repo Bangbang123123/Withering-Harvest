@@ -31,9 +31,6 @@ gdscript/warnings/narrowing_conversion=0
 
 [display]
 
-window/size/viewport_width=1600
-window/size/viewport_height=900
-window/size/mode=2
 window/size/initial_position_type=3
 window/stretch/mode="viewport"
 window/stretch/aspect="expand"
@@ -49,6 +46,10 @@ folder_colors={
 "res://assets/resources/": "purple",
 "res://assets/sound/": "pink"
 }
+
+[gui]
+
+theme/custom_font="uid://647tvbebrkq7"
 
 [input]
 

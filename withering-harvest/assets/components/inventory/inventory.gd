@@ -55,9 +55,12 @@ func add_item(item: Item, quantity: int) -> int:
 		# Check if slot is completely empty
 		if slot.item_held == null and slot.test_change(item):
 			var transfer_amount: int = min(quantity, item.item_resource.max_stack)
-			
-			slot.item_held = item.duplicate()
-			call_deferred(&"activate_item",slot.item_held)
+
+			var new_item: Item = item.duplicate()
+			new_item.quantity = transfer_amount
+			slot.update_item(new_item)
+			call_deferred(&"activate_item", new_item)
+
 			quantity -= transfer_amount
 	
 	return quantity_base - quantity
@@ -72,26 +75,29 @@ func deactivate_item(item:Item) -> void:
 func count_item(item: Item) -> int:
 	var total:int = 0
 	for slot in item_slots:
+		if slot.input_locked or !slot.item_held: continue
 		if slot.item_held == item:
 			total += slot.item_held.quantity
 	return total
 func remove_item(item: Item, quantity: int) -> bool:
+	assert(quantity >= 0, "Removing negative value")
 	if count_item(item) < quantity: return false
-	# Failsafe to not take more than exists
-	if quantity < 0: assert(false,"Removing negative value")
 	
 	# Remove existing stacks of the same item
 	for slot in item_slots:
 		if quantity <= 0: break
-		if slot.input_locked: continue
+		if slot.input_locked or !slot.item_held: continue
 		
 		# Check if slot holds the exact same item and has room
 		if slot.item_held.item_equals(item):
 			var transfer_amount: int = min(quantity, slot.item_held.quantity)
-			
-			slot.item_held.quantity -= transfer_amount
-			if slot.item_held.quantity == 0: player.remove_child(slot.item_held)
 			quantity -= transfer_amount
+			
+			if transfer_amount == slot.item_held.quantity:
+				remove_item_from_slot(slot)
+			else:
+				slot.item_held.quantity -= transfer_amount
+				slot.update_item(slot.item_held)
 	
 	return true
 func remove_item_from_slot(slot: Slot) -> void:

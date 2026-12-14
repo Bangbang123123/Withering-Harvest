@@ -43,9 +43,12 @@ func add_item(item: Item, quantity: int) -> int:
 		# Check if slot is completely empty
 		if slot.item_held == null:
 			var transfer_amount: int = min(quantity, item.item_resource.max_stack)
-			
-			slot.item_held = item.duplicate()
-			call_deferred(&"activate_item",slot.item_held)
+
+			var new_item: Item = item.duplicate()
+			new_item.quantity = transfer_amount
+			slot.update_item(new_item)
+			call_deferred(&"activate_item", new_item)
+
 			quantity -= transfer_amount
 	
 	return quantity_base - quantity

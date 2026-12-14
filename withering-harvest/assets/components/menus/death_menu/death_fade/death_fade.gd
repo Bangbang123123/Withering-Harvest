@@ -24,7 +24,7 @@ func cover_screen() -> void:
 	var canvas: Transform2D = viewport.get_canvas_transform()
 	rect.size = viewport.get_visible_rect().size
 	rect.global_position = canvas.affine_inverse() * Vector2.ZERO
-	rect.scale = Vector2.ONE / canvas.get_scale()
+	rect.scale = Vector2.ONE / (canvas.get_scale() * global_scale)
 
 func close(target: Node2D, time: float = -1.0) -> void:
 	cover_screen()

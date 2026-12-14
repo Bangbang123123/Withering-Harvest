@@ -39,20 +39,36 @@ grow_vertical = 2
 [node name="VBoxContainer" type="VBoxContainer" parent="Control/CenterContainer" unique_id=1803912783]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="Control/CenterContainer/VBoxContainer" unique_id=2087517826]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("2_f4c51")
-theme_override_font_sizes/font_size = 32
-text = "Game Paused"
-
 [node name="ResumeButton" type="Button" parent="Control/CenterContainer/VBoxContainer" unique_id=1671914500]
+custom_minimum_size = Vector2(220, 0)
 layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "RESUME"
 
 [node name="SettingsButton" type="Button" parent="Control/CenterContainer/VBoxContainer" unique_id=122040065]
 layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "SETTINGS"
 
 [node name="SaveButton" type="Button" parent="Control/CenterContainer/VBoxContainer" unique_id=1628409958]
 layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "SAVE"
 
 [node name="MainMenuButton" type="Button" parent="Control/CenterContainer/VBoxContainer" unique_id=1311442165]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_f4c51")
+theme_override_font_sizes/font_size = 30
+text = "MAIN MENU"
+
+[node name="Label" type="Label" parent="Control" unique_id=2087517826]
+z_index = 10
+z_as_relative = false
+layout_mode = 0
+offset_left = 411.0
+offset_top = 140.0
+offset_right = 779.0
+offset_bottom = 196.0
+theme_override_fonts/font = ExtResource("2_f4c51")
+theme_override_font_sizes/font_size = 55
+text = "Game Paused"

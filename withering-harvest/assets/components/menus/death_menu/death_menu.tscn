@@ -20,10 +20,10 @@ grow_vertical = 2
 
 [node name="Label" type="Label" parent="Control" unique_id=1052674517]
 layout_mode = 0
-offset_left = 694.0
-offset_top = 218.0
-offset_right = 935.0
-offset_bottom = 328.0
+offset_left = 476.0
+offset_top = 175.0
+offset_right = 717.0
+offset_bottom = 285.0
 theme_override_fonts/font = ExtResource("2_2ov4y")
 theme_override_font_sizes/font_size = 45
 text = "YOU DEAD"
@@ -32,33 +32,33 @@ vertical_alignment = 1
 
 [node name="Label2" type="Label" parent="Control" unique_id=918703617]
 layout_mode = 0
-offset_left = 222.0
-offset_top = 209.0
-offset_right = 359.0
-offset_bottom = 239.0
+offset_left = 92.0
+offset_top = 124.0
+offset_right = 229.0
+offset_bottom = 154.0
 theme_override_fonts/font = ExtResource("2_2ov4y")
 theme_override_font_sizes/font_size = 29
 text = "items lost:"
 
 [node name="ItemList" type="VBoxContainer" parent="Control" unique_id=960885263]
 layout_mode = 0
-offset_left = 232.0
-offset_top = 257.0
-offset_right = 328.0
-offset_bottom = 309.0
+offset_left = 94.0
+offset_top = 166.0
+offset_right = 190.0
+offset_bottom = 218.0
 
 [node name="RespawnButton" type="Button" parent="Control" unique_id=594496728]
 layout_mode = 0
-offset_left = 891.0
-offset_top = 618.0
-offset_right = 987.0
-offset_bottom = 649.0
+offset_left = 723.0
+offset_top = 461.0
+offset_right = 819.0
+offset_bottom = 492.0
 text = "Respawn"
 
 [node name="MainMenuButton" type="Button" parent="Control" unique_id=1392224028]
 layout_mode = 0
-offset_left = 596.0
-offset_top = 620.0
-offset_right = 692.0
-offset_bottom = 651.0
+offset_left = 397.0
+offset_top = 462.0
+offset_right = 493.0
+offset_bottom = 493.0
 text = "Main Menu"

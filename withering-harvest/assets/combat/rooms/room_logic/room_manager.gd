@@ -12,6 +12,7 @@ var last_entered_msec: int = -10000
 var room_grid: Dictionary[Vector2i, Room] = {}
 var rooms: Array[Room] = []
 var current_room: Room = null
+var door_callable: Callable
 
 func _ready() -> void:
 	generate_rooms()
@@ -32,8 +33,8 @@ func enter_room(target_room: Room, arrival_door_dir: Room.Dir, player: Node2D) -
 	### Room change ###
 	# Deactivate old
 	if current_room:
-		if current_room.door_entered.is_connected(_on_room_door_entered):
-			current_room.door_entered.disconnect(_on_room_door_entered)
+		if current_room.door_entered.is_connected(door_callable):
+			current_room.door_entered.disconnect(door_callable)
 		current_room.activate_room(false)
 	
 	# Activate new
@@ -49,11 +50,13 @@ func enter_room(target_room: Room, arrival_door_dir: Room.Dir, player: Node2D) -
 		player.global_position = current_room.global_position + Vector2(256.0,0.0)
 	
 	# Connect door signals
-	if !current_room.door_entered.is_connected(_on_room_door_entered):
-		current_room.door_entered.connect(_on_room_door_entered.bind(player))
+	door_callable = _on_room_door_entered.bind(player)
+	if !current_room.door_entered.is_connected(door_callable):
+		current_room.door_entered.connect(door_callable)
 	
 	last_entered_msec = Time.get_ticks_msec()
 	$CanvasLayer/Minimap.update_state(room_grid, current_room)
+	
 func _on_room_door_entered(dir: Room.Dir, player: Node2D) -> void:
 	if !current_room: return
 	

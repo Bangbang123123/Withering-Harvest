@@ -21,7 +21,7 @@ func on_settings() -> void:
 	GlobalMenuManager.open(GlobalMenuManager.MenuEnum.Pause)
 	
 func on_save() -> void:
-	pass
+	GlobalSaveManager.save_game()
 
 func on_menu() -> void:
 	pass

@@ -36,7 +36,7 @@ func close_ui() -> void:
 	return_items()
 
 func return_items() -> void:
-	for slot in [slot_a, slot_b]:
+	for slot in [slot_a, slot_b, slot_c, slot_d]:
 		var item: Item = slot.item_held
 		if !item: continue
 		slot.update_item(null)

@@ -89,6 +89,7 @@ func lose_items() -> Array:
 	var lost: Array = []
 	for slot in inventory.item_slots:
 		if !slot.item_held: continue
+		if slot.input_locked: continue
 		
 		if (slot.item_held.item_resource.category == ItemResource.Category.WEAPON
 		or slot.item_held.item_resource.category == ItemResource.Category.TOOL
@@ -106,7 +107,6 @@ func lose_items() -> Array:
 	return lost
 
 func respawn() -> void:
-	$DeathFade.open()
 	get_tree().reload_current_scene()
 
 # Connection functions

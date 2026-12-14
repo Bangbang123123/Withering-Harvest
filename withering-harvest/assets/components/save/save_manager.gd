@@ -7,7 +7,9 @@ var _pending_storages: Dictionary[String,StorageSaveData] = {}
 
 func register_storage(storage_id: String, storage_node: SaveableStorage) -> void:
 	assert(not storage_id.is_empty(), "Storage must have a non-empty storage_id")
-	assert(not _registered_storages.has(storage_id), "Storage id must be unique")
+	
+	var old: Variant = _registered_storages.get(storage_id)
+	assert(old == null or not is_instance_valid(old), "Storage id must be unique")
 	_registered_storages[storage_id] = storage_node
 	
 	if _pending_storages.has(storage_id):
