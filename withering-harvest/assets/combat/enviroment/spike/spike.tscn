@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://csrgng2ndebca"]
+
+[ext_resource type="Script" uid="uid://dmjdlffjdytax" path="res://assets/combat/enviroment/spike/spike.gd" id="1_a0hcj"]
+[ext_resource type="Texture2D" uid="uid://57i3iwhagun" path="res://assets/combat/enviroment/spike/spikes.png" id="2_pq1h6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wjpuv"]
+size = Vector2(64, 64)
+
+[node name="Spike" type="Area2D" unique_id=236687636]
+collision_layer = 16
+collision_mask = 2
+script = ExtResource("1_a0hcj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=41318791]
+shape = SubResource("RectangleShape2D_wjpuv")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1476501860]
+texture = ExtResource("2_pq1h6")

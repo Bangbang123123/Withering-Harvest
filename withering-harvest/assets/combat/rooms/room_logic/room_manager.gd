@@ -81,7 +81,7 @@ func _on_room_door_entered(dir: Room.Dir, player: Node2D) -> void:
 
 
 # Generation of rooms
-func generate_rooms(total_rooms: int = 8, max_depth: int = 3, seed_value: int = 0) -> void:
+func generate_rooms(total_rooms: int = 4, max_depth: int = 5, seed_value: int = 0) -> void:
 	clear_rooms()
 	
 	var rng := RandomNumberGenerator.new()
