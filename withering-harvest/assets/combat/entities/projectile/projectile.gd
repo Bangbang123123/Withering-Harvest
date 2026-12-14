@@ -10,7 +10,7 @@ var time:float
 func _process(delta: float) -> void:
 	time += delta
 	position += direction * delta * speed
-	if source and source.global_position.distance_squared_to(global_position) >= 10000000 or time >= life_time:
+	if source and source.global_position.distance_squared_to(global_position) >= 1000000000 or time >= life_time:
 		call_deferred("queue_free")
 
 func hit() -> void:

@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://b07wriv5i2vci" path="res://assets/combat/entities/enemies/area_1/jumping_knight/jumping_knight.tscn" id="7_kipk7"]
 [ext_resource type="PackedScene" uid="uid://cemq7snflxn2p" path="res://assets/combat/rooms/farm_door.tscn" id="8_0y3rl"]
 [ext_resource type="PackedScene" uid="uid://cxtolchekj0ob" path="res://assets/combat/entities/enemies/area_1/boom_bug/boom_bug.tscn" id="8_gd2av"]
+[ext_resource type="PackedScene" uid="uid://dhq3bc73bgtgr" path="res://assets/combat/entities/enemies/area_1/boss/boss.tscn" id="9_0y3rl"]
 
 [sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_8nwvy"]
 scenes/1/scene = ExtResource("2_13q3s")
@@ -18,7 +19,11 @@ scenes/4/scene = ExtResource("5_gd2av")
 scenes/5/scene = ExtResource("6_orpkk")
 scenes/6/scene = ExtResource("7_kipk7")
 scenes/7/scene = ExtResource("8_gd2av")
+<<<<<<< HEAD
 scenes/8/scene = ExtResource("8_0y3rl")
+=======
+scenes/8/scene = ExtResource("9_0y3rl")
+>>>>>>> 719e8d07c3e29fa67f8d5771dfac79f4a8bc16f9
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_s1gee"]
 texture = ExtResource("4_orpkk")
