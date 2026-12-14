@@ -16,7 +16,7 @@ var jump_destination: Vector2
 var initial_sprite_y: float = 0.0
 
 # Attack cycle
-@export var close_range_threshold := 100.0
+@export var close_range_threshold := 50.0
 var close_pattern: Array[String] = [
 	"small_melee",
 	"simple_shoot_spam",

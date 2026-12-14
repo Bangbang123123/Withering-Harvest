@@ -1,7 +1,5 @@
 class_name World extends Node2D
 
-@export var boss_prefab:PackedScene
-@export var enemy_prefab:PackedScene
 @export var item_prefab:PackedScene
 @export var item_held:Slot
 
@@ -29,21 +27,8 @@ func collect_item(item:Item) -> int:
 	var i:int = player.collect_item(item)
 	return i
 
-# Debug Buttons
 func _ready() -> void:
 	GlobalSaveManager.load_game()
-	
-func spawn_boss() -> void:
-	var new_boss:OvergrowthGolem = boss_prefab.instantiate()
-	
-	new_boss.target = $Player
-	
-	add_child(new_boss)
-func spawn_enemy() -> void:
-	var new_enemy := enemy_prefab.instantiate()
-	
-	new_enemy.target = $Player
-	
-	add_child(new_enemy)
+
 func restart() -> void: get_tree().reload_current_scene()
 func exit() -> void: get_tree().quit()
