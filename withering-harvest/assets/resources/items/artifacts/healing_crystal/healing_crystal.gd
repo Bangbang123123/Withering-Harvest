@@ -23,6 +23,7 @@ func stop() -> void:
 
 func activate() -> void:
 	if charges > 0:
+		GlobalAudioComponent.play_sound(GlobalAudioComponent.AudiosEnum.ChargingHeal)
 		player.battle_stats.move_speed *= 0.5
 		heal_time.start()
 		is_healing = true
@@ -37,7 +38,7 @@ func heal() -> void:
 	# Heal
 	player.battle_stats.health += player.battle_stats.max_health * 0.5
 	charges -= 1
-	
+	GlobalAudioComponent.play_sound(GlobalAudioComponent.AudiosEnum.ReleasingHeal)
 	# Return to initial state
 	player.battle_stats.move_speed *= 2
 	is_healing = false

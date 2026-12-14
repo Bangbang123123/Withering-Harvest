@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://dmm73iob8nj2k"]
 
 [ext_resource type="Script" uid="uid://cbu77utw3x51t" path="res://assets/combat/combat.gd" id="1_rclqq"]
-[ext_resource type="PackedScene" uid="uid://dhq3bc73bgtgr" path="res://assets/combat/entities/enemies/area_1/boss/boss.tscn" id="2_t8f2w"]
-[ext_resource type="PackedScene" uid="uid://dlcgdtv83jxyb" path="res://assets/combat/entities/enemies/area_1/knight/knight.tscn" id="3_oh7uh"]
+[ext_resource type="PackedScene" uid="uid://4s1mri7d47eo" path="res://assets/resources/items/materials/astral_core/astral_core.tscn" id="3_06pyi"]
+[ext_resource type="PackedScene" uid="uid://ws1hflsslo48" path="res://assets/resources/items/materials/emberbloom/emberbloom.tscn" id="4_r2tfw"]
 [ext_resource type="PackedScene" uid="uid://1ru26dudy8fn" path="res://assets/combat/entities/item_drop/item_drop.tscn" id="4_v8xi1"]
 [ext_resource type="PackedScene" uid="uid://cud2v2m3rtj61" path="res://assets/resources/items/cultives/emberbloom_seeds/emberbloom_seeds.tscn" id="5_1xmt0"]
 [ext_resource type="PackedScene" uid="uid://ciothk7psi748" path="res://assets/resources/items/cultives/everbloom_seeds/everbloom_seed.tscn" id="5_moqa0"]
@@ -10,22 +10,28 @@
 [ext_resource type="PackedScene" uid="uid://sg80adddvb10" path="res://assets/resources/items/weapons/sword/sword.tscn" id="5_pk4gp"]
 [ext_resource type="PackedScene" uid="uid://dfucxipgxddwf" path="res://assets/resources/items/materials/soul_crystal/soul_crystal.tscn" id="6_v8xi1"]
 [ext_resource type="PackedScene" uid="uid://d0k5pamcvy48" path="res://assets/resources/items/materials/everbloom/everbloom.tscn" id="7_pk4gp"]
+[ext_resource type="PackedScene" uid="uid://dtwea5vt6me2a" path="res://assets/resources/items/artifacts/healing_crystal/healing_crystal.tscn" id="8_5pw5b"]
+[ext_resource type="PackedScene" uid="uid://ivkhd5awrl2c" path="res://assets/resources/items/materials/nightmare_fruit/nightmare_fruit.tscn" id="9_ohty6"]
 [ext_resource type="PackedScene" uid="uid://cagm8krl38f62" path="res://assets/components/inventory/slot.tscn" id="9_os1lw"]
 [ext_resource type="PackedScene" uid="uid://bww26nqebidwb" path="res://assets/resources/items/tools/watering_can/watering_can.tscn" id="10_od2cl"]
 [ext_resource type="PackedScene" uid="uid://bqfawrkgcrhjv" path="res://assets/combat/rooms/room_logic/room_manager.tscn" id="10_v8xi1"]
+[ext_resource type="PackedScene" uid="uid://ibbdmr0qmq0y" path="res://assets/resources/items/artifacts/unstable_crystal/unstable_crystal.tscn" id="12_lkbj6"]
 
 [node name="World" type="Node2D" unique_id=381991578 node_paths=PackedStringArray("item_held", "player")]
 script = ExtResource("1_rclqq")
-boss_prefab = ExtResource("2_t8f2w")
-enemy_prefab = ExtResource("3_oh7uh")
 item_prefab = ExtResource("4_v8xi1")
 item_held = NodePath("Control/ItemHeld")
 items = Dictionary[String, PackedScene]({
+"AstralCore": ExtResource("3_06pyi"),
+"Emberbloom": ExtResource("4_r2tfw"),
 "EmberbloomSeeds": ExtResource("5_1xmt0"),
 "Everbloom": ExtResource("7_pk4gp"),
 "EverbloomSeeds": ExtResource("5_moqa0"),
+"HealingCrystal": ExtResource("8_5pw5b"),
+"NightmareFruit": ExtResource("9_ohty6"),
 "SoulCrystal": ExtResource("6_v8xi1"),
 "Sword": ExtResource("5_pk4gp"),
+"UnstableCrystal": ExtResource("12_lkbj6"),
 "WateringCan": ExtResource("10_od2cl")
 })
 player = NodePath("Player")

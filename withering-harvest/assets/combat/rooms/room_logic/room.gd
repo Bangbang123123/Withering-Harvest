@@ -119,6 +119,7 @@ func enemy_died(enemy: Enemy) -> void:
 	for item in loot:
 		var quantity: int = rng.randi_range(item["min"], item["max"])
 		world.create_item_drop(item["name"], quantity, enemy.global_position)
+		GlobalAudioComponent.play_sound(GlobalAudioComponent.AudiosEnum.DropingItem)
 
 	active_enemies.erase(enemy)
 	if active_enemies.is_empty() and current_wave + 1 < wave_layers.size():

@@ -13,6 +13,7 @@ func _ready() -> void:
 func enter() -> void:
 	player.velocity = player.direction * player.battle_stats.move_speed * dash_speed
 	dash_cooldown.start()
+	GlobalAudioComponent.play_sound(GlobalAudioComponent.AudiosEnum.Dash)
 	await get_tree().create_timer(dash_duration).timeout
 	player.velocity = player.direction * player.battle_stats.move_speed
 	state_machine.change_state(&"move")

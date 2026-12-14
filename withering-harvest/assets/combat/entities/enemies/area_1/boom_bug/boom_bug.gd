@@ -95,6 +95,7 @@ func _on_mine_timer_timeout() -> void:
 
 func _spawn_mine() -> void:
 	var mine: Projectile = mine_scene.instantiate()
+	GlobalAudioComponent.play_sound(GlobalAudioComponent.AudiosEnum.WormEnemyDropingExplosiveFruit)
 	mine.global_position = global_position
 	mine.speed = 0.0
 	mine.source = self

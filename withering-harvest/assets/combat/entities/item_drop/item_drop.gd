@@ -35,6 +35,7 @@ func _process(delta: float) -> void:
 
 func collect_item() -> void:
 	var quantity_left:int = player.collect_item(item)
+	GlobalAudioComponent.play_sound(GlobalAudioComponent.AudiosEnum.TakingItem)
 	item.quantity -= quantity_left
 	if item.quantity <= 0:
 		queue_free()

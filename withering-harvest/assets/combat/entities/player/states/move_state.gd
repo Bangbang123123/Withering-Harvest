@@ -9,6 +9,8 @@ func update(_delta:float) -> void:
 	
 	if moving_vector != Vector2.ZERO:
 		player.direction = moving_vector
+		if !GlobalAudioComponent.is_sound_playing(GlobalAudioComponent.AudiosEnum.FootsptepGrass):
+			GlobalAudioComponent.play_sound_random_pitch(GlobalAudioComponent.AudiosEnum.FootsptepGrass)
 		player.current_speed = move_toward(player.velocity.length(), player.battle_stats.move_speed, player.acceleration)
 		player.velocity = player.direction * player.current_speed
 	else:
