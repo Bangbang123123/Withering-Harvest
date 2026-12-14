@@ -16,21 +16,20 @@ var jump_destination: Vector2
 var initial_sprite_y: float = 0.0
 
 # Attack cycle
-@export var close_range_threshold := 300.0
+@export var close_range_threshold := 100.0
 var close_pattern: Array[String] = [
-	#"small_melee",
-	#"simple_shoot_spam",
-	#"circle_shoot",
 	"small_melee",
-	#"simple_shoot_spam",
+	"simple_shoot_spam",
+	"circle_shoot",
+	"small_melee",
+	"simple_shoot_spam",
 ]
 var far_pattern: Array[String] = [
 	"small_melee",
-	#"jump_attack",
-	#"laser_beam",
-	#"circle_shoot",
-	#"jump_attack",
-	#"laser_beam",
+	"jump_attack",
+	"laser_beam",
+	"circle_shoot",
+	"jump_attack",
 ]
 var cycle_index := 0
 var is_phase_2:bool = true
@@ -41,7 +40,7 @@ func _process(delta: float) -> void:
 	if target:
 		$ProgressBar.value = battle_stats.health
 		$Sprite2D.flip_h = sign((target.global_position - global_position).x) < 0
-		#is_phase_2 = 2 * battle_stats.health <= battle_stats.max_health
+		is_phase_2 = 2 * battle_stats.health <= battle_stats.max_health
 		
 		if battle_stats.health <= 0:
 			death()
@@ -53,10 +52,6 @@ func _process(delta: float) -> void:
 
 func execute_next_attack(player_distance: float) -> void:
 	var is_close := player_distance <= close_range_threshold
-	
-	#if is_close != last_was_close:
-	#	cycle_index = 0
-	#	last_was_close = is_close
 	
 	var active_array: Array[String] = close_pattern if is_close else far_pattern
 	var attack_name: String = active_array[cycle_index]
@@ -80,14 +75,15 @@ func small_melee() -> void:
 		await animation_player.animation_finished
 		velocity = Vector2.ZERO
 		if battle_stats.health <= 0 or !is_inside_tree(): return
+		await get_tree().create_timer(1).timeout
 	else:
 		animation_player.play(&"small_melee")
 		await animation_player.animation_finished
 		if battle_stats.health <= 0 or !is_inside_tree(): return
+		await get_tree().create_timer(1.5).timeout
 	in_attack = false
-
 func start_dash() -> void:
-	velocity = direction * battle_stats.move_speed * 7
+	velocity = (target.global_position - global_position).normalized() * battle_stats.move_speed * 7
 func dash_melee_action() -> void:
 	var attack:AnimatedProjectile = melee.instantiate()
 	attack.damage = battle_stats.attack_base * 2
@@ -104,7 +100,6 @@ func melee_action() -> void:
 	attack.source = self
 	attack.speed = 0.0
 	add_child(attack)
-	attack.activate()
 	
 	velocity = Vector2.ZERO
 
@@ -180,14 +175,16 @@ func _process_jump(delta: float) -> void:
 func _on_landed() -> void:
 	animation_player.play(&"land")
 	
-	var bodies:Array[Node2D] = $Hurtbox.get_overlapping_bodies()
-	
-	for body in bodies:
-		if body is Player:
-			body.direct_hit(battle_stats.attack_base)
+	if is_phase_2:
+		melee_action()
+		for j in range(8):
+			spawn_bullet(2*j*PI/8)
+	else:
+		melee_action()
 	
 	await animation_player.animation_finished
 	if battle_stats.health <= 0 or !is_inside_tree(): return
+	await get_tree().create_timer(1.0).timeout
 	in_attack = false
 
 # Laser
@@ -204,6 +201,7 @@ func laser_beam() -> void:
 	var new_laser:LaserBeam = spawn_laser_beam(start_angle)
 	await new_laser.tree_exited
 	if battle_stats.health <= 0 or !is_inside_tree(): return
+	await get_tree().create_timer(2.0).timeout
 	in_attack = false
 func spawn_laser_beam(start_angle:float,duration:float = 2.5) -> LaserBeam:
 	var new_laser:LaserBeam = laser.instantiate()
@@ -232,6 +230,6 @@ func circle_shoot() -> void:
 		if battle_stats.health <= 0 or !is_inside_tree(): return
 	
 	animation_player.stop()
-	await get_tree().create_timer(5).timeout
+	await get_tree().create_timer(3.0).timeout
 	if battle_stats.health <= 0 or !is_inside_tree(): return
 	in_attack = false
