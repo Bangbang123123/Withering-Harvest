@@ -58,6 +58,8 @@ func _start_jump_attack() -> void:
 	animation_player.play(&"jump")
 	await animation_player.animation_finished
 	
+	GlobalAudioComponent.play_sound(GlobalAudioComponent.AudiosEnum.Dash)
+	
 	# Lock onto the player's last known position at the moment of the jump
 	jump_destination = target.global_position
 	var jump_dir := (jump_destination - global_position).normalized()
