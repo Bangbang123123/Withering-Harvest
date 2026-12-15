@@ -6,6 +6,7 @@ var _registered_storages: Dictionary[String,SaveableStorage] = {}
 var _pending_storages: Dictionary[String,StorageSaveData] = {}
 var _registered_farm_blocks: Dictionary[String,FarmBlock] = {}
 var _pending_farm_blocks: Dictionary[String,FarmBlockSaveData] = {}
+var flags: Dictionary[String,bool] = {}
 
 func register_farm_block(block_id: String, block: FarmBlock) -> void:
 	_registered_farm_blocks[block_id] = block
@@ -38,6 +39,9 @@ func save_game() -> Error:
 	if previous: 
 		save_data.storages = previous.storages.duplicate()
 		save_data.farm_blocks = previous.farm_blocks.duplicate()
+		save_data.flags = previous.flags.duplicate()
+	for flag_id: String in flags:
+		save_data.flags[flag_id] = flags[flag_id]
 	
 	for storage_id: String in _registered_storages:
 		var storage: SaveableStorage = _registered_storages[storage_id]
@@ -67,6 +71,8 @@ func load_game() -> Error:
 	
 	var save_data: GameSaveData = loaded
 	_pending_storages = save_data.storages.duplicate()
+	
+	flags = save_data.flags.duplicate()
 	
 	for storage_id: String in save_data.storages:
 		if _registered_storages.has(storage_id):
@@ -109,5 +115,12 @@ func has_save() -> bool:
 	return ResourceLoader.exists(SAVE_PATH)
 
 func delete_save() -> void:
+	flags.clear()
 	if has_save():
 		DirAccess.remove_absolute(SAVE_PATH)
+
+func set_flag(flag_id: String, value: bool = true) -> void:
+	flags[flag_id] = value
+
+func has_flag(flag_id: String) -> bool:
+	return flags.get(flag_id, false)

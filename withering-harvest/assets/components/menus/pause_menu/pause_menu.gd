@@ -7,6 +7,8 @@ class_name PauseMenu extends Menu
 @export var save_button: Button
 @export var menu_button: Button
 
+var can_save: bool = true
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -25,7 +27,11 @@ func on_settings() -> void:
 func on_save() -> void:
 	GlobalSaveManager.save_game()
 
+func setup(data: Dictionary) -> void:
+	can_save = data.get("can_save", true)
+	save_button.visible = can_save
+
 func on_menu() -> void:
 	GlobalMenuManager.close_all()
-	GlobalSaveManager.save_game()
+	if can_save: GlobalSaveManager.save_game()
 	get_tree().change_scene_to_file(main_menu_scene)

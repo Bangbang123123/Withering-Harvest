@@ -67,6 +67,7 @@ func interact(_item: ItemResource) -> bool:
 	return true
 
 func slot_exchange(origin: Slot, destiny: Slot) -> void:
+	if destiny.try_merge_from(origin): return
 	if origin.test_change(destiny.item_held) and destiny.test_change(origin.item_held):
 		var slot_item: Item = origin.item_held
 		origin.update_item(destiny.item_held)
@@ -127,6 +128,7 @@ func get_craft() -> void:
 	spend_items(slot_b, current_quantity.y)
 	spend_items(slot_c, current_quantity.z)
 	spend_items(slot_d, current_quantity.w)
+	GlobalAudioComponent.play_sound(GlobalAudioComponent.AudiosEnum.Crafting)
 	crafting = false
 
 	load_result()

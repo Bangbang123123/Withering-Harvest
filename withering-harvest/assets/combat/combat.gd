@@ -2,6 +2,7 @@ class_name World extends Node2D
 
 @export var item_prefab:PackedScene
 @export var item_held:Slot
+@export var allow_save: bool = true
 
 @export var items:Dictionary[String,PackedScene] = {
 	"EverbloomSeeds" = null,
@@ -32,3 +33,17 @@ func _ready() -> void:
 
 func restart() -> void: get_tree().reload_current_scene()
 func exit() -> void: get_tree().quit()
+
+func play_credits(from: Node2D) -> void:
+	GlobalMenuManager.can_pause = false
+	get_tree().call_group("enemies", "set_process_mode", Node.PROCESS_MODE_DISABLED)
+	player.set_physics_process(false)
+	player.velocity = Vector2.ZERO
+	
+	var fade: DeathFade = player.get_node("DeathFade")
+	fade.closed.connect(_open_credits, CONNECT_ONE_SHOT)
+	fade.close(from)
+
+func _open_credits() -> void:
+	GlobalAudioComponent.stop_all_sounds()
+	GlobalMenuManager.open(GlobalMenuManager.MenuEnum.Credits)

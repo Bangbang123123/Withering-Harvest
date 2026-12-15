@@ -8,6 +8,8 @@
 [resource]
 script = ExtResource("1_bjpyg")
 ingredient_a = ExtResource("1_yxt2b")
+quantity_a = 3
 ingredient_b = ExtResource("2_m1m8u")
+quantity_b = 2
 result = ExtResource("3_muuev")
 metadata/_custom_type_script = "uid://bv41ymg4656d5"

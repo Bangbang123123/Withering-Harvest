@@ -6,14 +6,16 @@ enum MenuEnum {
 	Death,
 	Pause,
 	Settings,
-	MainMenu
+	MainMenu,
+	Credits
 }
 
 var menus: Dictionary[MenuEnum, PackedScene] = {
 	MenuEnum.Death: load("res://assets/components/menus/death_menu/death_menu.tscn"),
 	MenuEnum.Pause: load("res://assets/components/menus/pause_menu/pause_menu.tscn"),
 	MenuEnum.MainMenu: load("res://assets/components/menus/main_menu/main_menu.tscn"),
-	MenuEnum.Settings: load("res://assets/components/menus/settings_menu/settings_menu.tscn")
+	MenuEnum.Settings: load("res://assets/components/menus/settings_menu/settings_menu.tscn"),
+	MenuEnum.Credits: load("res://assets/components/menus/credits_menu/credits_menu.tscn")
 }
 var stack: Array[Menu] = []
 
@@ -28,13 +30,17 @@ func _unhandled_input(event: InputEvent) -> void:
 	if stack.is_empty():
 		if !can_pause:
 			return
-		open(MenuEnum.Pause)
+		open(MenuEnum.Pause, {"can_save": _can_save()})
 	elif stack.back().can_go_back:
 		back()
 	else:
 		return
 	
 	get_viewport().set_input_as_handled()
+
+func _can_save() -> bool:
+	var world := get_tree().current_scene as World
+	return world == null or world.allow_save
 
 func open(menu_name: MenuEnum, data: Dictionary = {}) -> Menu:
 	if !stack.is_empty():

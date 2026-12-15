@@ -36,6 +36,8 @@ var is_phase_2:bool = true
 
 func _ready() -> void:
 	$ProgressBar.max_value = battle_stats.max_health
+	died.connect(_on_boss_died)
+
 func _process(delta: float) -> void:
 	if target:
 		$ProgressBar.value = battle_stats.health
@@ -249,3 +251,7 @@ func circle_shoot() -> void:
 	await get_tree().create_timer(3.0).timeout
 	if battle_stats.health <= 0 or !is_inside_tree(): return
 	in_attack = false
+
+func _on_boss_died() -> void:
+	GlobalAudioComponent.musics.set_scene(GlobalAudioComponent.musics.SceneEnum.Credits)
+	(get_tree().current_scene as World).play_credits(self)

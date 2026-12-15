@@ -219,7 +219,7 @@ hframes = 5
 vframes = 5
 
 [node name="Collision" type="CollisionShape2D" parent="." unique_id=98441109]
-position = Vector2(-5.124997, 20.624987)
+position = Vector2(4.7683716e-07, 17.499998)
 scale = Vector2(0.9999997, 0.9999997)
 shape = SubResource("RectangleShape2D_orpkk")
 

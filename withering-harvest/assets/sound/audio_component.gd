@@ -15,6 +15,7 @@ enum AudiosEnum {
 	EnemyHit,
 	Explosion,
 	MagicProjectile,
+	GolemBossDied,
 	
 	# Items
 	WateringcanFilling,
@@ -34,7 +35,8 @@ enum AudiosEnum {
 	Parry,
 	Dash,
 	FootsptepGrass,
-	PlayerHit
+	PlayerHit,
+	Crafting
 }
 
 @export var audios:Dictionary[AudiosEnum,AudioStream] = {
@@ -43,11 +45,11 @@ enum AudiosEnum {
 	AudiosEnum.CrystalBossSpawn: load("res://assets/sound/sfx/enemies/sfx_crystal_boss_spawn.mp3"),
 	AudiosEnum.GolemBossGroundPunch: load("res://assets/sound/sfx/enemies/sfx_golem_boss_ground_punch.mp3"),
 	AudiosEnum.WormEnemyDropingExplosiveFruit: load("res://assets/sound/sfx/enemies/sfx_worm_enemy_droping_explosive_fruit.wav"),
-	
 	AudiosEnum.GolemBossBeam: load("res://assets/sound/sfx/enemies/sfx_boss_golem_beam.mp3"),
 	AudiosEnum.EnemyHit: load("res://assets/sound/sfx/enemies/sfx_enemy_hit.mp3"),
 	AudiosEnum.Explosion: load("res://assets/sound/sfx/enemies/sfx_explosion.mp3"),
 	AudiosEnum.MagicProjectile: load("res://assets/sound/sfx/enemies/sfx_magic_projectile.mp3"),
+	AudiosEnum.GolemBossDied: load("res://assets/sound/sfx/enemies/sfx_boss_golem_died.wav"),
 
 	# Items
 	AudiosEnum.WateringcanFilling: load("res://assets/sound/sfx/items/sfx_wateringcan_filling.mp3"),
@@ -68,7 +70,8 @@ enum AudiosEnum {
 	AudiosEnum.Parry: load("res://assets/sound/sfx/player/sfx_player_parry.mp3"),
 	AudiosEnum.Dash: load("res://assets/sound/sfx/player/sfx_dash.mp3"),
 	AudiosEnum.FootsptepGrass: load("res://assets/sound/sfx/player/sfx_footstep_grass.mp3"),
-	AudiosEnum.PlayerHit: load("res://assets/sound/sfx/player/sfx_player_hit.mp3")
+	AudiosEnum.PlayerHit: load("res://assets/sound/sfx/player/sfx_player_hit.mp3"),
+	AudiosEnum.Crafting: load("res://assets/sound/sfx/player/sfx_crafting.mp3")
 }
 
 func _ready() -> void:

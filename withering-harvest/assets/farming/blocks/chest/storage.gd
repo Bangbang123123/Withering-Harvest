@@ -12,6 +12,7 @@ func _ready() -> void:
 	register()
 
 func slot_exchange(origin:Slot,destiny:Slot) -> void:
+	if destiny.try_merge_from(origin): return
 	if origin.test_change(destiny.item_held) and destiny.test_change(origin.item_held):
 		var slot_item:Item = origin.item_held
 		origin.update_item(destiny.item_held)

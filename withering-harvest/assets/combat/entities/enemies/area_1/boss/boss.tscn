@@ -250,8 +250,8 @@ one_shot = true
 
 [node name="BattleStats" type="Node" parent="." unique_id=553471923]
 script = ExtResource("6_6kkfm")
-max_health = 80.0
-health = 80.0
+max_health = 2.0
+health = 2.0
 attack_speed = 1.0
 
 [node name="ProgressBar" type="ProgressBar" parent="." unique_id=274702065]

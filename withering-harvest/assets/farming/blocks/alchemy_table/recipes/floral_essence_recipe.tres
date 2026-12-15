@@ -11,7 +11,9 @@
 script = ExtResource("1_8dmrt")
 ingredient_a = ExtResource("1_lvtmu")
 ingredient_b = ExtResource("2_haqeb")
+quantity_b = 5
 ingredient_c = ExtResource("3_2o1e2")
+quantity_c = 5
 ingredient_d = ExtResource("1_c4cw5")
 result = ExtResource("5_hksnm")
 metadata/_custom_type_script = "uid://b4hw8sg6tqvfr"

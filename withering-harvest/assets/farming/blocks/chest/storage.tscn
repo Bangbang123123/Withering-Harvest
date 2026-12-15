@@ -7,6 +7,7 @@
 [node name="Storage" type="GridContainer" unique_id=1453769232]
 offset_right = 200.0
 offset_bottom = 64.0
+offset_transform_position = Vector2(0, -140)
 columns = 3
 script = ExtResource("1_umrla")
 
@@ -19,5 +20,29 @@ layout_mode = 2
 texture_normal = ExtResource("3_oy3ud")
 
 [node name="Slot3" parent="." unique_id=468641198 instance=ExtResource("2_oy3ud")]
+layout_mode = 2
+texture_normal = ExtResource("3_oy3ud")
+
+[node name="Slot4" parent="." unique_id=1461120878 instance=ExtResource("2_oy3ud")]
+layout_mode = 2
+texture_normal = ExtResource("3_oy3ud")
+
+[node name="Slot5" parent="." unique_id=158567462 instance=ExtResource("2_oy3ud")]
+layout_mode = 2
+texture_normal = ExtResource("3_oy3ud")
+
+[node name="Slot6" parent="." unique_id=463794120 instance=ExtResource("2_oy3ud")]
+layout_mode = 2
+texture_normal = ExtResource("3_oy3ud")
+
+[node name="Slot7" parent="." unique_id=520890756 instance=ExtResource("2_oy3ud")]
+layout_mode = 2
+texture_normal = ExtResource("3_oy3ud")
+
+[node name="Slot8" parent="." unique_id=978046145 instance=ExtResource("2_oy3ud")]
+layout_mode = 2
+texture_normal = ExtResource("3_oy3ud")
+
+[node name="Slot9" parent="." unique_id=614012658 instance=ExtResource("2_oy3ud")]
 layout_mode = 2
 texture_normal = ExtResource("3_oy3ud")

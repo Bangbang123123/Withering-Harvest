@@ -9,7 +9,7 @@ class_name RoomManager extends Node2D
 @export var fruit_room_scene: PackedScene
 @export var chest_room_scene: PackedScene
 @export var fruit_room_depth: int = 5
-@export var chest_room_depth: int = 8
+@export var chest_room_depth: int = 5
 var chest_room: bool = false
 var fruit_room: bool = false
 var last_entered_msec: int = -10000

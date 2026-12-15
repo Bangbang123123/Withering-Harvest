@@ -22,6 +22,7 @@ func _process(_delta: float) -> void:
 	item_held.global_position = get_global_mouse_position() - item_held.size/2
 
 func slot_pressed(slot:Slot) -> void:
+	if slot.try_merge_from(item_held): return
 	if slot.test_change(item_held.item_held):
 		var slot_item:Item = slot.item_held
 		slot.update_item(item_held.item_held)

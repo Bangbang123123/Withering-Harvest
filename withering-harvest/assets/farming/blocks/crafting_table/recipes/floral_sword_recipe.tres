@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Recipe" format=3 uid="uid://5efa5ajdkbvw"]
+
+[ext_resource type="Script" uid="uid://bv41ymg4656d5" path="res://assets/farming/blocks/crafting_table/recipes/recipe.gd" id="1_i6vob"]
+[ext_resource type="Resource" uid="uid://df6impthcr11w" path="res://assets/resources/items/weapons/sword/sword.tres" id="1_skvw0"]
+[ext_resource type="Resource" uid="uid://dgh55gdyc08k2" path="res://assets/resources/items/materials/floral_essence/floral_essence.tres" id="2_a8j56"]
+[ext_resource type="PackedScene" uid="uid://hyvyi47ennlx" path="res://assets/resources/items/weapons/floral_sword/floral_sword.tscn" id="3_p1pm0"]
+
+[resource]
+script = ExtResource("1_i6vob")
+ingredient_a = ExtResource("1_skvw0")
+ingredient_b = ExtResource("2_a8j56")
+result = ExtResource("3_p1pm0")
+metadata/_custom_type_script = "uid://bv41ymg4656d5"

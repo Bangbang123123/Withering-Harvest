@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://cmqqyfbx8nrjh" path="res://assets/components/inventory/item_resource.gd" id="5_jbdbe"]
 [ext_resource type="Resource" uid="uid://df6impthcr11w" path="res://assets/resources/items/weapons/sword/sword.tres" id="6_5vphg"]
 [ext_resource type="Resource" uid="uid://dj5gdoyy0ylvm" path="res://assets/resources/items/tools/watering_can/watering_can.tres" id="7_2lx68"]
+[ext_resource type="Resource" uid="uid://uioi1kx55rqe" path="res://assets/resources/items/weapons/floral_sword/floral_sword.tres" id="8_5vphg"]
 
 [node name="Inventory" type="GridContainer" unique_id=1123465473]
 anchors_preset = 15
@@ -52,4 +53,4 @@ slot_category = 1
 [node name="TrashSlot" parent="." unique_id=1057675006 instance=ExtResource("1_n0wbs")]
 layout_mode = 2
 script = ExtResource("4_3o8k0")
-blocked_items = Array[ExtResource("5_jbdbe")]([ExtResource("6_5vphg"), ExtResource("7_2lx68")])
+blocked_items = Array[ExtResource("5_jbdbe")]([ExtResource("6_5vphg"), ExtResource("7_2lx68"), ExtResource("8_5vphg")])

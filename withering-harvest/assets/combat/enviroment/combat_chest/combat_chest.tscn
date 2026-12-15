@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://ciova66badw7a"]
+
+[ext_resource type="Script" uid="uid://bi737jt1id3ig" path="res://assets/combat/enviroment/combat_chest/combat_chest.gd" id="1_3ag6a"]
+[ext_resource type="Texture2D" uid="uid://qtknf6w3skxo" path="res://assets/combat/enviroment/combat_chest/combat_chest.png" id="2_ugmic"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wvyye"]
+size = Vector2(64, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_58ioc"]
+size = Vector2(58, 56)
+
+[node name="CombatChest" type="Area2D" unique_id=1395503129 node_paths=PackedStringArray("sprite")]
+script = ExtResource("1_3ag6a")
+sprite = NodePath("Sprite2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=493194916]
+texture = ExtResource("2_ugmic")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=544158]
+shape = SubResource("RectangleShape2D_wvyye")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=816254079]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1661928634]
+shape = SubResource("RectangleShape2D_58ioc")

@@ -9,7 +9,10 @@
 [ext_resource type="Texture2D" uid="uid://cs4hx2beb6d6s" path="res://assets/farming/blocks/crafting_table/crafting_table.png" id="7_vtlar"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6sctv"]
-size = Vector2(84, 34)
+size = Vector2(92, 63)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vtlar"]
+size = Vector2(83, 55)
 
 [node name="CraftingTable" type="Area2D" unique_id=354743580 node_paths=PackedStringArray("slot_a", "slot_b", "slot_result", "ui")]
 script = ExtResource("1_6sctv")
@@ -39,7 +42,14 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1438349626]
+position = Vector2(-2, -0.5)
 shape = SubResource("RectangleShape2D_6sctv")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1926298260]
 texture = ExtResource("7_vtlar")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=903898302]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=874182904]
+position = Vector2(-2.5, -0.5)
+shape = SubResource("RectangleShape2D_vtlar")

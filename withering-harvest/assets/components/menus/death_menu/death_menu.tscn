@@ -32,26 +32,26 @@ offset_right = 891.0
 offset_bottom = 372.0
 theme_override_fonts/font = ExtResource("2_2ov4y")
 theme_override_font_sizes/font_size = 45
-text = "YOU DEAD"
+text = "YOU DIED"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Label2" type="Label" parent="Control" unique_id=918703617]
 layout_mode = 0
-offset_left = 92.0
-offset_top = 124.0
-offset_right = 229.0
-offset_bottom = 154.0
+offset_left = 123.0
+offset_top = 335.0
+offset_right = 260.0
+offset_bottom = 365.0
 theme_override_fonts/font = ExtResource("2_2ov4y")
 theme_override_font_sizes/font_size = 29
 text = "items lost:"
 
 [node name="ItemList" type="VBoxContainer" parent="Control" unique_id=960885263]
 layout_mode = 0
-offset_left = 94.0
-offset_top = 166.0
-offset_right = 190.0
-offset_bottom = 218.0
+offset_left = 125.0
+offset_top = 374.0
+offset_right = 221.0
+offset_bottom = 426.0
 
 [node name="RespawnButton" type="Button" parent="Control" unique_id=594496728]
 layout_mode = 0

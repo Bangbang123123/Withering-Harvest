@@ -12,8 +12,8 @@ func _ready() -> void:
 	# TEMPORARY
 	$ProgressBar.max_value = battle_stats.max_health
 	loot_table = [
-		{ "name": &"SoulCrystal", "chance": 0.9, "min": 2, "max": 4 },
-		{ "name": &"EmberbloomSeeds", "chance": 0.4, "min": 2, "max": 4 },
+		{ "name": &"SoulCrystal", "chance": 0.4, "min": 1, "max": 2 },
+		{ "name": &"EverbloomSeeds", "chance": 0.1, "min": 1, "max": 1 },
 	]
 
 func _process(_delta: float) -> void:

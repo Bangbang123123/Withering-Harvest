@@ -20,6 +20,10 @@ func accepts(item: Item) -> bool:
 	return true
 
 func _on_pressed() -> void:
+	if !hand and get_parent() is Inventory:
+		hand = (get_parent() as Inventory).item_held
+	if !hand: return
+	
 	var incoming: Item = hand.item_held
 	var old: Item = item_held
 

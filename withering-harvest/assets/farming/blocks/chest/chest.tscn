@@ -7,6 +7,9 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 size = Vector2(64, 64)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kmfxm"]
+size = Vector2(56, 56)
+
 [node name="Chest" type="Area2D" unique_id=395166272 node_paths=PackedStringArray("storage")]
 collision_mask = 2
 script = ExtResource("1_361iw")
@@ -15,13 +18,18 @@ storage = NodePath("Storage")
 [node name="Storage" parent="." unique_id=1453769232 instance=ExtResource("3_kmfxm")]
 visible = false
 z_as_relative = false
-offset_left = -100.0
-offset_top = -105.0
-offset_right = 100.0
-offset_bottom = -41.0
+offset_left = -105.0
+offset_top = -250.0
+offset_right = 95.0
+offset_bottom = -50.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=238423086]
 shape = SubResource("RectangleShape2D_g4v7s")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2145859317]
 texture = ExtResource("2_dh4ce")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=737264319]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1917203097]
+shape = SubResource("RectangleShape2D_kmfxm")

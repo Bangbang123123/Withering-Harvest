@@ -7,6 +7,10 @@
 [ext_resource type="PackedScene" uid="uid://cagm8krl38f62" path="res://assets/components/inventory/slot.tscn" id="4_wpe25"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_q2kde"]
+size = Vector2(112, 62)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gf1w8"]
+size = Vector2(103, 57)
 
 [node name="AlchemyTable" type="Area2D" unique_id=487206637 node_paths=PackedStringArray("slot_a", "slot_b", "slot_c", "slot_d", "slot_result", "ui")]
 script = ExtResource("1_grnkk")
@@ -19,6 +23,7 @@ ui = NodePath("UI")
 recipes = Array[ExtResource("2_wpe25")]([ExtResource("3_gf1w8")])
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=586999755]
+position = Vector2(0, -1)
 shape = SubResource("RectangleShape2D_q2kde")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=823565547]
@@ -51,3 +56,9 @@ layout_mode = 2
 
 [node name="slot_result" parent="UI" unique_id=2056586005 instance=ExtResource("4_wpe25")]
 layout_mode = 2
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=40831784]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1972250252]
+position = Vector2(-0.5, -0.5)
+shape = SubResource("RectangleShape2D_gf1w8")

@@ -4,7 +4,7 @@ class_name FarmBlock
 enum FarmState {EMPTY, WATERED, PLANTED, READY}
 
 @export var world:World
-
+@export var grow_time: float = 20.0
 var watering_can:Item = load("res://assets/resources/items/tools/watering_can/watering_can.tscn").instantiate()
 @export var texture: Sprite2D
 var time_planted: float = 2
@@ -42,17 +42,19 @@ func refresh_visual() -> void:
 	match state:
 		FarmState.EMPTY: texture.frame = 0
 		FarmState.PLANTED: texture.frame = 1
-		FarmState.WATERED: texture.frame = floor(time_planted)
+		FarmState.WATERED: texture.frame = 2 + int(clampf(time_planted / grow_time, 0.0, 0.999) * 3.0)
 		FarmState.READY: texture.frame = 5
 
 func _process(delta: float) -> void:
 	if (state == FarmState.WATERED):
 		time_planted += delta
-		texture.frame = floor(time_planted)
+		
+		var progress: float = clampf(time_planted / grow_time, 0.0, 0.999)
+		texture.frame = 2 + int(progress * 3.0)
 	
-	if time_planted >= 5:
+	if time_planted >= grow_time:
 		texture.frame = 5
-		time_planted = 2
+		time_planted = 0
 		state = FarmState.READY
 
 func is_interactible(_item: ItemResource) -> bool:
@@ -78,12 +80,9 @@ func interact(item: ItemResource) -> bool:
 		state = FarmState.EMPTY
 		match seed_planted:
 			"EverbloomSeeds":
-				world.create_item_drop("Everbloom",5,global_position)
-				world.create_item_drop("EverbloomSeeds",1,global_position)
-				print("thoughts?")
+				world.create_item_drop("Everbloom",1,global_position)
 			"EmberbloomSeeds":
-				world.create_item_drop("Emberbloom",5,global_position)
-				world.create_item_drop("EmberbloomSeeds",1,global_position)
+				world.create_item_drop("Emberbloom",1,global_position)
 			_:
 				assert(false,"Invalid Seed")
 		GlobalAudioComponent.play_sound(GlobalAudioComponent.AudiosEnum.Harvest)

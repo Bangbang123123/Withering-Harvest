@@ -53,3 +53,23 @@ func test_change(item:Item) -> bool:
 		) && (
 			item_held == null || !output_locked
 		)
+
+func try_merge_from(hand: Slot) -> bool:
+	var incoming: Item = hand.item_held
+	if incoming == null or item_held == null: return false
+	if input_locked: return false
+	if !item_held.item_equals(incoming): return false
+	
+	var space: int = item_held.item_resource.max_stack - item_held.quantity
+	if space <= 0: return false
+	
+	var moved: int = min(space, incoming.quantity)
+	item_held.quantity += moved
+	if moved >= incoming.quantity:
+		hand.update_item(null)
+		incoming.queue_free()
+	else:
+		incoming.quantity -= moved
+	
+	item_changed.emit()
+	return true

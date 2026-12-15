@@ -24,6 +24,7 @@
 script = ExtResource("1_rclqq")
 item_prefab = ExtResource("4_v8xi1")
 item_held = NodePath("Control/ItemHeld")
+allow_save = false
 items = Dictionary[String, PackedScene]({
 "AstralCore": ExtResource("3_06pyi"),
 "DreamCrystal": ExtResource("14_5pw5b"),
@@ -50,6 +51,7 @@ offset_top = 651.0
 offset_right = 902.0
 offset_bottom = 715.0
 mouse_filter = 2
+empty_slot = null
 
 [node name="RoomManager" parent="." unique_id=1938895781 node_paths=PackedStringArray("world") instance=ExtResource("10_v8xi1")]
 world = NodePath("..")

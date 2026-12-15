@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://bqfawrkgcrhjv"]
 
 [ext_resource type="Script" uid="uid://djnyhiddkvi6t" path="res://assets/combat/rooms/room_logic/room_manager.gd" id="1_joolh"]
-[ext_resource type="PackedScene" uid="uid://wybxah4u1wdp" path="res://assets/combat/rooms/area_1/start_room.tscn" id="2_3qb4e"]
 [ext_resource type="Script" uid="uid://d06e2tsc62cag" path="res://assets/combat/rooms/minimap/minimap.gd" id="3_mv8u8"]
 [ext_resource type="PackedScene" uid="uid://3livtx5cmj0v" path="res://assets/combat/rooms/area_1/safe_room.tscn" id="3_ym5be"]
 [ext_resource type="PackedScene" uid="uid://d1qylxkaawpe0" path="res://assets/combat/rooms/area_1/safe_room_tree.tscn" id="4_7d65p"]
@@ -13,12 +12,11 @@
 
 [node name="RoomManager" type="Node2D" unique_id=1938895781]
 script = ExtResource("1_joolh")
-start_room_scene = ExtResource("2_3qb4e")
+start_room_scene = ExtResource("7_ydtqs")
 normal_room_scenes = Array[PackedScene]([ExtResource("5_hpero"), ExtResource("6_ur88j"), ExtResource("7_ydtqs"), ExtResource("8_ahnhb")])
 boss_room_scene = ExtResource("4_ym5be")
 fruit_room_scene = ExtResource("4_7d65p")
 chest_room_scene = ExtResource("3_ym5be")
-chest_room_depth = 5
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=854540336]
 

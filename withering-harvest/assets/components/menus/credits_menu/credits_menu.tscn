@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://cjj1b67xaxcb4"]
+
+[ext_resource type="Script" uid="uid://dk3fbu02ycwd5" path="res://assets/components/menus/credits_menu/credits_menu.gd" id="1_hv4j3"]
+
+[node name="CreditsMenu" type="CanvasLayer" unique_id=131462252 node_paths=PackedStringArray("content")]
+script = ExtResource("1_hv4j3")
+main_menu_scene = "uid://cnihhbpctlvhc"
+content = NodePath("Content")
+can_go_back = false
+
+[node name="Background" type="ColorRect" parent="." unique_id=1638557546]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Content" type="VBoxContainer" parent="." unique_id=293629287]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -5.5
+offset_top = -38.0
+offset_right = 5.5
+offset_bottom = 38.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Content" unique_id=1377128628]
+layout_mode = 2
+theme_override_font_sizes/font_size = 70
+text = "WITHERING HARVEST"
+
+[node name="Space" type="Control" parent="Content" unique_id=1274723527]
+custom_minimum_size = Vector2(0, 500)
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="Content" unique_id=221552103]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "DEVELOPED BY:"
+horizontal_alignment = 1
+
+[node name="Space2" type="Control" parent="Content" unique_id=1602890402]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+
+[node name="Label3" type="Label" parent="Content" unique_id=1683533484]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Rômulo Alves"
+horizontal_alignment = 1
+
+[node name="Space3" type="Control" parent="Content" unique_id=817071596]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="Label4" type="Label" parent="Content" unique_id=36965155]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Willian Moretti"
+horizontal_alignment = 1
+
+[node name="Space4" type="Control" parent="Content" unique_id=1438632700]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="Label5" type="Label" parent="Content" unique_id=55418796]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "João Mello"
+horizontal_alignment = 1
+
+[node name="Space5" type="Control" parent="Content" unique_id=1259926029]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+
+[node name="Label6" type="Label" parent="Content" unique_id=1553369769]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Thank you for playing! 
+We hope you enjoyed the game."
+horizontal_alignment = 1
+
+[node name="PressKeyLabel" type="Label" parent="." unique_id=371909003]
+visible = false
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -16.0
+grow_horizontal = 2
+grow_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -20)
+theme_override_font_sizes/font_size = 20
+text = "Press any key to continue."
+horizontal_alignment = 1
