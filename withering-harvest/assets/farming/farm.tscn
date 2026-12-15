@@ -20,6 +20,8 @@
 [ext_resource type="PackedScene" uid="uid://hyvyi47ennlx" path="res://assets/resources/items/weapons/floral_sword/floral_sword.tscn" id="17_hij15"]
 [ext_resource type="PackedScene" uid="uid://b3vy614cvlscq" path="res://assets/combat/entities/player/player.tscn" id="18_y7g34"]
 [ext_resource type="PackedScene" uid="uid://cagm8krl38f62" path="res://assets/components/inventory/slot.tscn" id="19_bpiqm"]
+[ext_resource type="PackedScene" uid="uid://b07wriv5i2vci" path="res://assets/combat/entities/enemies/area_1/jumping_knight/jumping_knight.tscn" id="21_rs7y1"]
+[ext_resource type="PackedScene" uid="uid://dlcgdtv83jxyb" path="res://assets/combat/entities/enemies/area_1/knight/knight.tscn" id="22_afk8n"]
 
 [node name="Farming" type="Node2D" unique_id=676931373 node_paths=PackedStringArray("item_held", "player")]
 script = ExtResource("1_rs7y1")
@@ -79,6 +81,14 @@ z_as_relative = false
 [node name="ItemHeld" parent="Control" unique_id=1026105040 instance=ExtResource("19_bpiqm")]
 mouse_filter = 2
 empty_slot = null
+
+[node name="JumpingKnight" parent="." unique_id=1866672967 node_paths=PackedStringArray("target") instance=ExtResource("21_rs7y1")]
+position = Vector2(547, 786)
+target = NodePath("../Player")
+
+[node name="Knight" parent="." unique_id=599228505 node_paths=PackedStringArray("target") instance=ExtResource("22_afk8n")]
+position = Vector2(773, 734)
+target = NodePath("../Player")
 
 [connection signal="body_entered" from="Systems/TileMapLayer/FarmDoor" to="Systems/TileMapLayer/FarmDoor" method="_on_body_entered"]
 

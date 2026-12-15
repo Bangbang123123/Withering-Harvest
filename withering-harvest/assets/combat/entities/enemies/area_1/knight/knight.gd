@@ -48,6 +48,8 @@ func attack_1_action() -> void:
 	attack.damage *= battle_stats.attack_base
 	velocity = direction * battle_stats.move_speed * 7
 	
+	GlobalAudioComponent.play_sound(GlobalAudioComponent.AudiosEnum.Dash)
+	
 	attack.source = self
 	add_child(attack)
 	attack.activate()

@@ -43,6 +43,8 @@ func start_ranged_attack() -> void:
 	animation_player.play(&"attack_1")
 	await animation_player.animation_finished
 	
+	GlobalAudioComponent.play_sound(GlobalAudioComponent.AudiosEnum.MagicProjectile)
+	
 	attack_cooldown.start(cooldown_duration)
 	in_attack = false
 
