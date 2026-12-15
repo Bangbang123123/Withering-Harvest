@@ -89,7 +89,7 @@ func death() -> void:
 		GlobalAudioComponent.musics.set_scene(GlobalAudioComponent.musics.SceneEnum.Death)
 		await get_tree().create_timer(1).timeout
 		GlobalAudioComponent.stop_all_sounds()
-		if $DeathFade.closed.is_connected(show_death_menu, CONNECT_ONE_SHOT):
+		if $DeathFade.closed.is_connected(show_death_menu):
 			$DeathFade.closed.connect(show_death_menu, CONNECT_ONE_SHOT)
 		$DeathFade.close(self)
 		GlobalMenuManager.can_pause = false

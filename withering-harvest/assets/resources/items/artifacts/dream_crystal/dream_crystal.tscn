@@ -13,3 +13,9 @@ metadata/_custom_type_script = "uid://bwl6j8ceagvmw"
 [node name="DreamCrystal" type="Node2D" parent="." unique_id=1159003589]
 script = ExtResource("3_1y2ls")
 metadata/_custom_type_script = "uid://bva3gk1ligs17"
+
+[node name="DefenseTime" type="Timer" parent="DreamCrystal" unique_id=1552437325]
+wait_time = 8.0
+one_shot = true
+
+[connection signal="timeout" from="DreamCrystal/DefenseTime" to="DreamCrystal" method="_on_defense_time_timeout"]

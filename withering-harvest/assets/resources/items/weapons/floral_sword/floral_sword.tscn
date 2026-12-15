@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://hyvyi47ennlx"]
+
+[ext_resource type="Script" uid="uid://bwl6j8ceagvmw" path="res://assets/components/inventory/item.gd" id="1_opxhs"]
+[ext_resource type="Script" uid="uid://bnbh87h0ufblj" path="res://assets/resources/items/weapons/floral_sword/floral_sword.gd" id="2_27ihl"]
+[ext_resource type="Resource" uid="uid://uioi1kx55rqe" path="res://assets/resources/items/weapons/floral_sword/floral_sword.tres" id="2_bm2t6"]
+[ext_resource type="PackedScene" uid="uid://ccus3rgnfl10h" path="res://assets/resources/items/weapons/floral_sword/combo/slash1.tscn" id="3_04jdd"]
+[ext_resource type="PackedScene" uid="uid://df2musq0xckaj" path="res://assets/resources/items/weapons/floral_sword/combo/slash2.tscn" id="4_bm2t6"]
+[ext_resource type="PackedScene" uid="uid://bb62758fad45k" path="res://assets/resources/items/artifacts/unstable_crystal/projectile/unstable_crystal_explosion.tscn" id="5_anyki"]
+
+[node name="FloralSword" type="Node2D" unique_id=168076180 node_paths=PackedStringArray("item_logic")]
+script = ExtResource("1_opxhs")
+item_resource = ExtResource("2_bm2t6")
+item_logic = NodePath("FloralWeapon")
+metadata/_custom_type_script = "uid://bwl6j8ceagvmw"
+
+[node name="FloralWeapon" type="Node2D" parent="." unique_id=1360834812 node_paths=PackedStringArray("defense_time")]
+script = ExtResource("2_27ihl")
+slash1 = ExtResource("3_04jdd")
+slash2 = ExtResource("4_bm2t6")
+explosion = ExtResource("5_anyki")
+defense_time = NodePath("Timer")
+max_combo = 2
+metadata/_custom_type_script = "uid://bnbh87h0ufblj"
+
+[node name="Timer" type="Timer" parent="FloralWeapon" unique_id=1586508059]
+wait_time = 2.0
+one_shot = true
+
+[connection signal="timeout" from="FloralWeapon/Timer" to="FloralWeapon" method="_on_timer_timeout"]

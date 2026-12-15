@@ -4,14 +4,6 @@ class_name DreamCrystal extends UsableItem
 var charges:int = 3
 var defense_time:Timer
 
-func _ready():
-	defense_time = Timer.new()
-	defense_time.wait_time = 8.0
-	defense_time.one_shot = true
-	defense_time.timeout.connect(remove_buff)
-	
-	add_child(defense_time)
-
 func stop() -> void: stopped_use.emit()
 
 func activate() -> void:
@@ -23,5 +15,5 @@ func activate() -> void:
 
 func input(_event: InputEvent) -> void: pass
 
-func remove_buff() -> void:
+func _on_defense_time_timeout() -> void:
 	player.battle_stats.defense = 1.0

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemResource" format=3 uid="uid://uioi1kx55rqe"]
+
+[ext_resource type="Script" uid="uid://cmqqyfbx8nrjh" path="res://assets/components/inventory/item_resource.gd" id="1_ear8v"]
+[ext_resource type="Texture2D" uid="uid://dphv53ek6sg8a" path="res://assets/resources/items/weapons/floral_sword/floral_sword.png" id="1_q7cx8"]
+
+[resource]
+script = ExtResource("1_ear8v")
+name = "FloralSword"
+icon = ExtResource("1_q7cx8")
+max_stack = 1
+metadata/_custom_type_script = "uid://cmqqyfbx8nrjh"
