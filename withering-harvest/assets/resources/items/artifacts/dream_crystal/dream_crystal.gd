@@ -2,7 +2,7 @@ class_name DreamCrystal extends UsableItem
 
 @export var player:Player
 var charges:int = 3
-var defense_time:Timer
+@export var defense_time:Timer
 
 func stop() -> void: stopped_use.emit()
 

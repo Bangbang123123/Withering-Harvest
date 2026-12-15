@@ -26,7 +26,7 @@ func input(_event: InputEvent) -> void: pass
 func spawn_explosion() -> void:
 	var new_explosion:AttackInstance = explosion.instantiate()
 	
-	GlobalAudioComponent.play_sound(GlobalAudioComponent.AudiosEnum)
+	GlobalAudioComponent.play_sound(GlobalAudioComponent.AudiosEnum.Explosion)
 	new_explosion.damage = hotbar.player.battle_stats.attack_base * 0.1
 	new_explosion.position = 30.0 * hotbar.player.direction
 	add_child(new_explosion)

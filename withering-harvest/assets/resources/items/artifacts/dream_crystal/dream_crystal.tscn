@@ -10,8 +10,9 @@ item_resource = ExtResource("2_p51yk")
 item_logic = NodePath("DreamCrystal")
 metadata/_custom_type_script = "uid://bwl6j8ceagvmw"
 
-[node name="DreamCrystal" type="Node2D" parent="." unique_id=1159003589]
+[node name="DreamCrystal" type="Node2D" parent="." unique_id=1159003589 node_paths=PackedStringArray("defense_time")]
 script = ExtResource("3_1y2ls")
+defense_time = NodePath("DefenseTime")
 metadata/_custom_type_script = "uid://bva3gk1ligs17"
 
 [node name="DefenseTime" type="Timer" parent="DreamCrystal" unique_id=1552437325]
