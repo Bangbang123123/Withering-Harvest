@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://iwvtigx2stfa"]
+
+[ext_resource type="Texture2D" uid="uid://3g7a7gdxuiv3" path="res://assets/combat/enviroment/nightmare_tree/nightmare_tree.png" id="1_hts41"]
+[ext_resource type="Script" uid="uid://bpv8misolemb4" path="res://assets/combat/enviroment/nightmare_tree/nightmare_tree.gd" id="1_meqwn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vjhjh"]
+size = Vector2(122, 47)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_meqwn"]
+size = Vector2(98, 29)
+
+[node name="NightmareTree" type="Area2D" unique_id=631885043 node_paths=PackedStringArray("sprite")]
+scale = Vector2(1.5, 1.5)
+script = ExtResource("1_meqwn")
+sprite = NodePath("Sprite2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=179092931]
+texture = ExtResource("1_hts41")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1365934279]
+position = Vector2(-2, 60.5)
+shape = SubResource("RectangleShape2D_vjhjh")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=437214275]
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1219298972]
+position = Vector2(-4, 61.5)
+shape = SubResource("RectangleShape2D_meqwn")

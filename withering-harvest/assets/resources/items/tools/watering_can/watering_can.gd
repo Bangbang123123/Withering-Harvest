@@ -26,6 +26,8 @@ func activate() -> void:
 			charges = max_charges
 			update_view()
 			GlobalAudioComponent.play_sound(GlobalAudioComponent.AudiosEnum.WateringcanFilling)
+		else:
+			closest_body.interact(hotbar.selected_slot.item_held.item_resource)
 
 func update_view() -> void:
 	if hotbar and hotbar.selected_slot and hotbar.selected_slot.item_held:

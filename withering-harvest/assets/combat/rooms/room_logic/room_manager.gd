@@ -6,6 +6,12 @@ class_name RoomManager extends Node2D
 @export var normal_room_scenes: Array[PackedScene] = []
 @export var boss_room_scene: PackedScene
 @export var door_cooldown_msec: int = 250
+@export var fruit_room_scene: PackedScene
+@export var chest_room_scene: PackedScene
+@export var fruit_room_depth: int = 5
+@export var chest_room_depth: int = 8
+var chest_room: bool = false
+var fruit_room: bool = false
 var last_entered_msec: int = -10000
 
 # Variables
@@ -81,8 +87,10 @@ func _on_room_door_entered(dir: Room.Dir, player: Node2D) -> void:
 
 
 # Generation of rooms
-func generate_rooms(total_rooms: int = 4, max_depth: int = 5, seed_value: int = 0) -> void:
+func generate_rooms(total_rooms: int = 25, max_depth: int = 10, seed_value: int = 0) -> void:
 	clear_rooms()
+	fruit_room = false
+	chest_room = false
 	
 	var rng := RandomNumberGenerator.new()
 	if seed_value != 0:
@@ -123,6 +131,13 @@ func generate_rooms(total_rooms: int = 4, max_depth: int = 5, seed_value: int = 
 
 	if boss_room_scene != null and total_rooms >= 2:
 		place_boss_room(rng)
+		
+	if fruit_room_scene and !fruit_room:
+		push_warning("Nenhuma sala chegou à profundidade %d: fruit room não gerada" % fruit_room_depth)
+	if chest_room_scene and !chest_room:
+		push_warning("Nenhuma sala chegou à profundidade %d: chest room não gerada" % chest_room_depth)
+		
+		
 func place_boss_room(rng: RandomNumberGenerator) -> void:
 	# Candidate rooms ordered from fewest neighbors (dead ends) to most
 	var candidates: Array[Room] = []
@@ -174,7 +189,7 @@ func connect_rooms(dir: Room.Dir, room1: Room, room2: Room) -> void:
 func create_room(room_type: Room.RoomType, pos: Vector2i, depth: int, rng: RandomNumberGenerator) -> Room:
 	assert(!room_grid.has(pos), "Cannot create room on occupied cell %s" % pos)
 
-	var scene := pick_scene(room_type, rng)
+	var scene := pick_scene(room_type, rng, depth)
 	assert(scene != null, "Missing PackedScene for room_type %s" % room_type)
 
 	var instance := scene.instantiate()
@@ -189,13 +204,19 @@ func create_room(room_type: Room.RoomType, pos: Vector2i, depth: int, rng: Rando
 	room_grid[pos] = new_room
 	rooms.append(new_room)
 	return new_room
-func pick_scene(room_type: Room.RoomType, rng: RandomNumberGenerator) -> PackedScene:
+func pick_scene(room_type: Room.RoomType, rng: RandomNumberGenerator, depth: int = 0) -> PackedScene:
 	match room_type:
 		Room.RoomType.START:
 			return start_room_scene
 		Room.RoomType.BOSS:
 			return boss_room_scene
 		_:
+			if depth == fruit_room_depth and !fruit_room and fruit_room_scene:
+				fruit_room = true
+				return fruit_room_scene
+			if depth == chest_room_depth and !chest_room and chest_room_scene:
+				chest_room = true
+				return chest_room_scene
 			assert(!normal_room_scenes.is_empty(), "Assign at least one normal room scene")
 			return normal_room_scenes[rng.randi_range(0, normal_room_scenes.size() - 1)]
 func clear_rooms() -> void:
