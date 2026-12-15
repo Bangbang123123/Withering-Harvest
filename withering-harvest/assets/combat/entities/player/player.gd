@@ -60,7 +60,12 @@ func hit(source:Area2D) -> void:
 			GlobalAudioComponent.play_sound(GlobalAudioComponent.AudiosEnum.Parry)
 			state_machine.change_state(states.IDLE)
 		else:
-			battle_stats.health -= source.damage
+			var amount:float = source.damage / battle_stats.defense
+			if battle_stats.shield > 0:
+				amount = min(amount,battle_stats.shield)
+				battle_stats.shield -= amount
+				amount = source.damage / battle_stats.defense - amount
+			battle_stats.health -= amount
 			GlobalAudioComponent.play_sound(GlobalAudioComponent.AudiosEnum.PlayerHit)
 			source.hit()
 func direct_hit(damage:float) -> void:
@@ -69,7 +74,12 @@ func direct_hit(damage:float) -> void:
 			GlobalAudioComponent.play_sound(GlobalAudioComponent.AudiosEnum.Parry)
 			state_machine.change_state(states.IDLE)
 		else:
-			battle_stats.health -= damage
+			var amount:float = damage / battle_stats.defense
+			if battle_stats.shield > 0:
+				amount = min(amount,battle_stats.shield)
+				battle_stats.shield -= amount
+				amount = damage / battle_stats.defense - amount
+			battle_stats.health -= amount
 func death() -> void:
 	if !state_machine.test_state(states.DEATH):
 		get_tree().call_group("enemies", "set_process_mode", Node.PROCESS_MODE_DISABLED)

@@ -16,6 +16,8 @@
 [ext_resource type="PackedScene" uid="uid://bww26nqebidwb" path="res://assets/resources/items/tools/watering_can/watering_can.tscn" id="10_od2cl"]
 [ext_resource type="PackedScene" uid="uid://bqfawrkgcrhjv" path="res://assets/combat/rooms/room_logic/room_manager.tscn" id="10_v8xi1"]
 [ext_resource type="PackedScene" uid="uid://ibbdmr0qmq0y" path="res://assets/resources/items/artifacts/unstable_crystal/unstable_crystal.tscn" id="12_lkbj6"]
+[ext_resource type="PackedScene" uid="uid://dxi1fo33h17w" path="res://assets/resources/items/artifacts/dream_crystal/dream_crystal.tscn" id="14_5pw5b"]
+[ext_resource type="PackedScene" uid="uid://fvg51ibh4hp7" path="res://assets/resources/items/materials/floral_essence/floral_essence.tscn" id="15_ohty6"]
 
 [node name="World" type="Node2D" unique_id=381991578 node_paths=PackedStringArray("item_held", "player")]
 script = ExtResource("1_rclqq")
@@ -23,10 +25,12 @@ item_prefab = ExtResource("4_v8xi1")
 item_held = NodePath("Control/ItemHeld")
 items = Dictionary[String, PackedScene]({
 "AstralCore": ExtResource("3_06pyi"),
+"DreamCrystal": ExtResource("14_5pw5b"),
 "Emberbloom": ExtResource("4_r2tfw"),
 "EmberbloomSeeds": ExtResource("5_1xmt0"),
 "Everbloom": ExtResource("7_pk4gp"),
 "EverbloomSeeds": ExtResource("5_moqa0"),
+"FloralEssence": ExtResource("15_ohty6"),
 "HealingCrystal": ExtResource("8_5pw5b"),
 "NightmareFruit": ExtResource("9_ohty6"),
 "SoulCrystal": ExtResource("6_v8xi1"),
@@ -49,6 +53,7 @@ mouse_filter = 2
 world = NodePath("..")
 
 [node name="Player" parent="." unique_id=485751000 node_paths=PackedStringArray("world") instance=ExtResource("5_nkyww")]
+z_index = 5
 position = Vector2(606, 606)
 disable_mode = 1
 world = NodePath("..")

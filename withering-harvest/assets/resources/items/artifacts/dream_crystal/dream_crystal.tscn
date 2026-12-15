@@ -2,8 +2,14 @@
 
 [ext_resource type="Script" uid="uid://bwl6j8ceagvmw" path="res://assets/components/inventory/item.gd" id="1_riopv"]
 [ext_resource type="Resource" uid="uid://cspdc5fk8b1wn" path="res://assets/resources/items/artifacts/dream_crystal/dream_crystal.tres" id="2_p51yk"]
+[ext_resource type="Script" uid="uid://bva3gk1ligs17" path="res://assets/resources/items/artifacts/dream_crystal/dream_crystal.gd" id="3_1y2ls"]
 
-[node name="DreamCrystal" type="Node2D" unique_id=2011731672]
+[node name="DreamCrystal" type="Node2D" unique_id=2011731672 node_paths=PackedStringArray("item_logic")]
 script = ExtResource("1_riopv")
 item_resource = ExtResource("2_p51yk")
+item_logic = NodePath("DreamCrystal")
 metadata/_custom_type_script = "uid://bwl6j8ceagvmw"
+
+[node name="DreamCrystal" type="Node2D" parent="." unique_id=1159003589]
+script = ExtResource("3_1y2ls")
+metadata/_custom_type_script = "uid://bva3gk1ligs17"

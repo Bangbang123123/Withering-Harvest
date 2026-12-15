@@ -14,7 +14,9 @@
 [ext_resource type="PackedScene" uid="uid://sg80adddvb10" path="res://assets/resources/items/weapons/sword/sword.tscn" id="12_opj2t"]
 [ext_resource type="PackedScene" uid="uid://ibbdmr0qmq0y" path="res://assets/resources/items/artifacts/unstable_crystal/unstable_crystal.tscn" id="13_cdwxa"]
 [ext_resource type="PackedScene" uid="uid://bww26nqebidwb" path="res://assets/resources/items/tools/watering_can/watering_can.tscn" id="14_74w5s"]
+[ext_resource type="PackedScene" uid="uid://dxi1fo33h17w" path="res://assets/resources/items/artifacts/dream_crystal/dream_crystal.tscn" id="15_rs7y1"]
 [ext_resource type="TileSet" uid="uid://o63bl84njr2b" path="res://_unused/new_tileset/new_tile_set.tres" id="15_tkum6"]
+[ext_resource type="PackedScene" uid="uid://fvg51ibh4hp7" path="res://assets/resources/items/materials/floral_essence/floral_essence.tscn" id="16_ycxne"]
 [ext_resource type="PackedScene" uid="uid://b3vy614cvlscq" path="res://assets/combat/entities/player/player.tscn" id="18_y7g34"]
 [ext_resource type="PackedScene" uid="uid://cagm8krl38f62" path="res://assets/components/inventory/slot.tscn" id="19_bpiqm"]
 
@@ -25,10 +27,12 @@ item_prefab = ExtResource("3_rqak8")
 item_held = NodePath("Control/ItemHeld")
 items = Dictionary[String, PackedScene]({
 "AstralCore": ExtResource("4_ipq8d"),
+"DreamCrystal": ExtResource("15_rs7y1"),
 "Emberbloom": ExtResource("5_nuelm"),
 "EmberbloomSeeds": ExtResource("6_8t5lt"),
 "Everbloom": ExtResource("7_ayfyj"),
 "EverbloomSeeds": ExtResource("8_q237x"),
+"FloralEssence": ExtResource("16_ycxne"),
 "HealingCrystal": ExtResource("9_g3pap"),
 "NightmareFruit": ExtResource("10_vwp8i"),
 "SoulCrystal": ExtResource("11_djxuj"),
