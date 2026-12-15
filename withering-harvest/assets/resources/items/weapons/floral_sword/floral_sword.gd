@@ -48,7 +48,7 @@ func spawn_attack(atk_scene:PackedScene,total_damage:float,speed:float) -> void:
 	var atk:AttackInstance = atk_scene.instantiate()
 	
 	atk.speed = speed
-	atk.damage = total_damage
+	atk.damage = total_damage * 1.2
 	atk.attack_finished.connect(attack_stopped)
 	stopped_use.connect(atk.cancel_attack)
 	atk.rotation = player.direction.angle()
