@@ -2,7 +2,7 @@ extends Enemy
 
 @export var projectile_scene: PackedScene
 @export var attack_cooldown: Timer
-@export var preferred_range: float = 350.0
+@export var preferred_range: float = 300.0
 @export var cooldown_duration: float = 1.2
 
 var target_direction: Vector2

@@ -3,8 +3,8 @@ signal attack_finished
 signal attack_hit(target:Node2D)
 
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
-var damage:float
-var speed:float = 1
+var damage:float = 1.0
+var speed:float = 1.0
 
 func _ready() -> void:
 	animation_player.play("slash")
@@ -19,7 +19,7 @@ func attack() -> void:
 	var targets:Array[Node2D] = get_overlapping_bodies()
 	
 	for target in targets:
-		if target.has_method(&"hit"):
+		if target is Enemy:
 			target.hit(damage)
 			attack_hit.emit(target)
 

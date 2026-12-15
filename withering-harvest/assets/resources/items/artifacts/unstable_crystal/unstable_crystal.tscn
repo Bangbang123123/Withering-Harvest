@@ -11,11 +11,10 @@ item_resource = ExtResource("2_nm7vm")
 item_logic = NodePath("UnstableCrystal")
 metadata/_custom_type_script = "uid://bwl6j8ceagvmw"
 
-[node name="UnstableCrystal" type="Node2D" parent="." unique_id=1997217349 node_paths=PackedStringArray("boom_time", "cooldown")]
+[node name="UnstableCrystal" type="Node2D" parent="." unique_id=1997217349 node_paths=PackedStringArray("boom_time")]
 script = ExtResource("3_sid81")
 explosion = ExtResource("4_nm7vm")
 boom_time = NodePath("BoomTime")
-cooldown = NodePath("Cooldown")
 metadata/_custom_type_script = "uid://lstfd1r2kgqn"
 
 [node name="BoomTime" type="Timer" parent="UnstableCrystal" unique_id=1275591741]

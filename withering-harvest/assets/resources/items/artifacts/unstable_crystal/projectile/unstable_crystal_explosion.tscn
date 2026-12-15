@@ -1,7 +1,10 @@
 [gd_scene format=3 uid="uid://bb62758fad45k"]
 
-[ext_resource type="Script" uid="uid://djbtasweyfhkd" path="res://assets/resources/items/_bases/weapon_base/attack_instance/attack_instance.gd" id="1_7g23s"]
+[ext_resource type="Script" uid="uid://djow1cxhardao" path="res://assets/resources/items/artifacts/unstable_crystal/projectile/unstable_crystal_explosion.gd" id="1_7g23s"]
 [ext_resource type="Texture2D" uid="uid://d05ovdrxtfwd3" path="res://assets/resources/items/artifacts/unstable_crystal/projectile/unstable_crystal_explosion.png" id="2_wvc7w"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7g23s"]
+radius = 163.00307
 
 [sub_resource type="Animation" id="Animation_edtdr"]
 length = 0.001
@@ -41,7 +44,7 @@ tracks/1/path = NodePath(".")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0),
+"times": PackedFloat32Array(0.0625),
 "transitions": PackedFloat32Array(1),
 "values": [{
 "args": [],
@@ -55,14 +58,14 @@ _data = {
 &"slash": SubResource("Animation_f0dtv")
 }
 
-[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_aqp0f"]
-points = PackedVector2Array(0, -94, 146, -43, 149, 22, -3, 92, -143, 39, -145, -43)
-
 [node name="Explosion" type="Area2D" unique_id=1290089163]
-collision_layer = 2
-collision_mask = 0
+collision_layer = 8
+collision_mask = 4
 script = ExtResource("1_7g23s")
 metadata/_custom_type_script = "uid://djbtasweyfhkd"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=176641513]
+shape = SubResource("CircleShape2D_7g23s")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1985540916]
 texture = ExtResource("2_wvc7w")
@@ -71,6 +74,3 @@ vframes = 2
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=713618517]
 libraries/ = SubResource("AnimationLibrary_xi74c")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=833018598]
-shape = SubResource("ConvexPolygonShape2D_aqp0f")

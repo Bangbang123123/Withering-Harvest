@@ -53,7 +53,7 @@ func drop_item(item: Item) -> void:
 	var drop: ItemDrop = world.item_prefab.instantiate()
 	drop.item = item
 	drop.global_position = global_position
-	world.add_child(drop)
+	world.add_child.call_deferred(drop)
 
 func is_interactible(_item: ItemResource) -> bool:
 	return true

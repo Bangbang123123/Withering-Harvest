@@ -14,6 +14,7 @@ const states := {
 @export var inventory:Inventory
 @export var world:World
 @export var state_machine:AnimatedStateMachine
+@export var health_bar:TextureProgressBar
 
 ##criar uma interact box de verdade
 @export var interact_box: Area2D
@@ -29,7 +30,7 @@ const friction:float = 4000
 @export var battle_stats:BattleStats
 
 func _ready() -> void:
-	$ProgressBar.max_value = battle_stats.max_health
+	health_bar.max_value = battle_stats.max_health
 	GlobalMenuManager.can_pause = true
 
 func _physics_process(delta: float) -> void:
@@ -41,7 +42,7 @@ func _physics_process(delta: float) -> void:
 		move_and_slide()
 		
 		# TEMPORARY
-		$ProgressBar.value = battle_stats.health
+		health_bar.value = battle_stats.health
 		$Sprite2D.flip_h = direction.x < 0
 		
 		if battle_stats.health <= 0:
@@ -84,7 +85,7 @@ func death() -> void:
 	if !state_machine.test_state(states.DEATH):
 		get_tree().call_group("enemies", "set_process_mode", Node.PROCESS_MODE_DISABLED)
 		state_machine.change_state(states.DEATH)
-		$ProgressBar.visible = false
+		health_bar.visible = false
 		GlobalAudioComponent.play_sound(GlobalAudioComponent.AudiosEnum.Death)
 		GlobalAudioComponent.musics.set_scene(GlobalAudioComponent.musics.SceneEnum.Death)
 		await get_tree().create_timer(1).timeout

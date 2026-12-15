@@ -1,11 +1,11 @@
 class_name Spike extends Area2D
 
 @onready var hit_timer: Timer
-@export var damage: float = 0.5
+@export var damage: float = 0.25
 
 func _ready() -> void:
 	hit_timer = Timer.new()
-	hit_timer.wait_time = 0.05
+	hit_timer.wait_time = 0.25
 	hit_timer.one_shot = false
 	hit_timer.timeout.connect(_on_hit_timer_timeout)
 	add_child(hit_timer)

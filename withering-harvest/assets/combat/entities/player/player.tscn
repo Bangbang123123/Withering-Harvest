@@ -13,8 +13,12 @@
 [ext_resource type="Script" uid="uid://0c8swbsygqtv" path="res://assets/combat/entities/player/states/defense_state.gd" id="13_x24e2"]
 [ext_resource type="Script" uid="uid://clwbm2cr8op60" path="res://assets/components/menus/death_menu/death_fade/death_fade.gd" id="14_at11e"]
 [ext_resource type="PackedScene" uid="uid://cuji2aqtjym4m" path="res://assets/components/inventory/inventory.tscn" id="14_iaai1"]
+[ext_resource type="Texture2D" uid="uid://bk57qaxlnkhjo" path="res://assets/combat/entities/player/health_bar/health_bar_below.png" id="14_unys7"]
 [ext_resource type="Script" uid="uid://byq1qtrv8756" path="res://assets/combat/entities/player/states/move_state.gd" id="14_x2i0v"]
 [ext_resource type="Shader" uid="uid://br28olct3541v" path="res://assets/components/menus/death_menu/death_fade/death_fade.gdshader" id="15_hmomf"]
+[ext_resource type="Texture2D" uid="uid://bocjjmrms8bx0" path="res://assets/combat/entities/player/health_bar/health_bar_above.png" id="15_sdf3x"]
+[ext_resource type="Texture2D" uid="uid://0lmnbfd8a4ea" path="res://assets/combat/entities/player/health_bar/health_bar_fill.png" id="16_5afue"]
+[ext_resource type="Texture2D" uid="uid://nuddgbyixo80" path="res://assets/combat/entities/player/health_bar/bar_detail.png" id="17_sdf3x"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_orpkk"]
 size = Vector2(32.75, 56.25)
@@ -201,7 +205,7 @@ shader_parameter/radius = 2.5
 shader_parameter/softness = 0.08
 shader_parameter/fade_color = Color(0, 0, 0, 1)
 
-[node name="Player" type="CharacterBody2D" unique_id=485751000 node_paths=PackedStringArray("hotbar", "inventory", "state_machine", "interact_box", "battle_stats")]
+[node name="Player" type="CharacterBody2D" unique_id=485751000 node_paths=PackedStringArray("hotbar", "inventory", "state_machine", "health_bar", "interact_box", "battle_stats")]
 z_index = 21
 scale = Vector2(0.8, 0.8)
 collision_layer = 2
@@ -209,6 +213,7 @@ script = ExtResource("1_o82ep")
 hotbar = NodePath("HotbarComponent")
 inventory = NodePath("CanvasLayer/Inventory")
 state_machine = NodePath("StateMachine")
+health_bar = NodePath("CanvasLayer/HealthBar")
 interact_box = NodePath("HitboxComponent")
 battle_stats = NodePath("BattleStats")
 
@@ -231,12 +236,6 @@ parent = NodePath("..")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitboxComponent" unique_id=162077585]
 position = Vector2(0, -3.5762787e-07)
 shape = SubResource("CircleShape2D_e12f5")
-
-[node name="ProgressBar" type="ProgressBar" parent="." unique_id=1884467417]
-offset_left = -75.0
-offset_top = -94.0
-offset_right = 76.0
-offset_bottom = -67.0
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=208563042]
 libraries/ = SubResource("AnimationLibrary_7j67e")
@@ -307,6 +306,16 @@ metadata/_custom_type_script = "uid://coa48vvs3r1h8"
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1121739613]
 
+[node name="HealthBar" type="TextureProgressBar" parent="CanvasLayer" unique_id=2081127057]
+offset_left = 23.0
+offset_top = 87.0
+offset_right = 174.0
+offset_bottom = 215.0
+fill_mode = 2
+texture_under = ExtResource("14_unys7")
+texture_over = ExtResource("15_sdf3x")
+texture_progress = ExtResource("16_5afue")
+
 [node name="Inventory" parent="CanvasLayer" unique_id=1123465473 node_paths=PackedStringArray("player", "hotbar") instance=ExtResource("14_iaai1")]
 visible = false
 offset_left = 1107.0
@@ -315,6 +324,13 @@ offset_right = -56.0
 offset_bottom = -501.0
 player = NodePath("../..")
 hotbar = NodePath("../../HotbarComponent")
+
+[node name="BarDetail" type="TextureRect" parent="CanvasLayer" unique_id=1193098726]
+offset_left = 15.0
+offset_top = 15.0
+offset_right = 143.0
+offset_bottom = 143.0
+texture = ExtResource("17_sdf3x")
 
 [node name="InteractBox" type="Area2D" parent="." unique_id=429634285]
 collision_layer = 2

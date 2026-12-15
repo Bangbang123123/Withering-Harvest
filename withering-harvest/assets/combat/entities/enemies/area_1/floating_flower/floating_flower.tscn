@@ -116,8 +116,8 @@ shape = SubResource("CircleShape2D_drksx")
 
 [node name="BattleStats" type="Node" parent="." unique_id=1089701869]
 script = ExtResource("3_gbm02")
-max_health = 5.0
-health = 5.0
+max_health = 2.0
+health = 2.0
 attack_speed = 1.0
 metadata/_custom_type_script = "uid://b7dim26fsiywx"
 
