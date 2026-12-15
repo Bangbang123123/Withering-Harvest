@@ -108,12 +108,14 @@ func stop_specific_sound(audio: AudiosEnum) -> void:
 			playback.stop_stream(id)
 	playing.erase(audio)
 
-func stop_all_sounds() -> void:
+func stop_all_sounds(except: Array[AudiosEnum] = [AudiosEnum.Death]) -> void:
 	sfx_blocked = true
-	audio_player.stop()
-	audio_player.play()
-	playback = audio_player.get_stream_playback()
-	playing.clear()
+	for audio in playing.keys():
+		if audio in except: continue
+		for id in playing[audio]:
+			if playback.is_stream_playing(id):
+				playback.stop_stream(id)
+		playing.erase(audio)
 
 func resume_all_sounds() -> void:
 	sfx_blocked = false

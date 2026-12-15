@@ -4,6 +4,18 @@ const SAVE_PATH := "user://save_game.tres"
 
 var _registered_storages: Dictionary[String,SaveableStorage] = {}
 var _pending_storages: Dictionary[String,StorageSaveData] = {}
+var _registered_farm_blocks: Dictionary[String,FarmBlock] = {}
+var _pending_farm_blocks: Dictionary[String,FarmBlockSaveData] = {}
+
+func register_farm_block(block_id: String, block: FarmBlock) -> void:
+	_registered_farm_blocks[block_id] = block
+	if _pending_farm_blocks.has(block_id):
+		block.apply_save_data(_pending_farm_blocks[block_id])
+		_pending_farm_blocks.erase(block_id)
+
+func unregister_farm_block(block_id: String, block: FarmBlock) -> void:
+	if _registered_farm_blocks.get(block_id) == block:
+		_registered_farm_blocks.erase(block_id)
 
 func register_storage(storage_id: String, storage_node: SaveableStorage) -> void:
 	assert(not storage_id.is_empty(), "Storage must have a non-empty storage_id")
@@ -23,11 +35,20 @@ func save_game() -> Error:
 	var save_data := GameSaveData.new()
 	
 	var previous := read_save_data()
-	if previous: save_data.storages = previous.storages.duplicate()
+	if previous: 
+		save_data.storages = previous.storages.duplicate()
+		save_data.farm_blocks = previous.farm_blocks.duplicate()
 	
 	for storage_id: String in _registered_storages:
 		var storage: SaveableStorage = _registered_storages[storage_id]
 		save_data.storages[storage_id] = storage.serialize_storage()
+	
+	for block_id: String in _registered_farm_blocks.keys():
+		var block: FarmBlock = _registered_farm_blocks[block_id]
+		if not is_instance_valid(block):
+			_registered_farm_blocks.erase(block_id)
+			continue
+		save_data.farm_blocks[block_id] = block.serialize()
 	
 	var err := ResourceSaver.save(save_data, SAVE_PATH)
 	_log_result("SAVE", err)
@@ -53,6 +74,13 @@ func load_game() -> Error:
 			if is_instance_valid(node):
 				_apply_to_storage(node, save_data.storages[storage_id])
 				_pending_storages.erase(storage_id)
+	
+	_pending_farm_blocks = save_data.farm_blocks.duplicate()
+	for block_id: String in save_data.farm_blocks:
+		var block: Variant = _registered_farm_blocks.get(block_id)
+		if is_instance_valid(block):
+			block.apply_save_data(save_data.farm_blocks[block_id])
+			_pending_farm_blocks.erase(block_id)
 	
 	_log_result("LOAD", OK)
 	return OK

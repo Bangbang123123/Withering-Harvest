@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://cadllbdq2ouq0" path="res://assets/combat/entities/enemies/area_1/floating_flower/floating_flower.tscn" id="4_vjafp"]
 [ext_resource type="PackedScene" uid="uid://dlcgdtv83jxyb" path="res://assets/combat/entities/enemies/area_1/knight/knight.tscn" id="5_gd2av"]
 [ext_resource type="PackedScene" uid="uid://dghoe6hi2u223" path="res://assets/farming/blocks/chest/chest.tscn" id="5_ms3lg"]
+[ext_resource type="PackedScene" uid="uid://csrgng2ndebca" path="res://assets/combat/enviroment/spike/spike.tscn" id="6_blsob"]
 [ext_resource type="PackedScene" uid="uid://gx8ot58rbics" path="res://assets/combat/entities/enemies/area_1/floating_triple_flower/floating_3_flower.tscn" id="6_orpkk"]
 [ext_resource type="PackedScene" uid="uid://b07wriv5i2vci" path="res://assets/combat/entities/enemies/area_1/jumping_knight/jumping_knight.tscn" id="7_kipk7"]
 [ext_resource type="PackedScene" uid="uid://cemq7snflxn2p" path="res://assets/combat/rooms/farm_door.tscn" id="8_0y3rl"]
@@ -29,6 +30,7 @@ scenes/10/scene = ExtResource("2_2mc31")
 scenes/11/scene = ExtResource("3_5v3ny")
 scenes/12/scene = ExtResource("4_blsob")
 scenes/13/scene = ExtResource("5_ms3lg")
+scenes/14/scene = ExtResource("6_blsob")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_s1gee"]
 texture = ExtResource("4_orpkk")

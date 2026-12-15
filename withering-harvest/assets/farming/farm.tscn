@@ -74,7 +74,7 @@ z_as_relative = false
 mouse_filter = 2
 empty_slot = null
 
-[connection signal="body_entered" from="Systems/TileMapLayer/@Area2D@34352" to="Systems/TileMapLayer/@Area2D@34352" method="_on_body_entered"]
+[connection signal="body_entered" from="Systems/TileMapLayer/FarmDoor" to="Systems/TileMapLayer/FarmDoor" method="_on_body_entered"]
 
 [editable path="Player"]
 [editable path="Player/CanvasLayer/Inventory"]

@@ -10,6 +10,40 @@ var watering_can:Item = load("res://assets/resources/items/tools/watering_can/wa
 var time_planted: float = 2
 var state: FarmState = FarmState.EMPTY
 var seed_planted:String
+var save_id: String = ""
+
+func _ready() -> void:
+	save_id = "farm_%d_%d" % [int(global_position.x), int(global_position.y)]
+	GlobalSaveManager.register_farm_block(save_id, self)
+
+func _exit_tree() -> void:
+	GlobalSaveManager.unregister_farm_block(save_id, self)
+
+func serialize() -> FarmBlockSaveData:
+	var data := FarmBlockSaveData.new()
+	data.state = state
+	data.seed_planted = seed_planted
+	data.time_planted = time_planted
+	return data
+
+func apply_save_data(data: FarmBlockSaveData) -> void:
+	if data == null: return
+	state = data.state as FarmState
+	seed_planted = data.seed_planted
+	time_planted = data.time_planted
+	refresh_visual()
+
+func refresh_visual() -> void:
+	match seed_planted:
+		"EverbloomSeeds":
+			texture.texture = load("res://assets/farming/blocks/farm_block/farming_block_everbloom.png")
+		"EmberbloomSeeds":
+			texture.texture = load("res://assets/farming/blocks/farm_block/farming_block_emberbloom.png")
+	match state:
+		FarmState.EMPTY: texture.frame = 0
+		FarmState.PLANTED: texture.frame = 1
+		FarmState.WATERED: texture.frame = floor(time_planted)
+		FarmState.READY: texture.frame = 5
 
 func _process(delta: float) -> void:
 	if (state == FarmState.WATERED):
