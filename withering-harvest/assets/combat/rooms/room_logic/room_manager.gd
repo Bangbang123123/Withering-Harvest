@@ -8,8 +8,8 @@ class_name RoomManager extends Node2D
 @export var door_cooldown_msec: int = 250
 @export var fruit_room_scene: PackedScene
 @export var chest_room_scene: PackedScene
-@export var fruit_room_depth: int = 5
-@export var chest_room_depth: int = 5
+@export var fruit_room_depth: int = 2
+@export var chest_room_depth: int = 2
 var chest_room: bool = false
 var fruit_room: bool = false
 var last_entered_msec: int = -10000
@@ -79,7 +79,7 @@ func _on_room_door_entered(dir: Room.Dir, player: Node2D) -> void:
 
 
 # Generation of rooms
-func generate_rooms(total_rooms: int = 3, max_depth: int = 3, seed_value: int = 0) -> void:
+func generate_rooms(total_rooms: int = 8, max_depth: int = 4, seed_value: int = 0) -> void:
 	clear_rooms()
 	fruit_room = false
 	chest_room = false

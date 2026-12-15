@@ -18,6 +18,7 @@ func _on_hit_timer_timeout() -> void:
 	for i in bodies:
 		if i is Player:
 			i.direct_hit(damage)
+			GlobalAudioComponent.play_sound(GlobalAudioComponent.AudiosEnum.Spike)
 			break
 
-func hit() -> void: GlobalAudioComponent.play_sound(GlobalAudioComponent.AudiosEnum.Spike)
+func hit() -> void: pass

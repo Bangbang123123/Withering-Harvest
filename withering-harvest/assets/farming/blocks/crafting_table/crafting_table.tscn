@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://cagm8krl38f62" path="res://assets/components/inventory/slot.tscn" id="4_2lbr4"]
 [ext_resource type="Resource" uid="uid://cmq6vsmjrky06" path="res://assets/farming/blocks/crafting_table/recipes/unstable_crystal_recipe.tres" id="4_666fw"]
 [ext_resource type="Resource" uid="uid://cmp4ls6lj8gtt" path="res://assets/farming/blocks/crafting_table/recipes/dream_crystal.tres" id="5_plkc6"]
+[ext_resource type="Resource" uid="uid://5efa5ajdkbvw" path="res://assets/farming/blocks/crafting_table/recipes/floral_sword_recipe.tres" id="6_qpyh2"]
 [ext_resource type="Texture2D" uid="uid://cs4hx2beb6d6s" path="res://assets/farming/blocks/crafting_table/crafting_table.png" id="7_vtlar"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6sctv"]
@@ -20,7 +21,7 @@ slot_a = NodePath("UI/slot_a")
 slot_b = NodePath("UI/slot_b")
 slot_result = NodePath("UI/slot_result")
 ui = NodePath("UI")
-recipes = Array[ExtResource("2_7ckye")]([ExtResource("3_2lbr4"), ExtResource("4_666fw"), ExtResource("5_plkc6")])
+recipes = Array[ExtResource("2_7ckye")]([ExtResource("3_2lbr4"), ExtResource("4_666fw"), ExtResource("5_plkc6"), ExtResource("6_qpyh2")])
 
 [node name="UI" type="HBoxContainer" parent="." unique_id=1210549043]
 visible = false

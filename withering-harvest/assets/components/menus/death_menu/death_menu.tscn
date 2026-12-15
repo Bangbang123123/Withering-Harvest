@@ -4,7 +4,7 @@
 [ext_resource type="FontFile" uid="uid://647tvbebrkq7" path="res://assets/Minecraft.ttf" id="2_2ov4y"]
 
 [node name="DeathMenu" type="CanvasLayer" unique_id=372643554 node_paths=PackedStringArray("item_list", "respawn_button", "main_menu_button")]
-layer = 20
+layer = 30
 script = ExtResource("1_fwqhq")
 main_menu_scene = "uid://cnihhbpctlvhc"
 farm_scene = "uid://cyo16q4wsdx1f"
