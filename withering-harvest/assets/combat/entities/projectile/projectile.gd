@@ -13,5 +13,8 @@ func _process(delta: float) -> void:
 	if source and source.global_position.distance_squared_to(global_position) >= 1000000000 or time >= life_time:
 		call_deferred("queue_free")
 
+func _enter_tree() -> void:
+	add_to_group("enemies")
+
 func hit() -> void:
 	call_deferred("queue_free")

@@ -4,6 +4,7 @@ class_name ChestBlock extends Interactible
 @export var storage:Storage
 
 func _ready() -> void:
+	world = get_tree().current_scene as World
 	$Storage.world = world
 	if world.player:
 		world.player.hotbar.interact_box.area_exited.connect(on_area_exited)

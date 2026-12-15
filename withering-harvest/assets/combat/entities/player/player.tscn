@@ -202,7 +202,7 @@ shader_parameter/softness = 0.08
 shader_parameter/fade_color = Color(0, 0, 0, 1)
 
 [node name="Player" type="CharacterBody2D" unique_id=485751000 node_paths=PackedStringArray("hotbar", "inventory", "state_machine", "interact_box", "battle_stats")]
-z_index = 5
+z_index = 21
 scale = Vector2(0.8, 0.8)
 collision_layer = 2
 script = ExtResource("1_o82ep")

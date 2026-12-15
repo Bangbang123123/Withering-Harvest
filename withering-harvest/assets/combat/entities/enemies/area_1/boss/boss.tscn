@@ -223,6 +223,7 @@ _data = {
 }
 
 [node name="Boss" type="CharacterBody2D" unique_id=686078991 node_paths=PackedStringArray("animation_player", "battle_stats")]
+z_as_relative = false
 collision_layer = 4
 collision_mask = 9
 script = ExtResource("1_p2n2d")

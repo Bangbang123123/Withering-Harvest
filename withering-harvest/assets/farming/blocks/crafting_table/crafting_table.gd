@@ -12,6 +12,7 @@ var current_quantity:Vector2i = Vector2i(-1,-1)
 var crafting:bool = false
 
 func _ready() -> void:
+	world = get_tree().current_scene as World
 	slot_result.input_locked = true
 	
 	slot_a.pressed.connect(slot_exchange.bind(world.item_held, slot_a))

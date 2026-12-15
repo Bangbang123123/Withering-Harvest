@@ -61,6 +61,7 @@ func hit(source:Area2D) -> void:
 			state_machine.change_state(states.IDLE)
 		else:
 			battle_stats.health -= source.damage
+			GlobalAudioComponent.play_sound(GlobalAudioComponent.AudiosEnum.PlayerHit)
 			source.hit()
 func direct_hit(damage:float) -> void:
 	if !state_machine.test_state(states.DEATH):
@@ -71,15 +72,19 @@ func direct_hit(damage:float) -> void:
 			battle_stats.health -= damage
 func death() -> void:
 	if !state_machine.test_state(states.DEATH):
+		get_tree().call_group("enemies", "set_process_mode", Node.PROCESS_MODE_DISABLED)
 		state_machine.change_state(states.DEATH)
 		$ProgressBar.visible = false
 		GlobalAudioComponent.play_sound(GlobalAudioComponent.AudiosEnum.Death)
 		GlobalAudioComponent.musics.set_scene(GlobalAudioComponent.musics.SceneEnum.Death)
+		await get_tree().create_timer(1).timeout
+		GlobalAudioComponent.stop_all_sounds()
 		$DeathFade.closed.connect(show_death_menu, CONNECT_ONE_SHOT)
 		$DeathFade.close(self)
 		GlobalMenuManager.can_pause = false
 
 func show_death_menu() -> void:
+	get_tree().call_group("enemies", "set_visible", false)
 	var lost: Array = lose_items()
 	var _menu := GlobalMenuManager.open(GlobalMenuManager.MenuEnum.Death, {"lost_items": lost}) as DeathMenu
 	for item in lost: 

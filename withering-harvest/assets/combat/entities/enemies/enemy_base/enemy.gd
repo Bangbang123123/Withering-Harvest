@@ -10,6 +10,9 @@ var in_attack:bool = false
 var is_dead:bool = false
 signal died
 
+func _enter_tree() -> void:
+	add_to_group("enemies")
+
 # Health
 func hit(damage:float) -> void:
 	battle_stats.health -= damage

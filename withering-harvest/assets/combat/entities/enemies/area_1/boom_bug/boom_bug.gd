@@ -50,7 +50,6 @@ func _physics_process(delta: float) -> void:
 	if animation_player and not animation_player.is_playing():
 		animation_player.play(&"idle")
 
-	# Minas só quando o jogador está perto
 	if target:
 		target_distance = global_position.distance_to(target.global_position)
 		if target_distance <= trigger_distance:
@@ -101,3 +100,5 @@ func _spawn_mine() -> void:
 	mine.source = self
 	mine.damage *= battle_stats.attack_base
 	get_parent().add_child(mine)
+	await get_tree().create_timer(1.2).timeout
+	GlobalAudioComponent.play_sound(GlobalAudioComponent.AudiosEnum.Explosion)

@@ -2,11 +2,11 @@
 
 [ext_resource type="Script" uid="uid://bx1dncxm32bu3" path="res://assets/farming/blocks/crafting_table/crafting_table.gd" id="1_6sctv"]
 [ext_resource type="Script" uid="uid://bv41ymg4656d5" path="res://assets/farming/blocks/crafting_table/recipes/recipe.gd" id="2_7ckye"]
-[ext_resource type="Texture2D" uid="uid://uly58vmrtdd3" path="res://mouse.png" id="2_gcrud"]
 [ext_resource type="Resource" uid="uid://cwkrsqmaq2mkj" path="res://assets/farming/blocks/crafting_table/recipes/healing_crystal_recipe.tres" id="3_2lbr4"]
 [ext_resource type="PackedScene" uid="uid://cagm8krl38f62" path="res://assets/components/inventory/slot.tscn" id="4_2lbr4"]
 [ext_resource type="Resource" uid="uid://cmq6vsmjrky06" path="res://assets/farming/blocks/crafting_table/recipes/unstable_crystal_recipe.tres" id="4_666fw"]
 [ext_resource type="Resource" uid="uid://cmp4ls6lj8gtt" path="res://assets/farming/blocks/crafting_table/recipes/dream_crystal.tres" id="5_plkc6"]
+[ext_resource type="Texture2D" uid="uid://cs4hx2beb6d6s" path="res://assets/farming/blocks/crafting_table/crafting_table.png" id="7_vtlar"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6sctv"]
 size = Vector2(84, 34)
@@ -45,4 +45,4 @@ layout_mode = 2
 shape = SubResource("RectangleShape2D_6sctv")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1926298260]
-texture = ExtResource("2_gcrud")
+texture = ExtResource("7_vtlar")

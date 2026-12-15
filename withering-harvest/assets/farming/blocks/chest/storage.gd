@@ -1,7 +1,7 @@
 class_name Storage extends SaveableStorage
 
 func _ready() -> void:
-	world = get_parent().world
+	world = get_tree().current_scene as World
 	for i in get_children():
 		if i is Slot:
 			item_slots.append(i)

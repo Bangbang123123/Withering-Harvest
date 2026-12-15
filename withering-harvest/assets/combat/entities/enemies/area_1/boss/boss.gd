@@ -94,6 +94,7 @@ func dash_melee_action() -> void:
 	attack.speed = 0.0
 	attack.global_position = global_position
 	get_parent().add_child(attack)
+	GlobalAudioComponent.play_sound(GlobalAudioComponent.AudiosEnum.Explosion)
 	attack.activate()
 func melee_action() -> void:
 	var attack:AnimatedProjectile = melee.instantiate()
@@ -101,6 +102,8 @@ func melee_action() -> void:
 	
 	attack.source = self
 	attack.speed = 0.0
+	
+	GlobalAudioComponent.play_sound(GlobalAudioComponent.AudiosEnum.Explosion)
 	add_child(attack)
 	
 	velocity = Vector2.ZERO
@@ -108,6 +111,7 @@ func melee_action() -> void:
 # Simple shoot spam
 func simple_shoot_spam() -> void:
 	animation_player.play(&"simple_shoot_spam")
+	GlobalAudioComponent.play_sound(GlobalAudioComponent.AudiosEnum.GolemBossBeam)
 	await animation_player.animation_finished
 	if battle_stats.health <= 0 or !is_inside_tree(): return
 	animation_player.play(&"simple_shoot_spam_loop")
@@ -125,6 +129,8 @@ func simple_shoot_spam() -> void:
 		else:
 			spawn_bullet(PI * 0.1)
 			spawn_bullet(-PI * 0.1)
+			
+		GlobalAudioComponent.play_sound(GlobalAudioComponent.AudiosEnum.MagicProjectile)
 		await get_tree().create_timer(0.4).timeout
 		if battle_stats.health <= 0 or !is_inside_tree(): return
 	
@@ -144,7 +150,6 @@ func spawn_bullet(angle:float) -> void:
 	projectile.source = self
 	projectile.life_time = 5
 	projectile.damage *= battle_stats.attack_base
-	
 	get_parent().add_child(projectile)
 
 # Jump
@@ -153,6 +158,7 @@ func jump_attack() -> void:
 	
 	animation_player.play(&"jump")
 	await animation_player.animation_finished
+	GlobalAudioComponent.play_sound(GlobalAudioComponent.AudiosEnum.Dash)
 	if battle_stats.health <= 0 or !is_inside_tree(): return
 	
 	jump_destination = target.global_position
@@ -182,6 +188,8 @@ func _on_landed() -> void:
 		melee_action()
 		for j in range(8):
 			spawn_bullet(2*j*PI/8)
+			
+		GlobalAudioComponent.play_sound(GlobalAudioComponent.AudiosEnum.MagicProjectile)
 	else:
 		melee_action()
 	
@@ -197,6 +205,7 @@ func laser_beam() -> void:
 		in_attack = false
 		return
 	var start_angle:float = (target.global_position - global_position).angle()
+	GlobalAudioComponent.play_sound(GlobalAudioComponent.AudiosEnum.GolemBossBeam)
 	animation_player.play(&"simple_shoot_spam")
 	await animation_player.animation_finished
 	if battle_stats.health <= 0 or !is_inside_tree(): return
@@ -231,6 +240,7 @@ func circle_shoot() -> void:
 		var random_angle:float = randf_range(0,2*PI)
 		for j in range(n_bullets):
 			spawn_bullet(random_angle + 2*j*PI/n_bullets)
+		GlobalAudioComponent.play_sound(GlobalAudioComponent.AudiosEnum.MagicProjectile)
 		await get_tree().create_timer(0.4).timeout
 		if battle_stats.health <= 0 or !is_inside_tree(): return
 	

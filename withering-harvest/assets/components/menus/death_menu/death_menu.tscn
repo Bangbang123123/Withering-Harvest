@@ -4,16 +4,19 @@
 [ext_resource type="FontFile" uid="uid://647tvbebrkq7" path="res://assets/Minecraft.ttf" id="2_2ov4y"]
 
 [node name="DeathMenu" type="CanvasLayer" unique_id=372643554 node_paths=PackedStringArray("item_list", "respawn_button", "main_menu_button")]
-layer = 4
+layer = 20
 script = ExtResource("1_fwqhq")
 main_menu_scene = "uid://cnihhbpctlvhc"
 farm_scene = "uid://cyo16q4wsdx1f"
 item_list = NodePath("Control/ItemList")
 respawn_button = NodePath("Control/RespawnButton")
 main_menu_button = NodePath("Control/MainMenuButton")
+pauses_game = true
 can_go_back = false
 
 [node name="Control" type="Control" parent="." unique_id=1492147318]
+z_index = 20
+z_as_relative = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

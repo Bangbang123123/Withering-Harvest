@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://b5si1wlnkfcjo" path="res://assets/farming/blocks/alchemy_table/alchemy_table.gd" id="1_grnkk"]
 [ext_resource type="Script" uid="uid://b4hw8sg6tqvfr" path="res://assets/farming/blocks/alchemy_table/recipes/alchemy_recipes.gd" id="2_wpe25"]
 [ext_resource type="Resource" uid="uid://d137d8soy0kws" path="res://assets/farming/blocks/alchemy_table/recipes/floral_essence_recipe.tres" id="3_gf1w8"]
+[ext_resource type="Texture2D" uid="uid://dj8g1unnmy32e" path="res://assets/farming/blocks/alchemy_table/alchemy_table.png" id="4_gf1w8"]
 [ext_resource type="PackedScene" uid="uid://cagm8krl38f62" path="res://assets/components/inventory/slot.tscn" id="4_wpe25"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_q2kde"]
@@ -21,6 +22,7 @@ recipes = Array[ExtResource("2_wpe25")]([ExtResource("3_gf1w8")])
 shape = SubResource("RectangleShape2D_q2kde")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=823565547]
+texture = ExtResource("4_gf1w8")
 
 [node name="UI" type="HBoxContainer" parent="." unique_id=388005352]
 visible = false

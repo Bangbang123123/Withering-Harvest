@@ -14,6 +14,7 @@ var current_quantity: Vector4i = Vector4i(-1,-1,-1,-1)
 var crafting: bool = false
 
 func _ready() -> void:
+	world = get_tree().current_scene as World
 	slot_result.input_locked = true
 
 	for slot in [slot_a, slot_b, slot_c, slot_d]:
