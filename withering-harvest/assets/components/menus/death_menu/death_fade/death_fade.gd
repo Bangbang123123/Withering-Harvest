@@ -27,17 +27,19 @@ func cover_screen() -> void:
 	rect.scale = Vector2.ONE / (canvas.get_scale() * global_scale)
 
 func close(target: Node2D, time: float = -1.0) -> void:
+	print("[Fade] close chamado, time=", time, " tween válido? ", tween != null and tween.is_valid())
 	cover_screen()
-	set_process(true) # o ColorRect acompanha a câmera enquanto estiver visível
+	set_process(true)
 
 	var viewport: Viewport = get_viewport()
-	# Posição do alvo na tela (considera a câmera), em coordenadas de 0 a 1
 	var screen_pos: Vector2 = viewport.get_canvas_transform() * target.global_position
 	fade_material.set_shader_parameter("center", screen_pos / viewport.get_visible_rect().size)
 
 	rect.visible = true
 	animate(0.0, time if time >= 0.0 else duration)
-	tween.finished.connect(closed.emit)
+	tween.finished.connect(func() -> void:
+		print("[Fade] tween terminou em ", Time.get_ticks_msec())
+		closed.emit())
 
 func open(time: float = -1.0) -> void:
 	animate(max_radius, time if time >= 0.0 else duration)
@@ -48,8 +50,10 @@ func open(time: float = -1.0) -> void:
 
 func animate(to: float, time: float) -> void:
 	if tween and tween.is_valid(): tween.kill()
- 
 	var from: float = fade_material.get_shader_parameter("radius")
+	
+	print("[Fade] animate de ", from, " para ", to, " em ", time, " s")
+	
 	tween = create_tween()
 	tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	tween.tween_method(set_radius, from, to, time)

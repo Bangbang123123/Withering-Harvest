@@ -64,6 +64,9 @@ func enter_room(target_room: Room, arrival_door_dir: Room.Dir, player: Node2D) -
 	last_entered_msec = Time.get_ticks_msec()
 	$CanvasLayer/Minimap.update_state(room_grid, current_room)
 	
+	if current_room.room_type == Room.RoomType.BOSS:
+		GlobalAudioComponent.musics.set_scene(GlobalAudioComponent.musics.SceneEnum.Boss)
+	
 func _on_room_door_entered(dir: Room.Dir, player: Node2D) -> void:
 	if !current_room: return
 	
@@ -72,22 +75,11 @@ func _on_room_door_entered(dir: Room.Dir, player: Node2D) -> void:
 	
 	var incoming_dir: Room.Dir = Room.OPPOSITE_DIR[dir]
 	
-	print(
-		"[Door Debug] From %s (depth %d) via %s -> Target %s (depth %d)"
-		% [
-			current_room.grid_pos,
-			current_room.depth,
-			Room.Dir.keys()[dir],
-			next_room.grid_pos if next_room else Vector2i(-999, -999),
-			next_room.depth if next_room else -1,
-		]
-	)
-	
 	enter_room(next_room, incoming_dir, player)
 
 
 # Generation of rooms
-func generate_rooms(total_rooms: int = 25, max_depth: int = 10, seed_value: int = 0) -> void:
+func generate_rooms(total_rooms: int = 3, max_depth: int = 3, seed_value: int = 0) -> void:
 	clear_rooms()
 	fruit_room = false
 	chest_room = false

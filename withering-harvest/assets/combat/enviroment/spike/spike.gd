@@ -20,4 +20,4 @@ func _on_hit_timer_timeout() -> void:
 			i.direct_hit(damage)
 			break
 
-func hit() -> void: pass
+func hit() -> void: GlobalAudioComponent.play_sound(GlobalAudioComponent.AudiosEnum.Spike)

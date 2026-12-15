@@ -15,7 +15,8 @@ enum AudiosEnum {
 	EnemyHit,
 	Explosion,
 	MagicProjectile,
-	GolemBossDied,
+	GolemBossDeath,
+	Spike,
 	
 	# Items
 	WateringcanFilling,
@@ -49,7 +50,8 @@ enum AudiosEnum {
 	AudiosEnum.EnemyHit: load("res://assets/sound/sfx/enemies/sfx_enemy_hit.mp3"),
 	AudiosEnum.Explosion: load("res://assets/sound/sfx/enemies/sfx_explosion.mp3"),
 	AudiosEnum.MagicProjectile: load("res://assets/sound/sfx/enemies/sfx_magic_projectile.mp3"),
-	AudiosEnum.GolemBossDied: load("res://assets/sound/sfx/enemies/sfx_boss_golem_died.wav"),
+	AudiosEnum.GolemBossDeath: load("res://assets/sound/sfx/enemies/sfx_Boss_Death.mp3"),
+	AudiosEnum.Spike: load("res://assets/sound/sfx/enemies/sfx_spike.wav"),
 
 	# Items
 	AudiosEnum.WateringcanFilling: load("res://assets/sound/sfx/items/sfx_wateringcan_filling.mp3"),
@@ -59,7 +61,6 @@ enum AudiosEnum {
 	AudiosEnum.DropingItem: load("res://assets/sound/sfx/items/sfx_droping_item.mp3"),
 	AudiosEnum.ReleasingHeal: load("res://assets/sound/sfx/items/sfx_releasing_heal.mp3"),
 	AudiosEnum.TakingItem: load("res://assets/sound/sfx/items/sfx_taking_item.mp3"),
-	
 	AudiosEnum.FloralSword: load("res://assets/sound/sfx/items/sfx_floral_sword.mp3"),
 
 	# Player

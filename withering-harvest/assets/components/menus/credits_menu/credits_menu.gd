@@ -63,5 +63,6 @@ func finish() -> void:
 	finishing = true
 	GlobalSaveManager.set_flag("game_completed")
 	GlobalSaveManager.save_game()
+	GlobalAudioComponent.resume_all_sounds()
 	GlobalMenuManager.close_all()
 	get_tree().change_scene_to_file(main_menu_scene)

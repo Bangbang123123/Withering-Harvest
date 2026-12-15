@@ -3,6 +3,7 @@ class_name OvergrowthGolem extends Enemy
 @export var melee:PackedScene
 @export var simple_projectile:PackedScene
 @export var laser:PackedScene
+@export var mine_scene: PackedScene
 
 # Attack related
 var target_distance:float
@@ -16,7 +17,7 @@ var jump_destination: Vector2
 var initial_sprite_y: float = 0.0
 
 # Attack cycle
-@export var close_range_threshold := 50.0
+@export var close_range_threshold := 200.0
 var close_pattern: Array[String] = [
 	"small_melee",
 	"simple_shoot_spam",
@@ -29,10 +30,13 @@ var far_pattern: Array[String] = [
 	"jump_attack",
 	"laser_beam",
 	"circle_shoot",
-	"jump_attack",
+	"simple_shoot_spam",
 ]
 var cycle_index := 0
 var is_phase_2:bool = true
+
+func _exit_tree() -> void:
+	print("[Boss] saiu da árvore em ", Time.get_ticks_msec())
 
 func _ready() -> void:
 	$ProgressBar.max_value = battle_stats.max_health
@@ -128,8 +132,12 @@ func simple_shoot_spam() -> void:
 			spawn_bullet(PI * 0.2)
 			spawn_bullet(0.0)
 			spawn_bullet(-PI * 0.2)
+			spawn_bullet(0.2)
+			spawn_bullet(-PI * 0.1)
 		else:
 			spawn_bullet(PI * 0.1)
+			spawn_bullet(-PI * 0.1)
+			spawn_bullet(0.2)
 			spawn_bullet(-PI * 0.1)
 			
 		GlobalAudioComponent.play_sound(GlobalAudioComponent.AudiosEnum.MagicProjectile)
@@ -213,8 +221,17 @@ func laser_beam() -> void:
 	if battle_stats.health <= 0 or !is_inside_tree(): return
 	animation_player.play(&"simple_shoot_spam_loop")
 	
-	var new_laser:LaserBeam = spawn_laser_beam(start_angle)
-	await new_laser.tree_exited
+	spawn_laser_beam(start_angle)
+	if is_phase_2:
+		# time 2.5 / quantity
+		var rdm_quantity: int = randi_range(13, 22)
+		
+		for i in range(rdm_quantity):
+			var random_angle:float = randf_range(0,2*PI)
+			var random_distance:float = randf_range(0,300)
+			var spawn_position := target.global_position + Vector2(0,1).rotated(random_angle) * random_distance
+			_spawn_mine(spawn_position)
+			await get_tree().create_timer(2.5/rdm_quantity).timeout
 	if battle_stats.health <= 0 or !is_inside_tree(): return
 	animation_player.play(&"idle")
 	await get_tree().create_timer(2.0).timeout
@@ -255,3 +272,31 @@ func circle_shoot() -> void:
 func _on_boss_died() -> void:
 	GlobalAudioComponent.musics.set_scene(GlobalAudioComponent.musics.SceneEnum.Credits)
 	(get_tree().current_scene as World).play_credits(self)
+
+func death() -> void:
+	if is_dead: return
+	is_dead = true
+	set_physics_process(false)
+	set_process(false)
+	$ProgressBar.visible = false
+	
+	animation_player.play(&"death")
+	GlobalAudioComponent.play_sound(GlobalAudioComponent.AudiosEnum.GolemBossDeath)
+	await animation_player.animation_finished
+	
+	if death_linger > 0.0:
+		await get_tree().create_timer(death_linger).timeout
+	
+	died.emit()
+	queue_free()
+
+func _spawn_mine(spawn_position: Vector2) -> void:
+	var mine: Projectile = mine_scene.instantiate()
+	GlobalAudioComponent.play_sound(GlobalAudioComponent.AudiosEnum.WormEnemyDropingExplosiveFruit)
+	mine.global_position = spawn_position
+	mine.speed = 0.0
+	mine.source = self
+	mine.damage *= battle_stats.attack_base
+	get_parent().add_child(mine)
+	await get_tree().create_timer(1.2).timeout
+	GlobalAudioComponent.play_sound(GlobalAudioComponent.AudiosEnum.Explosion)

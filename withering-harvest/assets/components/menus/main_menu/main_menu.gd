@@ -8,6 +8,7 @@ extends Control
 @export var load_button: Button
 
 func _ready() -> void:
+	GlobalAudioComponent.resume_all_sounds()
 	settings_button.pressed.connect(on_settings)
 	new_game_button.pressed.connect(on_new_game)
 	quit_button.pressed.connect(on_quit)

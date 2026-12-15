@@ -14,7 +14,7 @@ enum SceneEnum {
 
 var packs: Dictionary[SceneEnum, Array] = {
 	SceneEnum.Farm: [
-		load("res://assets/sound/musics/Autumn.mp3"),
+		load("res://assets/sound/musics/Autumn.wav"),
 		load("res://assets/sound/musics/Quiet Place.mp3"),
 	],
 	SceneEnum.Combat: [

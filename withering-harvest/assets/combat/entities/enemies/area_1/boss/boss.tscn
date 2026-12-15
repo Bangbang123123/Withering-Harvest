@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://bypbsmhtekwwy" path="res://assets/combat/entities/enemies/area_1/boss/melee/melee.tscn" id="2_ck3dg"]
 [ext_resource type="PackedScene" uid="uid://brd2dbw85dykd" path="res://assets/combat/entities/enemies/area_1/floating_flower/projectile/normal_bullet.tscn" id="2_x6gtb"]
 [ext_resource type="PackedScene" uid="uid://bqpchrxliwgm3" path="res://assets/combat/entities/enemies/area_1/boss/laser/laser_beam.tscn" id="3_g3kio"]
+[ext_resource type="PackedScene" uid="uid://b8gc381kuruyp" path="res://assets/combat/entities/enemies/area_1/boom_bug/explosion/explosion.tscn" id="5_4a6r2"]
 [ext_resource type="Script" uid="uid://b7dim26fsiywx" path="res://assets/components/battle_stats.gd" id="6_6kkfm"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
@@ -230,8 +231,10 @@ script = ExtResource("1_p2n2d")
 melee = ExtResource("2_ck3dg")
 simple_projectile = ExtResource("2_x6gtb")
 laser = ExtResource("3_g3kio")
+mine_scene = ExtResource("5_4a6r2")
 animation_player = NodePath("AnimationPlayer")
 battle_stats = NodePath("BattleStats")
+free_after_death = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=277309241]
 position = Vector2(4, 34.5)
@@ -250,8 +253,8 @@ one_shot = true
 
 [node name="BattleStats" type="Node" parent="." unique_id=553471923]
 script = ExtResource("6_6kkfm")
-max_health = 2.0
-health = 2.0
+max_health = 120.0
+health = 120.0
 attack_speed = 1.0
 
 [node name="ProgressBar" type="ProgressBar" parent="." unique_id=274702065]
